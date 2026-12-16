@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="280" viewBox="0 0 1080 280" role="img" aria-labelledby="title desc">
+  <title id="title">A proposed test of lasting adaptation</title>
+  <desc id="desc">Train with and without temporary memory, clear the temporary state and compare learning on a new language.</desc>
+  <rect width="1080" height="280" rx="24" fill="#fae8db"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" font-size="30" font-weight="650" fill="#153a39">
+    <g stroke="#153a39" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="rotate(-6 183 93)">
+        <rect x="104" y="49" width="159" height="109" rx="10" fill="#286c61"/>
+        <rect x="113" y="39" width="159" height="108" rx="10" fill="#fff7df"/>
+        <path d="M113 70H272" fill="none"/>
+        <path d="M141 29v21m33 -21v21m33 -21v21m33 -21v21"/>
+        <path d="M141 95h54m-54 25h34" stroke="#6b948a"/>
+        <path d="M231 80q1 21 21 24q-19 4 -21 23q-3 -19 -22 -23q18 -4 22 -24Z" fill="#f1b743" stroke-width="3"/>
+      </g>
+      <path d="M318 99h62l-16 -15m16 15l-16 15M692 99h62l-16 -15m16 15l-16 15" fill="none" stroke="#558177"/>
+      <g transform="rotate(-34 532 96)">
+        <rect x="461" y="54" width="148" height="82" rx="12" fill="#ff987e"/>
+        <path d="M510 54h63v82h-63Z" fill="#fff7df"/>
+        <path d="M520 54v82M564 54v82" stroke-width="3" fill="none"/>
+      </g>
+      <path d="M444 169h166m-182 -21l9 -3m15 -13l-5 -3m-2 30l8 -2M545 158l10 -3" fill="none"/>
+      <path d="M807 84q43 -11 88 9q42 -20 88 -9v73q-46 -8 -88 7q-46 -15 -88 -7Z" fill="#285951"/>
+      <path d="M816 73q39 -7 79 16q40 -23 79 -16v70q-40 -5 -79 15q-41 -20 -79 -15Z" fill="#fff7df"/>
+      <path d="M895 89v69m-61 -62l37 8m-37 13l29 6m55 -19l36 -8m-36 27l28 -6" fill="none" stroke-width="4"/>
+      <path d="M895 89Q896 59 881 41" fill="none"/>
+      <path d="M889 58Q854 67 845 24Q882 21 889 58ZM895 68Q897 35 936 32Q932 70 895 68Z" fill="#78bd8c" stroke-width="4"/>
+    </g>
+    <g font-size="29">
+      <text x="188" y="215">Train both models</text>
+      <text x="540" y="215">Clear memory</text>
+      <text x="895" y="215">Teach a new language</text>
+    </g>
+    <g font-size="24" font-weight="500">
+      <text x="188" y="251">有无临时记忆两组</text>
+      <text x="540" y="251">清空临时状态</text>
+      <text x="895" y="251">教一门新语言</text>
+    </g>
+  </g>
+</svg>

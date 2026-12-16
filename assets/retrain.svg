@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="280" viewBox="0 0 1080 280" role="img" aria-labelledby="title desc">
+  <title id="title">CIFAR-100 · A head start that changed hands</title>
+  <desc id="desc">The incremental baseline led early. Training from scratch on the same classes pulled ahead after 40 classes. Qualitative comparison after Dohare et al., Figure 2b.</desc>
+  <rect width="1080" height="280" rx="24" fill="#fff3d9"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" font-size="30" font-weight="650" fill="#153a39">
+    <g stroke="#153a39" stroke-width="4" stroke-linejoin="round">
+      <rect x="66" y="57" width="126" height="118" rx="11" fill="#f38152" transform="rotate(-13 129 116)"/>
+      <rect x="89" y="45" width="126" height="118" rx="11" fill="#f3b443" transform="rotate(13 152 104)"/>
+      <rect x="78" y="54" width="126" height="118" rx="11" fill="#fffdf2"/>
+      <path d="M90 66h102v90H90z" fill="#acd7c8" stroke="none"/>
+      <circle cx="165" cy="91" r="16" fill="#ef7146" stroke="none"/>
+      <path d="M90 138l34 -42l25 30l14 -14l29 28v16H90Z" stroke="none" fill="#28746a"/>
+      <path d="M90 155q27 -36 102 -11v12H90Z" stroke="none" fill="#f4be53"/>
+    </g>
+    <g fill="none" stroke="#41796c" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+      <path d="M237 139h29q26 0 26 -27V92q0 -20 22 -20h26m-13 -12l13 12l-13 12"/>
+      <path d="M266 139q26 0 26 27v20q0 20 22 20h26m-13 -12l13 12l-13 12"/>
+      <path d="M653 72h60l-13 -12m13 12l-13 12M653 206h60l-13 -12m13 12l-13 12"/>
+    </g>
+    <rect x="361" y="22" width="274" height="103" rx="18" fill="#c3e2cd"/>
+    <rect x="361" y="155" width="274" height="103" rx="18" fill="#ffd1a7"/>
+    <text x="139" y="216" font-size="26">Same classes</text>
+    <text x="139" y="249" font-size="23" font-weight="500">相同类别</text>
+    <text x="498" y="66">Keep weights</text>
+    <text x="498" y="104" font-size="25" font-weight="500">沿用权重</text>
+    <text x="498" y="199">Start fresh</text>
+    <text x="498" y="237" font-size="25" font-weight="500">从头训练</text>
+    <text x="893" y="65">Ahead early</text>
+    <text x="893" y="104" font-size="25" font-weight="500">初期领先</text>
+    <text x="893" y="198" font-size="28">Ahead after 40 classes</text>
+    <text x="893" y="237" font-size="25" font-weight="500">超过 40 类后领先</text>
+  </g>
+</svg>

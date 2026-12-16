@@ -7,6 +7,7 @@ from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from xml.etree import ElementTree
 
 from scripts import build_catalog as catalog
 
@@ -78,27 +79,50 @@ class CatalogTests(unittest.TestCase):
                     anchors.update(re.findall(r'<a name="([^"]+)"></a>', page))
                     self.assertIn(fragment, anchors, link)
 
-    def test_homepage_questions_lead_to_readings(self):
-        text = (ROOT / "README.md").read_text(encoding="utf-8")
-        tables = re.findall(r"^\| Question .+\n\|---\|---\|\n((?:\| .+\n)+)", text, re.M)
-        self.assertEqual(len(tables), 2)
-        for table in tables:
-            for row in table.splitlines():
-                question, reading = row.strip("|").split("|")
-                self.assertIn("?", question)
-                self.assertIn("？", question)
-                self.assertIn("](docs/", reading)
-        for row in tables[0].splitlines():
-            sections = re.findall(r"docs/comparisons(?:\.zh)?\.md#([a-z-]+)", row)
-            self.assertEqual(len(sections), 2)
-            self.assertEqual(sections[0], sections[1])
-        self.assertEqual(len(tables[1].splitlines()), len({r["question"] for r in self.papers}))
+    def test_three_questions_and_reviews(self):
+        home = (ROOT / "README.md").read_text(encoding="utf-8")
+        rows = [row for row in home.splitlines() if row.startswith("| **0")]
+        self.assertEqual(len(rows), 3)
+        headings = {"comparisons.md": [], "comparisons.zh.md": []}
+        sections = []
+        for row in rows:
+            question, reading = row.strip("|").split("|")
+            english, chinese = question.strip().split("<br>")
+            english = english.strip("*")
+            self.assertTrue(english.endswith("?"))
+            self.assertTrue(chinese.endswith("？"))
+            headings["comparisons.md"].append(english)
+            headings["comparisons.zh.md"].append(english.split()[0] + "　" + chinese)
+            links = re.findall(r"docs/(comparisons(?:\.zh)?\.md)#([a-z-]+)", reading)
+            self.assertCountEqual([name for name, _ in links], headings.keys())
+            self.assertEqual(links[0][1], links[1][1])
+            sections.append(links[0][1])
+        self.assertEqual(len(set(sections)), 3)
+        for name, questions in headings.items():
+            doc = (ROOT / "docs" / name).read_text(encoding="utf-8")
+            self.assertEqual(re.findall(r"^## (.+)$", doc, re.M), questions)
+            for anchor in sections:
+                self.assertIn(f'<a name="{anchor}"></a>', doc)
+
+    def test_illustrations(self):
+        for filename in ("README.md", "docs/comparisons.md", "docs/comparisons.zh.md"):
+            doc = ROOT / filename
+            images = re.findall(r"!\[([^\]]+)\]\(([^)]+\.svg)\)", doc.read_text(encoding="utf-8"))
+            self.assertTrue(images, filename)
+            for alt, path in images:
+                self.assertTrue(alt.strip())
+                root = ElementTree.parse(doc.parent / path).getroot()
+                self.assertIn("viewBox", root.attrib)
+                self.assertIsNotNone(root.find("{http://www.w3.org/2000/svg}title"))
 
     def test_vote_links_match_across_languages(self):
-        files = ["README.md", "docs/comparisons.md", "docs/comparisons.zh.md"]
-        ids = [re.findall(r"issues/\d+#issuecomment-\d+", (ROOT / f).read_text(encoding="utf-8"))
-               for f in files]
-        self.assertGreater(len(ids[0]), 0)
-        self.assertEqual(len(ids[0]), len(set(ids[0])))
-        self.assertEqual(ids[0], ids[1])
-        self.assertEqual(ids[0], ids[2])
+        poll = "https://github.com/Wangyu0529/awesome-plasticity/issues/1"
+        self.assertIn(poll, (ROOT / "README.md").read_text(encoding="utf-8"))
+        votes = []
+        for name in ("comparisons.md", "comparisons.zh.md"):
+            text = (ROOT / "docs" / name).read_text(encoding="utf-8")
+            ids = re.findall(re.escape(poll) + r"#issuecomment-(\d+)", text)
+            self.assertEqual(len(ids), 5)
+            self.assertEqual(len(set(ids)), len(ids))
+            votes.append(ids)
+        self.assertEqual(votes[0], votes[1])

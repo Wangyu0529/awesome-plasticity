@@ -24,4 +24,4 @@
 
     python3 scripts/build_catalog.py
 
-脚本会更新 README 的问题统计表、data/records.json、data/catalog.csv、docs/by-question.md、docs/index.md 和 references/plasticity.bib。提交时请一并包含。中文调研保留原始检索时间窗。
+脚本会更新 README 的文献数量与分类链接、data/records.json、data/catalog.csv、docs/by-question.md、docs/index.md 和 references/plasticity.bib。提交时请一并包含。中文调研保留原始检索时间窗。

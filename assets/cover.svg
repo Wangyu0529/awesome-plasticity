@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="title desc">
+  <title id="title">Awesome Plasticity</title>
+  <desc id="desc">A little four-legged robot bounds over a sunlit hillside, scattering seeds and leaves.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="1200" height="330" rx="24"/></clipPath>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+      <circle cx="3" cy="3" r="1.5" fill="#215853" opacity=".27"/>
+    </pattern>
+    <g id="joint">
+      <circle r="18" fill="#fff4d6" stroke="#163537" stroke-width="5"/>
+      <circle r="9" fill="#275359"/><circle cx="-2" cy="-2" r="3" fill="#a8cdc3"/>
+    </g>
+    <path id="spark" d="M0 -19 Q1 -2 14 0 Q1 2 0 19 Q-2 2 -14 0 Q-1 -2 0 -19"/>
+    <g id="flower">
+      <path d="M0 0Q-3 23 4 44M1 29Q18 17 17 11Q6 13 1 29M0 24Q-10 6 -18 10Q-13 21 0 24" fill="#437f63" stroke="#437f63" stroke-width="3"/>
+      <path d="M0 0C-34 -3 -19 -22 -5 -6C-15 -34 15 -34 6 -6C25 -24 32 -1 7 1C31 16 6 24 3 6C-1 28 -24 13 0 0" fill="#fff4d6"/>
+      <circle r="6" fill="#eda63a"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="330" fill="#fff3d9"/>
+    <!-- A setting sun, distant mountains and a winding path -->
+    <circle cx="912" cy="166" r="138" fill="#ffa36d"/>
+    <circle cx="912" cy="166" r="138" fill="url(#dots)" opacity=".22"/>
+    <path fill="#fffaf0" d="M985 90q14 -22 38 -15q11 -42 57 -23q16 6 20 25q23 -4 37 13zM551 135q17 -23 42 -16q4 -29 34 -29q25 -1 32 28q26 -6 45 17z"/>
+    <path d="M422 331Q597 185 697 211T856 219Q975 207 1090 172T1210 151V350Z" fill="#b7d8c0"/>
+    <path fill="#88b9a3" d="M500 299Q689 200 820 257T1079 220Q1140 199 1210 210V342H500Z"/>
+    <path fill="url(#dots)" d="M540 293Q689 200 820 257T1079 220Q1140 199 1210 210V342H500Z"/>
+    <path d="M300 330Q509 298 625 278Q780 253 900 268T1200 243V340Z" fill="#f6cf77"/>
+    <path d="M397 340C548 266 763 269 843 293Q1006 347 1220 258V350" fill="#70a486"/>
+    <path d="M630 339C743 286 897 276 970 276Q1088 278 1230 214V340" fill="#297368"/>
+    <path d="M798 299l51 -9m38 14l38 -7m60 -2l18 -6m-302 31l38 -7m15 -2l8 -2" stroke="#abd5a5" stroke-width="4" stroke-linecap="round"/>
+    <!-- Speed lines and seeds -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M595 189l95 -18m-103 46l71 -14m-4 -56l68 -13m-150 67l6 -1" stroke="#4d877b" stroke-width="4"/>
+      <path d="M597 183l32 -6m25 -4l40 -7m-74 66l71 -14" stroke="#ed7049" stroke-width="3"/>
+      <path d="M546 91q21 -15 27 7q5 -22 26 -23m17 -17q14 -5 17 7q3 -13 15 -12" stroke="#3d736c" stroke-width="4"/>
+    </g>
+    <g fill="#167060"><use xlink:href="#spark" transform="translate(1151 120) scale(.95)"/><use xlink:href="#spark" transform="translate(707 72) scale(.7)"/></g>
+    <g fill="#e65f37"><use xlink:href="#spark" transform="translate(1104 140) scale(.5)"/><use xlink:href="#spark" transform="translate(541 132) scale(.65)"/></g>
+    <!-- A four-legged runner, far limbs first -->
+    <g stroke="#163537" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M785 150C730 161 710 119 723 91" fill="none" stroke-width="13"/>
+      <path d="M723 90q-2 -16 14 -20" fill="none" stroke="#eb6c3d" stroke-width="13"/>
+      <path d="M820 161L856 217L793 251M938 147L897 206L937 239" stroke-width="20" fill="none"/>
+      <path d="M820 155L855 215M934 148L898 204" fill="none" stroke="#527974" stroke-width="11"/>
+      <path d="M800 242q-15 0 -19 15l36 -1q-2 -16 -17 -14M936 231q-9 2 -11 12l38 -2q-7 -17 -27 -10" fill="#284d4b"/>
+      <path d="M760 156Q756 128 785 123L931 97Q958 93 971 119L978 143Q985 160 956 170L819 194Q776 198 764 178Z" fill="#f6b449"/>
+      <path d="M777 141l160 -29q17 -1 19 19l-3 9l-160 29Z" stroke="none" fill="#ffdc8c"/>
+      <path d="M844 151l3 12m8 -14l3 12m8 -14l3 12" stroke-width="6"/>
+      <path d="M923 128l20 -45l42 12l-13 45" fill="#204849"/>
+      <path d="M952 82l8 -47l32 31m9 0l29 -33l-1 57" fill="#ea7041"/>
+      <path d="M936 80Q938 61 962 60L1020 56Q1041 55 1048 76L1054 104Q1053 123 1036 128L972 139Q945 143 941 121Z" fill="#fff7dd"/>
+      <path d="M979 83Q981 76 990 75L1034 71Q1048 71 1050 88L1052 101Q1051 111 1040 114L997 119Q979 122 979 101Z" fill="#153839"/>
+      <path d="M998 91l1 9m32 -12l1 9" stroke="#aef8cf" stroke-width="8"/>
+      <path d="M935 79q-23 6 -30 26q23 8 38 -6l10 -24Z" fill="#ef7943"/>
+      <path d="M946 139q38 9 51 -6l-9 17l-35 6Z" fill="#d75235"/>
+      <path d="M951 141q-39 -29 -83 -15l45 12l-25 13q37 7 63 1" fill="#eb6244"/>
+      <path d="M796 166L758 224L687 241M952 147L1006 194L1078 168" stroke-width="26" fill="none"/>
+      <path d="M796 166L758 224M952 147L1006 194" stroke="#f7b445" stroke-width="16" fill="none"/>
+      <path d="M758 224L687 241M1006 194L1078 168" stroke="#f9f0cf" stroke-width="12" fill="none"/>
+      <use xlink:href="#joint" x="797" y="166"/><use xlink:href="#joint" x="952" y="147"/>
+      <circle cx="758" cy="224" r="11" fill="#ed7140"/><circle cx="1006" cy="194" r="11" fill="#ed7140"/>
+      <path d="M695 235q-24 -6 -30 18l38 -5Z M1067 163q24 -21 34 6l-31 8Z" fill="#eb6a3e"/>
+    </g>
+    <!-- Plants in the foreground -->
+    <path d="M1068 330q-48 -31 -49 -68q40 5 63 55q-17 -70 1 -90q36 26 20 88q18 -66 54 -84q-1 53 -42 89q59 -44 103 -31v50Z" fill="#174b43"/>
+    <path d="M1143 336q-5 -76 69 -127v127Z" fill="#498c6b"/>
+    <use xlink:href="#flower" transform="translate(1124 259) rotate(18) scale(1.15)"/>
+    <use xlink:href="#flower" transform="translate(1176 273) rotate(-17) scale(.75)"/>
+    <path fill="#24635b" d="M501 330q-32 -35 -22 -61q31 19 32 47q10 -53 43 -65q-4 49 -37 72q45 -30 72 -20l-29 29Z"/>
+    <use xlink:href="#flower" transform="translate(572 278) rotate(-21) scale(.8)"/>
+    <!-- Masthead -->
+    <g fill="#153a39" font-family="Georgia, 'Times New Roman', serif">
+      <text x="64" y="126" font-size="88" font-style="italic" letter-spacing="-4">Awesome</text>
+      <text x="60" y="230" font-size="112" font-weight="bold" letter-spacing="-6">Plasticity</text>
+    </g>
+    <path d="M73 253Q218 231 418 250Q204 243 75 262Z" fill="#e66439"/>
+    <use xlink:href="#spark" transform="translate(450 80) rotate(12) scale(1.2)" fill="#e66439"/>
+  </g>
+</svg>

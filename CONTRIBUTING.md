@@ -2,7 +2,7 @@
 
 [Open an issue](https://github.com/Wangyu0529/awesome-plasticity/issues/new) with a link and one sentence about the claim. A section, figure or counterexample helps. English and Chinese are welcome. No local build or internal ID is required to suggest a change.
 
-To vote on the next comparison, give a 👍 to the relevant [question comment](https://github.com/Wangyu0529/awesome-plasticity/issues/1). One reaction per person per question. Multiple choices are welcome. Votes indicate interest only.
+To vote on the next experiment, give a 👍 to the relevant [proposal](https://github.com/Wangyu0529/awesome-plasticity/issues/1). One reaction per person per proposal. Multiple choices are welcome. Votes indicate interest only.
 
 ## What belongs here?
 
@@ -41,4 +41,4 @@ git diff --check
 git status --short
 ```
 
-The builder updates the marked count table in README, both paper indexes, CSV, aggregate JSON and BibTeX. Edit the comparison essays, the surrounding README and the dated review by hand. Keep the original review’s search window intact.
+The builder updates only the marked paper counts and index links in README, both paper indexes, CSV, aggregate JSON and BibTeX. The three bilingual review sections group related research claims. Edit them and the surrounding README by hand. Keep old section anchors usable for existing links and votes. Keep the original review’s search window intact.

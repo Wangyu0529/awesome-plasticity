@@ -104,34 +104,13 @@ def paper_list_sections(records):
 
 # Each paper contributes one focal claim. Methods and settings are separate facets.
 QUESTIONS = {
-    "fit": (
-        "Fitting a new target", "How many updates does it take to learn a new target?",
-        "模型要训练多少步，才能学会新任务？", "Training loss over updates or a probe learning curve",
-    ),
-    "transfer": (
-        "Generalization after adaptation", "Does the model succeed on examples it has never seen?",
-        "练习题做对了，换成没见过的题还能做对吗？", "Test performance at a stated budget or matched fit",
-    ),
-    "retention": (
-        "Retention during adaptation", "How well do old skills survive learning a new one?",
-        "学会一项新技能，原来的本领还剩多少？", "Old-task performance alongside new-task gains",
-    ),
-    "agent": (
-        "Agent behavior", "How does experience change an agent’s next decision?",
-        "过去的经验如何改变智能体的下一次选择？", "Return, action preferences or directed information",
-    ),
-    "memory": (
-        "Sequence memory", "What can the model recall after the context changes?",
-        "换了上下文，刚学到的信息还记得多少？", "Recall, next-token prediction or memory after a boundary",
-    ),
-    "diagnostic": (
-        "Predictors and mechanisms", "Can we predict which model will learn the next task faster?",
-        "新任务还没开始，能预测哪个模型学得更快吗？", "A prospective prediction, intervention or conditional result",
-    ),
-    "rule": (
-        "Synaptic update rules", "Which signals make a synapse strengthen or weaken?",
-        "什么信号会让突触连接增强或减弱？", "Weight dynamics, alignment or recovery of a learning rule",
-    ),
+    "fit": ("Fitting a new target", "新任务拟合", "Training loss over updates or a probe learning curve"),
+    "transfer": ("Generalization after adaptation", "适应后的泛化", "Test performance at a stated budget or matched fit"),
+    "retention": ("Retention during adaptation", "旧能力保持", "Old-task performance alongside new-task gains"),
+    "agent": ("Agent behavior", "智能体行为", "Return, action preferences or directed information"),
+    "memory": ("Sequence memory", "序列记忆", "Recall, next-token prediction or memory after a boundary"),
+    "diagnostic": ("Predictors and mechanisms", "预测与机制", "A prospective prediction, intervention or conditional result"),
+    "rule": ("Synaptic update rules", "突触更新规则", "Weight dynamics, alignment or recovery of a learning rule"),
 }
 RESOURCES = {"解读/播客", "代码"}
 
@@ -139,39 +118,46 @@ RESOURCES = {"解读/播客", "代码"}
 def by_question(records):
     papers = [r for r in records if r["entry_type"] not in RESOURCES]
     groups = {q: [r for r in papers if r["question"] == q] for q in QUESTIONS}
+    preprints = sum(r["entry_type"] == "预印本" for r in papers)
     overview = [
-        f"**{len(papers)} papers** · {sum(r['entry_type'] == '预印本' for r in papers)} preprints included · "
-        f"{len(records) - len(papers)} companion resources",
+        f"**{len(papers)} papers** (including {preprints} preprints) · "
+        f"**{len(records) - len(papers)} companion resources**",
         "",
-        "| Question · 问题 | Reading list · 论文 |",
-        "|---|---|",
     ]
     sections = [
-        "# Papers by research question",
+        "# Paper index · 论文目录",
         "",
-        "[Home](../README.md) · [Comparisons](comparisons.md) · [Methods, settings and resources](index.md) · [中文导读](comparisons.zh.md)",
+        "[Home](../README.md) · [English review](comparisons.md) · [中文综述](comparisons.zh.md) · [Methods and code](index.md)",
         "",
-        "Each row selects one claim for comparison. A study can support several claims. "
-        "Counts describe these reading choices. Effect prevalence requires a separate analysis.",
+        "The [review](comparisons.md) develops three arguments. This index groups the papers by "
+        "the evidence behind them. Each study appears once, under the claim selected for its reading note. "
+        "Use the [cross-index](index.md) for overlapping methods and settings.",
         "",
-        "The first five sections group observations by the outcome being evaluated. "
-        "The last two concern explanations of learning and the rules that produce updates. "
-        "For a paper spanning several sections, use the test in the reading note to identify its home. "
-        "For example, Dohare et al. appear under generalization for their CIFAR comparison. "
-        "Their Ant experiment is also indexed under reinforcement learning in the [cross-index](index.md).",
+        "综述围绕三个核心问题展开，下面的七类按证据内容整理。每篇论文按导读所选的主张归入一类，"
+        "跨领域工作也可从[方法与应用场景](index.md)查找。",
         "",
     ]
-    for q, (name, question, zh, _) in QUESTIONS.items():
+    for q, (name, zh, _) in QUESTIONS.items():
         rows = groups[q]
         if not rows:
             continue
-        overview.append(f"| **{question}**<br>{zh} | [{name}](docs/by-question.md#{anchor(name)}) ({len(rows)}) |")
-        sections.append(f"- [{name}](#{anchor(name)}) ({len(rows)})")
-    for q, (name, question, zh, measure) in QUESTIONS.items():
+        sections.append(f"- [{name} · {zh}](#{anchor(name)}) ({len(rows)})")
+    for label, keys in [
+        ("Learning · 学习表现", ("fit", "transfer", "retention")),
+        ("Behavior · 行为与记忆", ("agent", "memory")),
+        ("Explanation · 机制", ("diagnostic", "rule")),
+    ]:
+        links = [
+            f"[{QUESTIONS[key][0]}](docs/by-question.md#{anchor(QUESTIONS[key][0])}) ({len(groups[key])})"
+            for key in keys if groups[key]
+        ]
+        if links:
+            overview.append(f"- **{label}**　" + " · ".join(links))
+    for q, (name, zh, measure) in QUESTIONS.items():
         if not groups[q]:
             continue
-        sections += ["", f"## {name}", "", f"**{question}**<br>{zh}", "",
-                     f"**Evidence to look for** · {measure}", "",
+        sections += ["", f"## {name}", "",
+                     f"**{zh}** · {measure}", "",
                      "| Study | What to look for |", "|---|---|"]
         for r in sorted(groups[q], key=lambda x: (x["year"], x["title"])):
             venue = venue_en(r["venue"])

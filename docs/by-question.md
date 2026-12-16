@@ -1,24 +1,22 @@
-# Papers by research question
+# Paper index · 论文目录
 
-[Home](../README.md) · [Comparisons](comparisons.md) · [Methods, settings and resources](index.md) · [中文导读](comparisons.zh.md)
+[Home](../README.md) · [English review](comparisons.md) · [中文综述](comparisons.zh.md) · [Methods and code](index.md)
 
-Each row selects one claim for comparison. A study can support several claims. Counts describe these reading choices. Effect prevalence requires a separate analysis.
+The [review](comparisons.md) develops three arguments. This index groups the papers by the evidence behind them. Each study appears once, under the claim selected for its reading note. Use the [cross-index](index.md) for overlapping methods and settings.
 
-The first five sections group observations by the outcome being evaluated. The last two concern explanations of learning and the rules that produce updates. For a paper spanning several sections, use the test in the reading note to identify its home. For example, Dohare et al. appear under generalization for their CIFAR comparison. Their Ant experiment is also indexed under reinforcement learning in the [cross-index](index.md).
+综述围绕三个核心问题展开，下面的七类按证据内容整理。每篇论文按导读所选的主张归入一类，跨领域工作也可从[方法与应用场景](index.md)查找。
 
-- [Fitting a new target](#fitting-a-new-target) (8)
-- [Generalization after adaptation](#generalization-after-adaptation) (7)
-- [Retention during adaptation](#retention-during-adaptation) (6)
-- [Agent behavior](#agent-behavior) (10)
-- [Sequence memory](#sequence-memory) (7)
-- [Predictors and mechanisms](#predictors-and-mechanisms) (11)
-- [Synaptic update rules](#synaptic-update-rules) (10)
+- [Fitting a new target · 新任务拟合](#fitting-a-new-target) (8)
+- [Generalization after adaptation · 适应后的泛化](#generalization-after-adaptation) (7)
+- [Retention during adaptation · 旧能力保持](#retention-during-adaptation) (6)
+- [Agent behavior · 智能体行为](#agent-behavior) (10)
+- [Sequence memory · 序列记忆](#sequence-memory) (7)
+- [Predictors and mechanisms · 预测与机制](#predictors-and-mechanisms) (11)
+- [Synaptic update rules · 突触更新规则](#synaptic-update-rules) (10)
 
 ## Fitting a new target
 
-**How many updates does it take to learn a new target?**<br>模型要训练多少步，才能学会新任务？
-
-**Evidence to look for** · Training loss over updates or a probe learning curve
+**新任务拟合** · Training loss over updates or a probe learning curve
 
 | Study | What to look for |
 |---|---|
@@ -33,9 +31,7 @@ The first five sections group observations by the outcome being evaluated. The l
 
 ## Generalization after adaptation
 
-**Does the model succeed on examples it has never seen?**<br>练习题做对了，换成没见过的题还能做对吗？
-
-**Evidence to look for** · Test performance at a stated budget or matched fit
+**适应后的泛化** · Test performance at a stated budget or matched fit
 
 | Study | What to look for |
 |---|---|
@@ -49,9 +45,7 @@ The first five sections group observations by the outcome being evaluated. The l
 
 ## Retention during adaptation
 
-**How well do old skills survive learning a new one?**<br>学会一项新技能，原来的本领还剩多少？
-
-**Evidence to look for** · Old-task performance alongside new-task gains
+**旧能力保持** · Old-task performance alongside new-task gains
 
 | Study | What to look for |
 |---|---|
@@ -64,9 +58,7 @@ The first five sections group observations by the outcome being evaluated. The l
 
 ## Agent behavior
 
-**How does experience change an agent’s next decision?**<br>过去的经验如何改变智能体的下一次选择？
-
-**Evidence to look for** · Return, action preferences or directed information
+**智能体行为** · Return, action preferences or directed information
 
 | Study | What to look for |
 |---|---|
@@ -83,9 +75,7 @@ The first five sections group observations by the outcome being evaluated. The l
 
 ## Sequence memory
 
-**What can the model recall after the context changes?**<br>换了上下文，刚学到的信息还记得多少？
-
-**Evidence to look for** · Recall, next-token prediction or memory after a boundary
+**序列记忆** · Recall, next-token prediction or memory after a boundary
 
 | Study | What to look for |
 |---|---|
@@ -99,9 +89,7 @@ The first five sections group observations by the outcome being evaluated. The l
 
 ## Predictors and mechanisms
 
-**Can we predict which model will learn the next task faster?**<br>新任务还没开始，能预测哪个模型学得更快吗？
-
-**Evidence to look for** · A prospective prediction, intervention or conditional result
+**预测与机制** · A prospective prediction, intervention or conditional result
 
 | Study | What to look for |
 |---|---|
@@ -119,9 +107,7 @@ The first five sections group observations by the outcome being evaluated. The l
 
 ## Synaptic update rules
 
-**Which signals make a synapse strengthen or weaken?**<br>什么信号会让突触连接增强或减弱？
-
-**Evidence to look for** · Weight dynamics, alignment or recovery of a learning rule
+**突触更新规则** · Weight dynamics, alignment or recovery of a learning rule
 
 | Study | What to look for |
 |---|---|

@@ -1,128 +1,140 @@
-# When learning stalls, what should we check first?
+# The cost of learning the next task
 
-[Home](../README.md) · [中文](comparisons.zh.md) · [All papers](by-question.md) · [Methods and settings](index.md)
+[Home](../README.md)　·　[中文](comparisons.zh.md)　·　[Paper index](by-question.md)　·　[Methods and code](index.md)
 
-[Swap the agent](#replay) · [Start over](#restart) · [Sort four cards](#labels) · [Clear memory](#memory) · [Delay a reward](#reward)
+When I read a paper about plasticity, I’m most interested in what happens after the last point on the learning curve. Imagine two models that tie on today’s test. Tomorrow one picks up a new skill from a few dozen examples. The other needs a fresh start. Today’s leaderboard hides that difference.
+
+I use **plasticity** to mean a model’s ability to keep learning from experience after prior training. This review looks at [the cost of training history](#history), [the limits of a single metric](#measurement) and [the trade-offs involved in keeping old skills](#persistence).
+
+<a name="history"></a>
+
+## 01　When does prior training get in the way?
+
+**I would train a fresh model alongside the continuing model at every stage.** Scores can fall simply because the task gets harder. A reference that faces the same task reveals when a head start turns into a disadvantage.
 
 <a name="replay"></a>
 <a name="3-resets-and-experience"></a>
 
-## Why could a fresh agent learn more from the same experience?
+### Useful experience, a struggling learner
 
-**The struggling agent had already collected useful experience. Its training history may have made that experience harder to use.**
+Two experiments by [Nikishin et al., ICML 2022, Figs. 1–2](https://proceedings.mlr.press/v162/nikishin22a/nikishin22a.pdf#page=3) make me wary of the instinct to collect more data. In a simulated running task, the researchers pushed early practice to an extreme. They gave an agent 100,000 updates on its first 100 interactions. Nearly a million new interactions later, it was still struggling. In a separate experiment, a fresh agent inherited a struggling agent’s stored experience. Its score rose rapidly.
 
-In a simulation where an agent learns to run on four legs, [Nikishin et al., Figs. 1 and 2](https://proceedings.mlr.press/v162/nikishin22a/nikishin22a.pdf#page=3) ran two revealing experiments.
-
-- **What if you practice the first 100 interactions over and over?** After this early overtraining, the agent still struggled hundreds of thousands of interactions later.
-- **Were the records of past attempts any good?** In a separate experiment, a fresh copy of the same kind of agent started with a struggling agent’s stored experience. Its score rose rapidly.
-
-That second result makes it hard to blame the data alone. But the newcomer could still go out and act. A few better moves early on could give it better examples to learn from later.
-
-**What does a reset change?** [ReDo, Fig. 9](https://proceedings.mlr.press/v202/sokar23a/sokar23a.pdf#page=5) shows that recycling rarely active neurons can reduce dormancy and improve game scores. [Plasticity injection](https://proceedings.neurips.cc/paper_files/paper/2023/hash/75101364dc3aa7772d27528ea504472b-Abstract-Conference.html) adds a trainable branch while preserving predictions at the instant of intervention. Scores still improved in some games. Yet even one subsequent update could send two agents down different paths. [Juliani and Ash, §5](https://proceedings.neurips.cc/paper_files/paper/2024/file/ce7984e36d58659211a8dc7d5457cd6f-Paper-Conference.pdf#page=8) found less consistent benefits from injection in their PPO experiments.
-
-**Try turning off the simulator.** Clone a trained agent and reset part of one copy. Give both copies exactly the same recorded examples, in the same order, with fixed prediction targets. If the reset copy learns faster, an advantage can arise without new exploration. If the advantage only appears once the simulator is back on, check what new experiences each agent collects.
-
-[👍 Vote for the identical-replay test](https://github.com/Wangyu0529/awesome-plasticity/issues/1#issuecomment-7761798031) · [中文](comparisons.zh.md#replay)
+The second experiment shows that the records were useful. But the new agent could also go out and act. Even a small change in behavior could change what it saw next. That is why I would hesitate to infer a recovery in learning ability from higher return alone.
 
 <a name="restart"></a>
 <a name="2-fitting-and-generalization"></a>
 
-## Your classifier knows 40 classes. Add five more. Keep training or start over?
+### A head start can disappear even with all the old data
 
-**In one experiment, continuing had an early advantage. Beyond 40 classes, starting over pulled ahead. The old images were available the whole time.**
+[Dohare et al., Nature 2024, Fig. 2b](https://www.nature.com/articles/s41586-024-07711-7/figures/2) offer a cleaner comparison. They added five classes to CIFAR-100 at a time, keeping all previous examples available. One network carried its weights forward. The other started from scratch on the same set of classes.
 
-[Dohare et al., Fig. 2b](https://www.nature.com/articles/s41586-024-07711-7/figures/2) added five CIFAR-100 classes at a time. One network kept its previous weights. Another started from scratch on all classes available at that stage. Each round compared the two networks on exactly the same classes, even as the task grew harder. The crossover depended on the training method.
+![The incremental baseline leads early. Training from scratch on the same classes leads after 40 classes.](../assets/retrain.svg)
 
-**Did the old network learn more slowly, or did it struggle with unfamiliar images?** [Berariu et al., p. 1](https://arxiv.org/pdf/2106.00042v2#page=1) spell out the distinction. [Lee et al., Fig. 2 and Appendix B](https://raw.githubusercontent.com/mlresearch/v235/main/assets/lee24d/lee24d.pdf#page=4) show why it matters. Warm-started and fresh models could both get nearly every training example right, yet the warm-started models made more mistakes on unseen examples.
+*Figure 1. Schematic of the baseline comparison in Fig. 2b. At 100 classes, the authors report 5% lower accuracy for the incremental network. The crossover point depends on the training method.*
 
-| What decision are you making? | What should you compare? |
+A third line in the original figure changes how I interpret the result. Continual backpropagation (CBP) periodically replaces a small fraction of low-utility units and removes the late disadvantage in this experiment. I would investigate which parameters to free for the next task before throwing away an entire network’s accumulated knowledge.
+
+### Two ways to fall behind
+
+[Berariu et al.’s clarification](https://arxiv.org/pdf/2106.00042v2#page=1) and [Lee et al.’s experiments](https://raw.githubusercontent.com/mlresearch/v235/main/assets/lee24d/lee24d.pdf#page=4) add an important qualification. Warm-started and fresh models could both classify almost every training image correctly, yet the warm-started model still made more mistakes on unfamiliar images. Faster optimization may do little to close that gap.
+
+| Observation | What I would check first |
 |---|---|
-| I have one hour left. Which model should I use? | Compare performance on unseen images after equal compute. |
-| Would the slower model catch up with more time? | Pick a training-loss threshold in advance. Record steps to reach it and validation error at that point. Count runs that never get there. |
-| Has the model forgotten old classes? | Track performance on the same old classes over time. |
+| Higher training loss after equal updates on the new task | Measure time to a common loss threshold. Report the fraction of runs that never reach it. |
+| Higher validation error even at matched training loss | Compare the features learned and the models’ reliance on noise in individual examples. |
+| New skills improve while earlier ones deteriorate | Track old tasks separately to measure forgetting. |
 
-If a validation gap survives at matched training loss, faster optimization alone may leave it intact. And a tie at the end can hide the fact that one model needed twice as long.
+**My conclusion.** Training history can impair later learning. I would plot new-task fit, generalization and old-task retention separately before deciding whether a reset is worth its cost.
 
-[👍 Vote for the matched-loss comparison](https://github.com/Wangyu0529/awesome-plasticity/issues/1#issuecomment-7761797655) · [中文](comparisons.zh.md#restart)
+Vote for a follow-up on [identical replay data](https://github.com/Wangyu0529/awesome-plasticity/issues/1#issuecomment-7761798031) or [generalization at matched training loss](https://github.com/Wangyu0529/awesome-plasticity/issues/1#issuecomment-7761797655).
 
+<a name="measurement"></a>
 <a name="labels"></a>
 <a name="1-rank-and-targets"></a>
 
-## Same four cards, different question. Can the slower learner win?
+## 02　Can one score capture plasticity?
 
-**Yes. Both models can even get every answer right while the winner changes.**
+**I would use a score to pick a starting model for a particular task. I would hesitate to carry that ranking over to a different task or training budget.**
 
-Imagine model A responds more strongly to color and model B to shape. Give each model one training step. Start both from their original weights for each question.
+### Four cards, two winners
 
-| Card | 🔴 Red circle | 🔵 Blue circle | 🟥 Red square | 🟦 Blue square |
-|---|---:|---:|---:|---:|
-| Is it red? | Yes | No | Yes | No |
-| Is it round? | Yes | Yes | No | No |
+Give two models a red circle, a blue circle, a red square and a blue square. Model A responds more strongly to color, B to shape. Train them for one step to distinguish colors. Restore both to their starting weights and give them one step to distinguish shapes.
 
-The target score is +1 for yes and −1 for no. A correct sign earns a correct answer. Here are the exact scores in our toy example.
+![Both models classify all four cards correctly. A has lower loss on color and B has lower loss on shape.](../assets/cards.svg)
 
-| After one step | Model A | Model B | Closer to the target scores |
-|---|---|---|---|
-| Color | +1, −1, +1, −1 | +0.25, −0.25, +0.25, −0.25 | A |
-| Shape | +0.25, +0.25, −0.25, −0.25 | +1, +1, −1, −1 | B |
+*Figure 2. A worked example. The target scores are +1 and −1. A score of +0.25 and a score of +1 both get a positive example right, but one is closer to the target. [Calculation](#calculation)*
 
-**Accuracy calls both rounds a tie, four out of four. Loss reduction picks a different winner in each round.** A claim that A is more plastic needs three details. What is it learning? How many steps does it get? What counts as success?
+Accuracy calls both rounds a tie. Loss reduction picks a different winner in each round. **A meaningful claim about learning speed needs a target, an update budget and a criterion for success.**
 
-[Lyle et al.](https://proceedings.mlr.press/v202/lyle23b.html) connected learning difficulties to the curvature of the loss surface. [Wang et al., pp. 5–6](https://arxiv.org/pdf/2605.09044#page=5) give counterexamples to predicting trainability from representation or neural tangent kernel rank alone. The cards illustrate one reason. Knowing that a model can adjust in two independent directions tells you little about which direction the next question will demand.
+### From inspecting a network to predicting its next update
 
-[Where does 0.25 come from?](#calculation) · [👍 Vote to test how often rankings flip in real networks](https://github.com/Wangyu0529/awesome-plasticity/issues/1#issuecomment-7761797285) · [中文](comparisons.zh.md#labels)
+[Lyle et al., ICML 2023](https://proceedings.mlr.press/v202/lyle23b.html) linked difficulty learning to changes in loss curvature, sometimes in the absence of saturated units. A [subsequent study](https://proceedings.mlr.press/v274/lyle25a.html) distinguished several mechanisms. Intervening on just one left other ways to fail.
 
-<a name="memory"></a>
-<a name="4-memory-and-fine-tuning"></a>
+This shifts my attention to the test of a prediction. [Wang et al., Theorems 3.4, 3.5 and 4.6 and Table 2](https://arxiv.org/pdf/2605.09044#page=5) give counterexamples where representation or neural tangent kernel rank alone can mislead. They use the strength and reliability of target gradients to bound one-step optimization gain under smoothness assumptions. They separately test rankings over several updates. The one-step result leaves longer horizons open to empirical testing.
 
-## After clearing temporary memory, can the model still learn a new language faster?
-
-**We don’t know yet. Testing the same language after a reset measures what survived. Testing how quickly the model picks up another language asks whether learning itself got easier.**
-
-Imagine a model reading a text in an unfamiliar language alongside its translation. The further it reads, the better it translates. What does that tell us about the next language?
-
-| How would you test it? | What can you learn? |
-|---|---|
-| Keep the context and continue reading. | [Sun et al.’s TTT](https://arxiv.org/abs/2407.04620) updates a hidden state inside the sequence. The model can use information it just read. |
-| Fine-tune earlier and later versions of one model. | [Springer et al., Figs. 1–2](https://arxiv.org/pdf/2503.19206#page=1) found that an extra 700 billion pretraining tokens left OLMo-1B worse off on several benchmarks after instruction tuning. |
-| Test how quickly the model learns a held-out language at several training stages. | [Hernandez-Garcia et al., preprint](https://arxiv.org/abs/2606.24752) used Vietnamese as a probe. Within the sizes they tested, the decline in adaptability appeared later in larger models. |
-
-**The missing comparison.** Train two matched models on the same material. Only one can use temporary memory during training. Clear that state, give both models the same examples in a new language, and allow updates to the same parameters. Measure progress from the first step to a fixed target and recheck earlier languages.
-
-If the advantage disappears when the memory is cleared, the evidence points to a benefit while that memory was available. If the advantage survives across several fresh languages, we have a reason to investigate whether temporary memory protects longer-term learning capacity.
-
-[👍 Vote for the fresh-language test](https://github.com/Wangyu0529/awesome-plasticity/issues/1#issuecomment-7761798364) · [中文](comparisons.zh.md#memory)
+I would label each diagnostic with **how much information it uses about the target task**. I might need to pick a base model before I have any labels. Once I have dozens of labeled examples, a short trial run becomes a useful baseline. A diagnostic that needs those same labels should pick the right model more often or cost less.
 
 <a name="reward"></a>
 <a name="5-identifying-a-rule"></a>
 
-## Could a two-second delay tell us how an animal learned to press a button?
+### A related problem in synaptic learning
 
-**If both rules make identical predictions for immediate rewards, a hundred more immediate rewards may tell us nothing about which rule is at work.**
+[Mehta et al.](https://openreview.net/forum?id=rI80PHlnFm) infer candidate synaptic rules from neural activity and behavior. [Ye et al.](https://openreview.net/forum?id=hJBPMSUNUG) find mathematically different rules with similar behavioral results. Near equilibrium, [Koplow et al.](https://openreview.net/forum?id=fSRmJOzMA1) show that different update processes can even produce a similar Hebbian signal.
 
-Imagine a button press leaves a brief trace of activity at a synapse. When a treat arrives, a reward signal strengthens that connection according to how much of the trace remains. Our two hypothetical rules differ only in how long the trace lasts.
+Here is how I would choose the next measurement. Imagine a button press leaves a brief trace of activity at a synapse. A reward strengthens the connection while that trace persists. In rule A the trace lasts less than a second. In rule B it lasts several seconds. Both predict strengthening if a treat arrives immediately. Delay the treat by two seconds and the predictions separate. The timing is illustrative.
 
-| When does the treat arrive? | Rule A, trace lasts under a second | Rule B, trace lasts several seconds |
+**My conclusion.** I value a diagnostic most when it predicts what happens under a change of conditions. Several explanations can fit the same history.
+
+Vote for a follow-up on [changing labels to test rankings](https://github.com/Wangyu0529/awesome-plasticity/issues/1#issuecomment-7761797285) or [delaying rewards to distinguish rules](https://github.com/Wangyu0529/awesome-plasticity/issues/1#issuecomment-7761798737).
+
+<a name="persistence"></a>
+<a name="memory"></a>
+<a name="4-memory-and-fine-tuning"></a>
+
+## 03　Does better memory help a model keep learning?
+
+**I want to see how much prior skill survived alongside the time it took to acquire the next skill.** A frozen model can preserve every weight while giving up the ability to update those weights.
+
+### What current methods protect
+
+| Approach | Evidence so far | Cost or limit to check |
 |---|---|---|
-| Immediately | Connection strengthens | Connection strengthens |
-| Two seconds later | Trace gone, no strengthening | Trace present, connection strengthens |
+| [HLOP](https://openreview.net/forum?id=MeB86edZ1P) protects directions used by old tasks | Projected updates help reduce interference in spiking networks. | A later task may need some of those same directions. |
+| [CBP](https://www.nature.com/articles/s41586-024-07711-7) and [ReDo](https://proceedings.mlr.press/v202/sokar23a/sokar23a.pdf#page=5) recycle selected units | Selective replacement can improve later performance in the continual learning and RL settings tested. | An infrequently active unit may support a rare but important skill. |
+| [L2 Init](https://proceedings.mlr.press/v274/kumar25a.html) pulls parameters toward initialization | This mitigates plasticity loss across several nonstationary supervised tasks. | Measure the effect of the regularization strength on current fit and retention. |
+| [TTT](https://arxiv.org/abs/2407.04620) writes to a fast state | A model can update its hidden state to use information it just read. | The backbone’s adaptability after clearing that state remains a separate test. |
 
-[Mehta et al.](https://openreview.net/forum?id=rI80PHlnFm) infer synaptic rules from activity and behavior. [Ye et al.](https://openreview.net/forum?id=hJBPMSUNUG) find mathematically different rules with similar behavioral results. [Koplow et al.](https://openreview.net/forum?id=fSRmJOzMA1) go one step further. Near equilibrium, several update processes can produce a learning signal that looks Hebbian.
+I would retest these interventions whenever the learning environment changes. [Plasticity injection](https://proceedings.neurips.cc/paper_files/paper/2023/hash/75101364dc3aa7772d27528ea504472b-Abstract-Conference.html) helped on some Atari games. [Juliani and Ash, §5](https://proceedings.neurips.cc/paper_files/paper/2024/file/ce7984e36d58659211a8dc7d5457cd6f-Paper-Conference.pdf#page=8) found less consistent gains in PPO experiments. An algorithm change can alter both data collection and prediction targets.
 
-**Choose the next experiment where the candidate explanations disagree most.** Two seconds is illustrative. In a real study, use the fitted rules to choose a delay before running the test, then check predictions for both behavior and synaptic changes. Ruling out one candidate may still leave several compatible rules.
+### Three times to test a language model
 
-[👍 Vote for the reward-delay test](https://github.com/Wangyu0529/awesome-plasticity/issues/1#issuecomment-7761798737) · [中文](comparisons.zh.md#reward)
+**At the end of pretraining.** [Han et al.](https://arxiv.org/html/2602.11137v2) found that the weight decay setting favored by base validation loss could lose after fine-tuning. [Springer et al.](https://arxiv.org/pdf/2503.19206#page=1) reported that OLMo-1B trained on 3 trillion tokens trailed its 2.3-trillion-token counterpart on several benchmarks after instruction tuning. I would reserve a little compute for trial fine-tuning before choosing a base model.
+
+**Throughout training.** [Hernandez-Garcia et al., preprint](https://arxiv.org/abs/2606.24752) repeatedly probed adaptation to held-out Vietnamese during multilingual training. Larger models showed a later decline within the tested range of 5M–314M non-embedding parameters. The result leaves open how much further that trend extends.
+
+**After clearing context.** The comparison I most want to see starts with two matched models trained on the same material. Only one can use temporary memory during training. Clear the temporary state and teach both a new language with the same examples, compute and set of trainable parameters.
+
+![Proposed test with and without temporary memory during training. Clear the state before comparing adaptation to a new language.](../assets/memory.svg)
+
+*Figure 3. Proposed experiment. Check initial performance, then compare examples needed to reach a common target and re-evaluate earlier languages.*
+
+**My conclusion.** Testing the language just learned after clearing memory measures what survived. Teaching another language can reveal whether learning itself got easier. With a fixed compute budget and a common limit on lost skills, I would favor the method that needs fewer examples for the next task.
+
+[👍 Vote for the fresh-language test](https://github.com/Wangyu0529/awesome-plasticity/issues/1#issuecomment-7761798364)　·　[All proposals](https://github.com/Wangyu0529/awesome-plasticity/issues/1)
 
 ---
 
 <a name="calculation"></a>
 
-### Where does 0.25 come from?
+<details>
+<summary>Appendix · The four-card calculation</summary>
 
 Encode red and blue as $c=\pm1$ and round and square as $s=\pm1$. Model A predicts $w_1 c+w_2 s/2$. Model B predicts $w_1 c/2+w_2 s$. Start each round at zero weights and take one gradient step with learning rate 1 on half the mean squared error across the cards.
 
 For color, $cs$ averages to zero, so only the color weight changes. A’s color weight becomes 1 and its score is $c$. B’s weight becomes $1/2$ and multiplies the input $c/2$, giving $c/4$. Loss drops from $1/2$ to 0 for A and $9/32$ for B. Shape swaps their roles. Both feature matrices have full column rank and identical singular values.
 
-This construction shows that a target change can reverse rankings. It does not simulate prolonged training or estimate the frequency of reversals in real networks. [Back to the cards](#labels)
+This construction establishes a possible reversal. It does not simulate prolonged training or estimate how often rankings flip in real networks.
 
-Study results are linked to their sources. The cards and delayed treat are teaching examples. The follow-up experiments are proposals. We have not independently reproduced these studies.
+</details>
+
+This selective review draws on the [paper index](by-question.md). The interpretations, teaching examples and proposed tests are editorial contributions. The reported experiments have not been independently reproduced here.
