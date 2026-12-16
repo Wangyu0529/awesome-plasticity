@@ -36,6 +36,8 @@
       "minor": "Spiking and Biological Systems"
     }
   ],
+  "axis": "memory",
+  "reading_note_zh": "用局部 Hebbian 更新学习后继特征，关注序列转移信息能保留多久。",
   "question": "memory",
   "reading_note": "Local Hebbian updates learn successor features in partially observable sequences. Inspect how long the learned transitions persist."
 }

@@ -39,6 +39,8 @@
       "minor": "Continual Vision and Supervised Learning"
     }
   ],
+  "axis": "dynamics",
+  "reading_note_zh": "通过统计检验决定何时重置低活跃单元。小型 Transformer 实验还加入了注意力正则化。",
   "question": "fit",
   "reading_note": "A statistical test triggers resets of inactive units. In the small Transformer experiments, attention also receives regularization."
 }

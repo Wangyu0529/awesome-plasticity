@@ -39,6 +39,8 @@
   "pages": "56719-56789",
   "arxiv": "2503.19206",
   "first_preprint_date": "2025-03-24",
+  "axis": "statistics",
+  "reading_note_zh": "延长预训练后，部分模型的指令微调成绩下降。需要分开看新技能获得和旧能力损伤。",
   "question": "transfer",
   "reading_note": "Longer pretraining can hurt performance after instruction tuning. Separate target acquisition from damage to other skills."
 }

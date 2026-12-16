@@ -1,6 +1,6 @@
 # 下一次学习的代价
 
-[首页](../README.md)　·　[English](comparisons.md)　·　[开放问题](open-questions.zh.md)　·　[文献目录](by-question.md)　·　[早期调研](review.md)
+[首页](../README.md)　·　[English](comparisons.md)　·　[开放问题](open-questions.zh.md)　·　[六条主轴](../README.md#axes) · [按证据查论文](by-question.md)　·　[早期调研](review.md)
 
 我读可塑性论文时，最在意的是训练曲线结束以后的事。设想两个模型今天得分相同，明天碰上一个没学过的任务，一个只要几十个例子就能上手，另一个却要从头练。只看今天的排行榜，这个差别完全看不见。
 

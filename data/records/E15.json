@@ -42,6 +42,8 @@
       "minor": "Continual Reinforcement Learning"
     }
   ],
+  "axis": "dynamics",
+  "reading_note_zh": "改变激活函数的负半轴，研究持续适应能力。",
   "question": "fit",
   "reading_note": "Varies the negative branch of activations and measures continued adaptation across supervised and control tasks."
 }

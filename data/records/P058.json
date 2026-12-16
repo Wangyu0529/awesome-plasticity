@@ -37,6 +37,8 @@
     }
   ],
   "accessed": "2026-10-08",
+  "axis": "dynamics",
+  "reading_note_zh": "连续切换预测目标会拖慢后续学习。InFeR 将特征拉回初始表征附近。",
   "question": "fit",
   "reading_note": "Sequential prediction targets can slow later updates. InFeR regularizes features toward their initial representations."
 }

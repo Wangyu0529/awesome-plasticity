@@ -37,6 +37,8 @@
       "minor": "Continual Vision and Supervised Learning"
     }
   ],
+  "axis": "statistics",
+  "reading_note_zh": "即使数据分布平稳，热启动也可能影响泛化。DASH 选择性收缩权重，减轻对样本噪声的记忆。",
   "question": "transfer",
   "reading_note": "Even stationary data can expose a warm-start gap. DASH selectively shrinks weights to reduce memorization of sample noise."
 }

@@ -40,6 +40,8 @@
       "minor": "Continual Reinforcement Learning"
     }
   ],
+  "axis": "geometry",
+  "reading_note_zh": "在强化学习中混合固定分支与可训练分支，输出变化的上界依赖具体架构。",
   "question": "agent",
   "reading_note": "Interpolates fixed and learned branches under several RL shifts. Bounds on output change depend on the architecture."
 }

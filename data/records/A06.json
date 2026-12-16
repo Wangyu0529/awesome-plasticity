@@ -35,6 +35,8 @@
       "minor": "Continual Reinforcement Learning"
     }
   ],
+  "axis": "dynamics",
+  "reading_note_zh": "在所测 PPO 任务中，注入和 CReLU 的收益没有此前离策略实验中稳定。",
   "question": "agent",
   "reading_note": "In the tested PPO settings, injection and CReLU give less consistent gains than in prior off-policy studies."
 }

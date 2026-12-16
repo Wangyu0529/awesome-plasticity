@@ -38,6 +38,8 @@
   "volume": "202",
   "pages": "32145-32168",
   "pdf_url": "https://proceedings.mlr.press/v202/sokar23a/sokar23a.pdf",
+  "axis": "dynamics",
+  "reading_note_zh": "ReDo 回收低活跃单元。分别追踪休眠比例和回报，才能看清干预改变了什么。",
   "question": "agent",
   "reading_note": "ReDo recycles low-activity units. Compare dormancy and return separately to see what the intervention changes."
 }

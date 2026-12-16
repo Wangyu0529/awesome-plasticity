@@ -38,6 +38,8 @@
   "verification_note": "OpenReview 公开索引的会议摘要与 venueid NeurIPS.cc/2026/Conference。另核对 arXiv 版本第 5–6 页定理陈述与第 8 页表 2，未独立验证证明。",
   "accessed": "2026-12-16",
   "arxiv": "2605.09044",
+  "axis": "dynamics",
+  "reading_note_zh": "秩可能给出错误排序。作者引入目标梯度，在特定假设下给出单步优化增益的下界。",
   "question": "diagnostic",
   "reading_note": "Rank alone can misorder checkpoints for a given target. Optimization readiness uses target gradients and bounds one-step gain under assumptions.",
   "pdf_url": "https://arxiv.org/pdf/2605.09044"

@@ -1,6 +1,6 @@
 # Open questions
 
-[Home](../README.md) · [中文](open-questions.zh.md) · [Three core questions](comparisons.md) · [Paper index](by-question.md)
+[Home](../README.md) · [中文](open-questions.zh.md) · [Three core questions](comparisons.md) · [Six perspectives](../README.md#axes) · [Evidence](by-question.md)
 
 **A model can get better at what it does today and slower at learning what comes next.** I want to know when these two abilities diverge, and whether we can preserve both.
 

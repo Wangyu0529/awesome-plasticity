@@ -36,6 +36,8 @@
     }
   ],
   "accessed": "2026-10-08",
+  "axis": "statistics",
+  "reading_note_zh": "2023 年补注澄清，热启动和从头训练的误差相近时，热启动模型在留出数据上仍可能落后。",
   "question": "transfer",
   "reading_note": "A warm start can worsen held-out performance even with comparable training error. Read the authors’ 2023 clarification."
 }

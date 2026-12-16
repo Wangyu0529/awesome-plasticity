@@ -35,6 +35,8 @@
       "minor": "Long-Context and Sequence Memory"
     }
   ],
+  "axis": "memory",
+  "reading_note_zh": "研究关联记忆如何支持组合和上下文预测，可与后续扩大规模的工作对读。",
   "question": "memory",
   "reading_note": "Tests how associative memories support composition and in-context prediction. Compare with the later scaling study."
 }

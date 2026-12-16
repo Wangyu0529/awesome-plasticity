@@ -36,6 +36,8 @@
       "minor": "Spiking and Biological Systems"
     }
   ],
+  "axis": "metaplasticity",
+  "reading_note_zh": "用变化较慢的输出信号稳定突触更新。抗噪声和跨任务适应需要不同的检验。",
   "question": "rule",
   "reading_note": "A slowly varying output signal stabilizes synaptic updates. Robustness to noise and adaptation across task switches require different tests."
 }

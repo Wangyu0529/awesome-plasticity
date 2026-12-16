@@ -42,6 +42,8 @@
       "minor": "Continual Reinforcement Learning"
     }
   ],
+  "axis": "dynamics",
+  "reading_note_zh": "在 DrQ-v2 视觉任务中，价值网络和经验回放的时机都会影响表现。",
   "question": "agent",
   "reading_note": "In visual DrQ-v2 tasks, the critic and the timing of replay matter. The module comparison is specific to this training setup."
 }

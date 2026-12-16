@@ -39,6 +39,8 @@
     }
   ],
   "accessed": "2026-10-08",
+  "axis": "dynamics",
+  "reading_note_zh": "用更新间的相互作用联系遗忘与未来可学习性，预测还需在未见任务上检验。",
   "question": "diagnostic",
   "reading_note": "Links update interactions to forgetting and future learnability. Evaluate predictions on fresh future tasks."
 }

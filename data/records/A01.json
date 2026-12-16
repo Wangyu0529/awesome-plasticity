@@ -47,6 +47,8 @@
       "minor": "Resets, Regeneration, and Active Forgetting"
     }
   ],
+  "axis": "dynamics",
+  "reading_note_zh": "CIFAR-100 逐批增加类别时，即使保留全部旧样本，接着练的模型也会落后于从头重训的模型（图 2b）。",
   "question": "transfer",
   "reading_note": "As CIFAR-100 grows, the incremental baseline falls behind retraining on the same classes. Old examples remain available (Fig. 2b)."
 }

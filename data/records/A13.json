@@ -37,6 +37,8 @@
       "minor": "Continual Vision and Supervised Learning"
     }
   ],
+  "axis": "information",
+  "reading_note_zh": "用合成记忆任务估计局部冗余度的下界，据此筛选适合下游任务的模型检查点。",
   "question": "diagnostic",
   "reading_note": "Estimates a lower bound on local redundancy via synthetic targets to rank checkpoints for downstream use."
 }

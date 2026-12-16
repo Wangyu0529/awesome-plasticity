@@ -36,6 +36,8 @@
       "minor": "Continual Vision and Supervised Learning"
     }
   ],
+  "axis": "dynamics",
+  "reading_note_zh": "将参数拉回初始值以维持后续学习能力。普通 L2 正则化的参照点是零。",
   "question": "fit",
   "reading_note": "Pulls parameters toward their initial values to preserve later learning. The reference point differs from ordinary L2 regularization."
 }

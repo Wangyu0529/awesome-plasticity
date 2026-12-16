@@ -43,6 +43,8 @@
       "minor": "Language Models and Post-Training"
     }
   ],
+  "axis": "statistics",
+  "reading_note_zh": "增大权重衰减可能让基座损失变差，却改善微调表现。机制解释仍以相关性为主。",
   "question": "transfer",
   "reading_note": "Higher pretraining weight decay can improve fine-tuning despite worse base loss. The proposed mechanistic links are correlational."
 }

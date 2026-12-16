@@ -40,6 +40,8 @@
       "minor": "Spiking and Biological Systems"
     }
   ],
+  "axis": "metaplasticity",
+  "reading_note_zh": "在给定假设下，将脉冲时序规则联系到带噪梯度下降。",
   "question": "rule",
   "reading_note": "Relates a particular spike-timing rule to noisy gradient descent under specific dynamical assumptions."
 }

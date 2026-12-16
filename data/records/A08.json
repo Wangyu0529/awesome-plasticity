@@ -43,6 +43,8 @@
       "minor": "Continual Reinforcement Learning"
     }
   ],
+  "axis": "geometry",
+  "reading_note_zh": "把每步输出漂移与神经切线核的谱联系起来。C-CHAIN 也改变了步长。",
   "question": "diagnostic",
   "reading_note": "Relates changes in network outputs per update to the neural tangent kernel (NTK) spectrum. C-CHAIN also changes the step size."
 }

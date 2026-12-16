@@ -40,6 +40,8 @@
       "minor": "Continual Reinforcement Learning"
     }
   ],
+  "axis": "dynamics",
+  "reading_note_zh": "注入新分支的瞬间预测不变，随后部分 Atari 任务突破平台期，代价是额外计算和存储。",
   "question": "agent",
   "reading_note": "Injection preserves the prediction at the switch. Some Atari plateaus improve afterwards, at extra memory and compute cost."
 }

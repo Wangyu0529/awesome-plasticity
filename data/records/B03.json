@@ -38,6 +38,8 @@
       "minor": "Spiking and Biological Systems"
     }
   ],
+  "axis": "geometry",
+  "reading_note_zh": "学习旧活动子空间，用投影减少对旧任务的干扰。",
   "question": "retention",
   "reading_note": "A Hebbian estimate of an activity subspace guides projection to protect previous tasks in spiking networks."
 }

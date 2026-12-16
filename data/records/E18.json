@@ -51,6 +51,8 @@
       "minor": "Language Models and Post-Training"
     }
   ],
+  "axis": "geometry",
+  "reading_note_zh": "恢复防遗忘约束下受抑制的梯度方向，对照新旧任务的得分。",
   "question": "retention",
   "reading_note": "Restores weak gradient directions under anti-forgetting constraints. Inspect both old and new scores."
 }

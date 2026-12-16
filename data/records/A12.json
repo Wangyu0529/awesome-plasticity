@@ -47,6 +47,8 @@
       "minor": "Continual Reinforcement Learning"
     }
   ],
+  "axis": "geometry",
+  "reading_note_zh": "分析任务切换时 Hessian 矩阵的谱坍缩，理论条件针对线性化的 ReLU 模型。",
   "question": "diagnostic",
   "reading_note": "Examines Hessian spectral collapse at task switches. The theoretical conditions concern a linearized ReLU model."
 }

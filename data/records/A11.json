@@ -47,6 +47,8 @@
       "minor": "Continual Reinforcement Learning"
     }
   ],
+  "axis": "geometry",
+  "reading_note_zh": "用各层雅可比矩阵的奇异值调节信号传播，再通过新任务检验适应效果。",
   "question": "diagnostic",
   "reading_note": "Uses layer Jacobian singular values to regulate signal propagation. Actual adaptation still needs a task-level test."
 }

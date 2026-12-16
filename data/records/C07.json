@@ -35,6 +35,8 @@
       "minor": "Long-Context and Sequence Memory"
     }
   ],
+  "axis": "memory",
+  "reading_note_zh": "改变关联记忆的内部目标与保持规则，分别评估召回和序列建模。",
   "question": "memory",
   "reading_note": "Varies the internal objective and retention rule of associative memories, then tests recall and sequence modeling."
 }

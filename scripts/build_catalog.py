@@ -103,6 +103,73 @@ def paper_list_sections(records):
             lines.append("")
     return "\n".join(lines).rstrip()
 
+# A perspective selects the question we bring to a study. The evidence index
+# below classifies the result we can actually read from it.
+AXES = {
+    "dynamics": ("Learning Dynamics", "学习动力学",
+                 "Compare trials to master a turn at two training stages.",
+                 "比较早期和晚期的模型学转弯要练几次。"),
+    "geometry": ("Functional Geometry", "函数几何",
+                 "Improve the turn while preserving the straight gait.",
+                 "寻找改善转弯又保住直行步态的更新方向。"),
+    "information": ("Information Theory", "信息论",
+                    "Measure how well a sign predicts the next action.",
+                    "量化路标为预测转向提供了多少信息。"),
+    "statistics": ("Statistical Learning Theory", "统计学习理论",
+                   "Match practice scores, then try unfamiliar bends.",
+                   "练习成绩相当时，换条陌生弯道再比。"),
+    "memory": ("Memory & Timescales", "记忆与时间尺度",
+               "Clear short-term state and retest the turn.",
+               "清空短期状态，复测转弯技巧保留了多少。"),
+    "metaplasticity": ("Neuroscience & Metaplasticity", "神经科学与元可塑性",
+                       "Repeat the same stimulus after practice and compare synaptic changes.",
+                       "练习前后给同样的刺激，比较突触的变化。"),
+}
+
+
+def by_axis(records):
+    papers = [r for r in records if r["entry_type"] not in RESOURCES]
+    preprints = sum(r["entry_type"] == "预印本" for r in papers)
+    lines = [
+        "| Axis · 主轴 | Six tests · 六种检验 |",
+        "|---|---|",
+    ]
+    for number, (key, (name, zh, cue, cue_zh)) in enumerate(AXES.items(), 1):
+        rows = [r for r in papers if r["axis"] == key]
+        lines.append(f"| **[{number:02}　{name}](docs/axes/{key}.md)**<br>"
+                     f"[{zh}](docs/axes/{key}.md#zh) ({len(rows)}) | {cue}<br>{cue_zh} |")
+    lines += ["", f"**{len(papers)} papers** (including {preprints} preprints) · "
+              f"**{len(records) - len(papers)} companion resources**"]
+    return "\n".join(lines)
+
+
+def paper_table(rows, *, bilingual):
+    lines = ["| Study · 论文 | Reading note · 导读 |" if bilingual else "| Study | What to look for |",
+             "|---|---|"]
+    root = "../.." if bilingual else ".."
+    for r in sorted(rows, key=lambda x: (x["year"], x["title"])):
+        venue = venue_en(r["venue"])
+        if str(r["year"]) not in venue:
+            venue += " " + str(r["year"])
+        if r["entry_type"] == "预印本":
+            venue = f"Preprint · {venue}"
+        code = r.get("code_url") or r.get("code")
+        links = f"[Record]({root}/data/records/{r['review_id']}.json)"
+        if code:
+            links += f" · [Code]({code})"
+        study = f"[{clean(r['title'])}]({r['url']})<br>{clean(venue)} · {links}"
+        note = clean(r["reading_note"])
+        fragment = "paper-" + r["review_id"].lower()
+        if bilingual:
+            study = f'<a name="{fragment}"></a>' + study
+            note += "<br>" + clean(r["reading_note_zh"])
+        else:
+            key = r["axis"]
+            note += f"<br>[{AXES[key][0]} · {AXES[key][1]}](axes/{key}.md#{fragment})"
+        lines.append(f"| {study} | {note} |")
+    return "\n".join(lines)
+
+
 # Each paper contributes one focal claim. Methods and settings are separate facets.
 QUESTIONS = {
     "fit": ("Fitting a new target", "新任务拟合", "Training loss over updates or a probe learning curve"),
@@ -119,16 +186,10 @@ RESOURCES = {"解读/播客", "代码"}
 def by_question(records):
     papers = [r for r in records if r["entry_type"] not in RESOURCES]
     groups = {q: [r for r in papers if r["question"] == q] for q in QUESTIONS}
-    preprints = sum(r["entry_type"] == "预印本" for r in papers)
-    overview = [
-        f"**{len(papers)} papers** (including {preprints} preprints) · "
-        f"**{len(records) - len(papers)} companion resources**",
-        "",
-    ]
     sections = [
-        "# Paper index · 论文目录",
+        "# Evidence index · 按证据查论文",
         "",
-        "[Home](../README.md) · [English review](comparisons.md) · [中文综述](comparisons.zh.md) · [Methods and code](index.md)",
+        "[Six perspectives · 六条主轴](../README.md#axes) · [English review](comparisons.md) · [中文综述](comparisons.zh.md) · [Methods and code](index.md)",
         "",
         "The [review](comparisons.md) develops three arguments. This index groups the papers by "
         "the evidence behind them. Each study appears once, under the claim selected for its reading note. "
@@ -143,40 +204,18 @@ def by_question(records):
         if not rows:
             continue
         sections.append(f"- [{name} · {zh}](#{anchor(name)}) ({len(rows)})")
-    for label, keys in [
-        ("Learning · 学习表现", ("fit", "transfer", "retention")),
-        ("Behavior · 行为与记忆", ("agent", "memory")),
-        ("Explanation · 机制", ("diagnostic", "rule")),
-    ]:
-        links = [
-            f"[{QUESTIONS[key][0]}](docs/by-question.md#{anchor(QUESTIONS[key][0])}) ({len(groups[key])})"
-            for key in keys if groups[key]
-        ]
-        if links:
-            overview.append(f"- **{label}**　" + " · ".join(links))
     for q, (name, zh, measure) in QUESTIONS.items():
         if not groups[q]:
             continue
         sections += ["", f"## {name}", "",
                      f"**{zh}** · {measure}", "",
-                     "| Study | What to look for |", "|---|---|"]
-        for r in sorted(groups[q], key=lambda x: (x["year"], x["title"])):
-            venue = venue_en(r["venue"])
-            if str(r["year"]) not in venue:
-                venue += " " + str(r["year"])
-            if r["entry_type"] == "预印本":
-                venue = f"Preprint · {venue}"
-            code = r.get("code_url") or r.get("code")
-            links = f"[Record](../data/records/{r['review_id']}.json)"
-            if code:
-                links += f" · [Code]({code})"
-            sections.append(f"| [{clean(r['title'])}]({r['url']})<br>{clean(venue)} · {links} | {clean(r['reading_note'])} |")
-    return "\n".join(overview), "\n".join(sections) + "\n"
+                     paper_table(groups[q], bilingual=False)]
+    return "\n".join(sections) + "\n"
 
 
 def cross_index(records):
     lines = ["# Methods, settings and resources", "",
-             "[Home](../README.md) · [One entry per paper](by-question.md) · [中文综述](review.md)", "",
+             "[Six perspectives · 六条主轴](../README.md#axes) · [Evidence index](by-question.md) · [English review](comparisons.md) · [中文综述](comparisons.zh.md)", "",
              "Use these overlapping tags to find a particular method or setting. "
              "Reviews here are commentary, podcasts and author posts.", ""]
     used = {(c["major"], c["minor"]) for r in records for c in r["classifications"]}
@@ -191,7 +230,7 @@ def replace_generated_block(text, name, content):
     begin = f"<!-- BEGIN: GENERATED {name} -->"
     end = f"<!-- END: GENERATED {name} -->"
     if begin not in text or end not in text:
-        raise SystemExit(f"README is missing generated block: {name}")
+        raise SystemExit(f"Missing generated block: {name}")
     before, remainder = text.split(begin, 1)
     _, after = remainder.split(end, 1)
     return before + begin + "\n\n" + content + "\n\n" + end + after
@@ -283,9 +322,11 @@ def load():
         if not r.get("entry_type"):
             raise SystemExit(f"{r['review_id']}: missing entry type")
         if r["entry_type"] not in RESOURCES:
+            if r.get("axis") not in AXES:
+                raise SystemExit(f"{r['review_id']}: unknown research axis")
             if r.get("question") not in QUESTIONS:
                 raise SystemExit(f"{r['review_id']}: unknown research question")
-            for key in ("reading_note", "tasks", "key_findings", "limitations"):
+            for key in ("reading_note", "reading_note_zh", "tasks", "key_findings", "limitations"):
                 if not str(r.get(key) or "").strip():
                     raise SystemExit(f"{r['review_id']}: missing {key}")
         posted = r.get("first_preprint_date")
@@ -314,7 +355,8 @@ def build(records):
         ("venue", "发表场所/来源"), ("status", "状态"), ("url", "原文链接"),
         ("doi", "DOI"), ("category", "主题"), ("key_findings", "核心发现"),
         ("tasks", "实验设置"), ("limitations", "阅读边界"), ("code_url", "代码"),
-        ("accessed", "核验日期"), ("question", "主问题"), ("reading_note", "英文导读")]
+        ("accessed", "核验日期"), ("question", "主问题"), ("reading_note", "英文导读"),
+        ("axis", "研究主轴"), ("reading_note_zh", "中文导读")]
     with (OUT / "catalog.csv").open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow([label for _, label in columns])
@@ -330,11 +372,16 @@ def build(records):
                     value = r.get("code", "")
                 row.append(value or "")
             writer.writerow(row)
-    overview, paper_table = by_question(records)
     readme = ROOT / "README.md"
-    text = replace_generated_block(readme.read_text(encoding="utf-8"), "QUESTIONS", overview)
+    text = replace_generated_block(readme.read_text(encoding="utf-8"), "AXES", by_axis(records))
     readme.write_text(text, encoding="utf-8")
-    (ROOT / "docs" / "by-question.md").write_text(paper_table, encoding="utf-8")
+    for key in AXES:
+        path = ROOT / "docs" / "axes" / (key + ".md")
+        rows = [r for r in records if r["entry_type"] not in RESOURCES and r["axis"] == key]
+        page = replace_generated_block(path.read_text(encoding="utf-8"), "PAPERS",
+                                       paper_table(rows, bilingual=True))
+        path.write_text(page, encoding="utf-8")
+    (ROOT / "docs" / "by-question.md").write_text(by_question(records), encoding="utf-8")
     (ROOT / "docs" / "index.md").write_text(cross_index(records), encoding="utf-8")
     build_bib(records)
 

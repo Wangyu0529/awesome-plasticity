@@ -39,6 +39,8 @@
   "volume": "162",
   "pages": "16828-16847",
   "pdf_url": "https://proceedings.mlr.press/v162/nikishin22a/nikishin22a.pdf",
+  "axis": "dynamics",
+  "reading_note_zh": "过度训练早期数据会妨碍智能体利用后续经验。",
   "question": "agent",
   "reading_note": "Overweighting early experience can hurt later control. Compare the effects of partial resets across replay ratios."
 }

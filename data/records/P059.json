@@ -40,6 +40,8 @@
     }
   ],
   "accessed": "2026-10-08",
+  "axis": "dynamics",
+  "reading_note_zh": "以预测改变的速度度量学习能力。即使没有饱和单元，学习仍可能变慢。",
   "question": "fit",
   "reading_note": "Studies how rapidly predictions can change. Reduced plasticity can occur even in the absence of saturated units."
 }

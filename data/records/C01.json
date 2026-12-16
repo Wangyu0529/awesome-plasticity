@@ -42,6 +42,8 @@
   ],
   "code_url": "https://github.com/facebookresearch/language-model-plasticity",
   "code_checked": "2026-12-16",
+  "axis": "statistics",
+  "reading_note_zh": "周期性重置词嵌入能加快所测掩码语言模型学习新语言，结论受分词器和训练目标限制。",
   "question": "transfer",
   "reading_note": "Periodic embedding resets speed adaptation to new languages in masked language models. The tokenizer and objective matter."
 }

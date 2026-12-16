@@ -47,6 +47,8 @@
   ],
   "code_url": "https://github.com/xmu-rl-3dv/ReBorn",
   "code_checked": "2026-12-16",
+  "axis": "dynamics",
+  "reading_note_zh": "ReBorn 在价值分解网络中重新分配神经元活动，在给定假设下保留动作偏好。",
   "question": "agent",
   "reading_note": "ReBorn redistributes activity in value-factorization networks while protecting action preferences under stated assumptions."
 }

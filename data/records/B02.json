@@ -48,6 +48,8 @@
       "minor": "Continual Reinforcement Learning"
     }
   ],
+  "axis": "metaplasticity",
+  "reading_note_zh": "借鉴果蝇选择性弱化记忆的机制。比较适应收益时，也要复测原有能力。",
   "question": "retention",
   "reading_note": "A fly-inspired system weakens selected memories to adapt. Check what prior performance was sacrificed for that gain."
 }

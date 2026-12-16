@@ -36,6 +36,8 @@
       "minor": "Spiking and Biological Systems"
     }
   ],
+  "axis": "metaplasticity",
+  "reading_note_zh": "接近稳态时，正则化能让不同更新过程呈现相似的 Hebbian 信号。",
   "question": "rule",
   "reading_note": "Near equilibrium, regularization can yield Hebbian-looking updates even when the underlying computation differs."
 }

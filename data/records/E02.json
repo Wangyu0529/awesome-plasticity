@@ -39,6 +39,8 @@
       "minor": "Continual Reinforcement Learning"
     }
   ],
+  "axis": "dynamics",
+  "reading_note_zh": "在 SAC 中，干预同时改变过估计、过拟合与可塑性。只看回报很难区分三者。",
   "question": "agent",
   "reading_note": "In SAC, interventions change overestimation, overfitting and plasticity together. Return alone cannot separate them."
 }

@@ -42,6 +42,8 @@
       "minor": "Continual Vision and Supervised Learning"
     }
   ],
+  "axis": "dynamics",
+  "reading_note_zh": "用有限时间李雅普诺夫指数区分拟合困难与训练不稳定伴随的测试表现下降。",
   "question": "diagnostic",
   "reading_note": "Distinguishes failure to fit from unstable dynamics with degraded test performance using finite-time Lyapunov exponents."
 }

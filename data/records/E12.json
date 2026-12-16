@@ -35,6 +35,8 @@
       "minor": "Continual Reinforcement Learning"
     }
   ],
+  "axis": "dynamics",
+  "reading_note_zh": "在 PPO 策略网络中结合重置与蒸馏。保留旧行为需要额外训练。",
   "question": "agent",
   "reading_note": "Combines reset and distillation in a PPO actor. Distillation can preserve knowledge while adding a training cost."
 }

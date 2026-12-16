@@ -34,6 +34,8 @@
       "minor": "Language Models and Post-Training"
     }
   ],
+  "axis": "dynamics",
+  "reading_note_zh": "在多语言训练中反复试学越南语。所测范围内，较大模型的试学表现较晚开始下降。",
   "question": "fit",
   "reading_note": "Repeatedly probes a held-out language during multilingual training. Larger models delay the observed decline within the tested range."
 }

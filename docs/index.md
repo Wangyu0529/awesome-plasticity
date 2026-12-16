@@ -1,6 +1,6 @@
 # Methods, settings and resources
 
-[Home](../README.md) · [One entry per paper](by-question.md) · [中文综述](review.md)
+[Six perspectives · 六条主轴](../README.md#axes) · [Evidence index](by-question.md) · [English review](comparisons.md) · [中文综述](comparisons.zh.md)
 
 Use these overlapping tags to find a particular method or setting. Reviews here are commentary, podcasts and author posts.
 

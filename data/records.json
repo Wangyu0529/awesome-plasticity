@@ -48,6 +48,8 @@
         "minor": "Resets, Regeneration, and Active Forgetting"
       }
     ],
+    "axis": "dynamics",
+    "reading_note_zh": "CIFAR-100 逐批增加类别时，即使保留全部旧样本，接着练的模型也会落后于从头重训的模型（图 2b）。",
     "question": "transfer",
     "reading_note": "As CIFAR-100 grows, the incremental baseline falls behind retraining on the same classes. Old examples remain available (Fig. 2b)."
   },
@@ -93,6 +95,8 @@
         "minor": "Continual Reinforcement Learning"
       }
     ],
+    "axis": "dynamics",
+    "reading_note_zh": "注入新分支的瞬间预测不变，随后部分 Atari 任务突破平台期，代价是额外计算和存储。",
     "question": "agent",
     "reading_note": "Injection preserves the prediction at the switch. Some Atari plateaus improve afterwards, at extra memory and compute cost."
   },
@@ -145,6 +149,8 @@
     ],
     "code_url": "https://github.com/dojeon-ai/PLASTIC",
     "code_checked": "2026-12-16",
+    "axis": "statistics",
+    "reading_note_zh": "在 CIFAR 对照中，改变输入与改变标签考验不同组件。强化学习中的组合干预同时改变了多项因素。",
     "question": "fit",
     "reading_note": "Changing inputs and changing labels stress different components in the CIFAR controls. The combined RL intervention changes several at once."
   },
@@ -196,6 +202,8 @@
     ],
     "code_url": "https://github.com/dojeon-ai/Hare-Tortoise",
     "code_checked": "2026-12-16",
+    "axis": "statistics",
+    "reading_note_zh": "恢复拟合能力后，热启动模型仍可能存在泛化差距。慢网络为快网络提供周期性重启点。",
     "question": "transfer",
     "reading_note": "Restoring fit can leave a warm-start generalization gap. A slow moving average supplies weights for periodic restarts."
   },
@@ -238,6 +246,8 @@
         "minor": "Continual Vision and Supervised Learning"
       }
     ],
+    "axis": "statistics",
+    "reading_note_zh": "即使数据分布平稳，热启动也可能影响泛化。DASH 选择性收缩权重，减轻对样本噪声的记忆。",
     "question": "transfer",
     "reading_note": "Even stationary data can expose a warm-start gap. DASH selectively shrinks weights to reduce memorization of sample noise."
   },
@@ -278,6 +288,8 @@
         "minor": "Continual Reinforcement Learning"
       }
     ],
+    "axis": "dynamics",
+    "reading_note_zh": "在所测 PPO 任务中，注入和 CReLU 的收益没有此前离策略实验中稳定。",
     "question": "agent",
     "reading_note": "In the tested PPO settings, injection and CReLU give less consistent gains than in prior off-policy studies."
   },
@@ -322,6 +334,8 @@
         "minor": "Continual Vision and Supervised Learning"
       }
     ],
+    "axis": "dynamics",
+    "reading_note_zh": "通过统计检验决定何时重置低活跃单元。小型 Transformer 实验还加入了注意力正则化。",
     "question": "fit",
     "reading_note": "A statistical test triggers resets of inactive units. In the small Transformer experiments, attention also receives regularization."
   },
@@ -370,6 +384,8 @@
         "minor": "Continual Reinforcement Learning"
       }
     ],
+    "axis": "geometry",
+    "reading_note_zh": "把每步输出漂移与神经切线核的谱联系起来。C-CHAIN 也改变了步长。",
     "question": "diagnostic",
     "reading_note": "Relates changes in network outputs per update to the neural tangent kernel (NTK) spectrum. C-CHAIN also changes the step size."
   },
@@ -420,6 +436,8 @@
         "minor": "Continual Vision and Supervised Learning"
       }
     ],
+    "axis": "geometry",
+    "reading_note_zh": "分析冻结或重复单元在何种条件下使训练受困。",
     "question": "diagnostic",
     "reading_note": "Frozen and duplicated units can trap learning in the dynamical systems studied. The analysis depends on the stability of those sets."
   },
@@ -471,6 +489,8 @@
         "minor": "Continual Reinforcement Learning"
       }
     ],
+    "axis": "dynamics",
+    "reading_note_zh": "将梯度变小与神经切线核降秩分开。这里衰减的是回放样本的权重。",
     "question": "diagnostic",
     "reading_note": "Separates shrinking gradients from NTK rank loss. Sample weight decay acts on replay samples, unlike parameter decay."
   },
@@ -523,6 +543,8 @@
         "minor": "Continual Reinforcement Learning"
       }
     ],
+    "axis": "geometry",
+    "reading_note_zh": "用各层雅可比矩阵的奇异值调节信号传播，再通过新任务检验适应效果。",
     "question": "diagnostic",
     "reading_note": "Uses layer Jacobian singular values to regulate signal propagation. Actual adaptation still needs a task-level test."
   },
@@ -575,6 +597,8 @@
         "minor": "Continual Reinforcement Learning"
       }
     ],
+    "axis": "geometry",
+    "reading_note_zh": "分析任务切换时 Hessian 矩阵的谱坍缩，理论条件针对线性化的 ReLU 模型。",
     "question": "diagnostic",
     "reading_note": "Examines Hessian spectral collapse at task switches. The theoretical conditions concern a linearized ReLU model."
   },
@@ -617,6 +641,8 @@
         "minor": "Continual Vision and Supervised Learning"
       }
     ],
+    "axis": "information",
+    "reading_note_zh": "用合成记忆任务估计局部冗余度的下界，据此筛选适合下游任务的模型检查点。",
     "question": "diagnostic",
     "reading_note": "Estimates a lower bound on local redundancy via synthetic targets to rank checkpoints for downstream use."
   },
@@ -661,6 +687,8 @@
         "minor": "Spiking and Biological Systems"
       }
     ],
+    "axis": "metaplasticity",
+    "reading_note_zh": "组合 Hebbian 与预测型更新，学习不变表征。",
     "question": "rule",
     "reading_note": "Combines Hebbian and predictive updates to learn invariant sensory features. The readout is representation formation."
   },
@@ -714,6 +742,8 @@
         "minor": "Continual Reinforcement Learning"
       }
     ],
+    "axis": "metaplasticity",
+    "reading_note_zh": "借鉴果蝇选择性弱化记忆的机制。比较适应收益时，也要复测原有能力。",
     "question": "retention",
     "reading_note": "A fly-inspired system weakens selected memories to adapt. Check what prior performance was sacrificed for that gain."
   },
@@ -757,6 +787,8 @@
         "minor": "Spiking and Biological Systems"
       }
     ],
+    "axis": "geometry",
+    "reading_note_zh": "学习旧活动子空间，用投影减少对旧任务的干扰。",
     "question": "retention",
     "reading_note": "A Hebbian estimate of an activity subspace guides projection to protect previous tasks in spiking networks."
   },
@@ -802,6 +834,8 @@
         "minor": "Spiking and Biological Systems"
       }
     ],
+    "axis": "metaplasticity",
+    "reading_note_zh": "利用内源噪声学习反馈连接，研究局部信用分配。反馈对齐和记住旧任务需分别验证。",
     "question": "rule",
     "reading_note": "Internal noise trains feedback connections for local credit assignment. Evaluate alignment separately from retention."
   },
@@ -850,6 +884,8 @@
         "minor": "Spiking and Biological Systems"
       }
     ],
+    "axis": "geometry",
+    "reading_note_zh": "不同突触更新几何可预测不同的权重分布，分布吻合仍可能有多种解释。",
     "question": "rule",
     "reading_note": "Different geometries of synaptic updates predict different weight distributions. A matching distribution leaves alternative mechanisms open."
   },
@@ -894,6 +930,8 @@
         "minor": "Spiking and Biological Systems"
       }
     ],
+    "axis": "metaplasticity",
+    "reading_note_zh": "在脉冲网络中，让外层学习过程塑造负责记忆和适应的突触更新规则。",
     "question": "rule",
     "reading_note": "An outer learning process shapes synaptic rules for memory and adaptation in spiking networks."
   },
@@ -937,6 +975,8 @@
         "minor": "Spiking and Biological Systems"
       }
     ],
+    "axis": "metaplasticity",
+    "reading_note_zh": "通过进化搜索找到行为相近、形式不同的更新规则。任务分数难以唯一确定规则。",
     "question": "rule",
     "reading_note": "Evolution finds heterogeneous rules with similar behavior. Task scores alone can leave the learning rule ambiguous."
   },
@@ -978,6 +1018,8 @@
         "minor": "Spiking and Biological Systems"
       }
     ],
+    "axis": "metaplasticity",
+    "reading_note_zh": "用变化较慢的输出信号稳定突触更新。抗噪声和跨任务适应需要不同的检验。",
     "question": "rule",
     "reading_note": "A slowly varying output signal stabilizes synaptic updates. Robustness to noise and adaptation across task switches require different tests."
   },
@@ -1025,6 +1067,8 @@
     ],
     "code_url": "https://github.com/facebookresearch/language-model-plasticity",
     "code_checked": "2026-12-16",
+    "axis": "statistics",
+    "reading_note_zh": "周期性重置词嵌入能加快所测掩码语言模型学习新语言，结论受分词器和训练目标限制。",
     "question": "transfer",
     "reading_note": "Periodic embedding resets speed adaptation to new languages in masked language models. The tokenizer and objective matter."
   },
@@ -1073,6 +1117,8 @@
         "minor": "Language Models and Post-Training"
       }
     ],
+    "axis": "statistics",
+    "reading_note_zh": "增大权重衰减可能让基座损失变差，却改善微调表现。机制解释仍以相关性为主。",
     "question": "transfer",
     "reading_note": "Higher pretraining weight decay can improve fine-tuning despite worse base loss. The proposed mechanistic links are correlational."
   },
@@ -1126,6 +1172,8 @@
         "minor": "Language Models and Post-Training"
       }
     ],
+    "axis": "geometry",
+    "reading_note_zh": "在 GRPO 后训练中用软投影缓解梯度冲突，同时评估推理增益与旧能力保留。",
     "question": "retention",
     "reading_note": "Measures the trade-off between reasoning gains and retained abilities during GRPO post-training."
   },
@@ -1174,6 +1222,8 @@
         "minor": "Long-Context and Sequence Memory"
       }
     ],
+    "axis": "memory",
+    "reading_note_zh": "在序列内通过自监督学习更新隐藏状态。读实验时要追踪哪些权重能跨序列保留。",
     "question": "memory",
     "reading_note": "A learned hidden state updates by self-supervision inside a sequence. Track which weights survive a sequence boundary."
   },
@@ -1211,6 +1261,8 @@
         "minor": "Long-Context and Sequence Memory"
       }
     ],
+    "axis": "memory",
+    "reading_note_zh": "扩大模型和训练规模后，分别测量预训练知识、新记忆和上下文学习。",
     "question": "memory",
     "reading_note": "Separately tests training knowledge, new memories and in-context learning at scale."
   },
@@ -1251,6 +1303,8 @@
         "minor": "Long-Context and Sequence Memory"
       }
     ],
+    "axis": "memory",
+    "reading_note_zh": "按更新频率组织学习过程，区分各类记忆和主干参数各自保留多久。",
     "question": "memory",
     "reading_note": "Organizes learning across update frequencies. Distinguish the lifetime of each memory from that of the backbone."
   },
@@ -1291,6 +1345,8 @@
         "minor": "Long-Context and Sequence Memory"
       }
     ],
+    "axis": "memory",
+    "reading_note_zh": "改变关联记忆的内部目标与保持规则，分别评估召回和序列建模。",
     "question": "memory",
     "reading_note": "Varies the internal objective and retention rule of associative memories, then tests recall and sequence modeling."
   },
@@ -1335,6 +1391,8 @@
         "minor": "Language Models and Post-Training"
       }
     ],
+    "axis": "geometry",
+    "reading_note_zh": "沿近似保持旧功能的路径调整参数，满足新约束。需查清具体保护了哪些输出。",
     "question": "retention",
     "reading_note": "Moves along an approximately function-preserving path while meeting new constraints. Check which functions were protected."
   },
@@ -1379,6 +1437,8 @@
         "minor": "Spiking and Biological Systems"
       }
     ],
+    "axis": "metaplasticity",
+    "reading_note_zh": "从活动和行为轨迹拟合候选突触规则，识别结果依赖模型假设和可观测量。",
     "question": "rule",
     "reading_note": "Fits candidate local updates to observed trajectories. Identification depends on the model and observations."
   },
@@ -1423,6 +1483,8 @@
         "minor": "Continual Reinforcement Learning"
       }
     ],
+    "axis": "dynamics",
+    "reading_note_zh": "在 SAC 中，干预同时改变过估计、过拟合与可塑性。只看回报很难区分三者。",
     "question": "agent",
     "reading_note": "In SAC, interventions change overestimation, overfitting and plasticity together. Return alone cannot separate them."
   },
@@ -1470,6 +1532,8 @@
         "minor": "Continual Reinforcement Learning"
       }
     ],
+    "axis": "dynamics",
+    "reading_note_zh": "在 DrQ-v2 视觉任务中，价值网络和经验回放的时机都会影响表现。",
     "question": "agent",
     "reading_note": "In visual DrQ-v2 tasks, the critic and the timing of replay matter. The module comparison is specific to this training setup."
   },
@@ -1522,6 +1586,8 @@
     ],
     "code_url": "https://github.com/xmu-rl-3dv/ReBorn",
     "code_checked": "2026-12-16",
+    "axis": "dynamics",
+    "reading_note_zh": "ReBorn 在价值分解网络中重新分配神经元活动，在给定假设下保留动作偏好。",
     "question": "agent",
     "reading_note": "ReBorn redistributes activity in value-factorization networks while protecting action preferences under stated assumptions."
   },
@@ -1568,6 +1634,8 @@
         "minor": "Continual Vision and Supervised Learning"
       }
     ],
+    "axis": "dynamics",
+    "reading_note_zh": "按激活值区间施加随机失活，用普通随机失活作对照，跟踪任务变化后的表现。",
     "question": "fit",
     "reading_note": "Applies dropout by activation interval and tracks learning across changing tasks. Ordinary dropout is a distinct control."
   },
@@ -1621,6 +1689,8 @@
         "minor": "Continual Vision and Supervised Learning"
       }
     ],
+    "axis": "dynamics",
+    "reading_note_zh": "分开检验多种失效机制，发现只针对一种机制的干预会漏掉其他情形。",
     "question": "diagnostic",
     "reading_note": "Separates several mechanisms in nonstationary settings and tests joint interventions. Single remedies leave failure modes uncovered."
   },
@@ -1662,6 +1732,8 @@
         "minor": "Spiking and Biological Systems"
       }
     ],
+    "axis": "memory",
+    "reading_note_zh": "用局部 Hebbian 更新学习后继特征，关注序列转移信息能保留多久。",
     "question": "memory",
     "reading_note": "Local Hebbian updates learn successor features in partially observable sequences. Inspect how long the learned transitions persist."
   },
@@ -1703,6 +1775,8 @@
         "minor": "Continual Vision and Supervised Learning"
       }
     ],
+    "axis": "dynamics",
+    "reading_note_zh": "将参数拉回初始值以维持后续学习能力。普通 L2 正则化的参照点是零。",
     "question": "fit",
     "reading_note": "Pulls parameters toward their initial values to preserve later learning. The reference point differs from ordinary L2 regularization."
   },
@@ -1743,6 +1817,8 @@
         "minor": "Long-Context and Sequence Memory"
       }
     ],
+    "axis": "memory",
+    "reading_note_zh": "研究关联记忆如何支持组合和上下文预测，可与后续扩大规模的工作对读。",
     "question": "memory",
     "reading_note": "Tests how associative memories support composition and in-context prediction. Compare with the later scaling study."
   },
@@ -1799,6 +1875,8 @@
         "minor": "Multi-Agent and Embodied Learning"
       }
     ],
+    "axis": "information",
+    "reading_note_zh": "用广义有向信息衡量观测对智能体行为的影响，无需指定神经网络权重。",
     "question": "agent",
     "reading_note": "Defines plasticity as information flowing from observations to agent behavior. This quantity can be defined without neural weights."
   },
@@ -1844,6 +1922,8 @@
         "minor": "Spiking and Biological Systems"
       }
     ],
+    "axis": "metaplasticity",
+    "reading_note_zh": "在给定假设下，将脉冲时序规则联系到带噪梯度下降。",
     "question": "rule",
     "reading_note": "Relates a particular spike-timing rule to noisy gradient descent under specific dynamical assumptions."
   },
@@ -1884,6 +1964,8 @@
         "minor": "Continual Reinforcement Learning"
       }
     ],
+    "axis": "dynamics",
+    "reading_note_zh": "在 PPO 策略网络中结合重置与蒸馏。保留旧行为需要额外训练。",
     "question": "agent",
     "reading_note": "Combines reset and distillation in a PPO actor. Distillation can preserve knowledge while adding a training cost."
   },
@@ -1931,6 +2013,8 @@
         "minor": "Continual Vision and Supervised Learning"
       }
     ],
+    "axis": "dynamics",
+    "reading_note_zh": "用有限时间李雅普诺夫指数区分拟合困难与训练不稳定伴随的测试表现下降。",
     "question": "diagnostic",
     "reading_note": "Distinguishes failure to fit from unstable dynamics with degraded test performance using finite-time Lyapunov exponents."
   },
@@ -1969,6 +2053,8 @@
         "minor": "Long-Context and Sequence Memory"
       }
     ],
+    "axis": "memory",
+    "reading_note_zh": "在测试时向神经记忆写入新内容，长上下文检索取决于哪些信息得到保留。",
     "question": "memory",
     "reading_note": "Writes to a neural memory at test time. Long-context retrieval depends on what information the memory retains."
   },
@@ -2016,6 +2102,8 @@
         "minor": "Continual Reinforcement Learning"
       }
     ],
+    "axis": "dynamics",
+    "reading_note_zh": "改变激活函数的负半轴，研究持续适应能力。",
     "question": "fit",
     "reading_note": "Varies the negative branch of activations and measures continued adaptation across supervised and control tasks."
   },
@@ -2055,6 +2143,8 @@
         "minor": "Language Models and Post-Training"
       }
     ],
+    "axis": "dynamics",
+    "reading_note_zh": "在多语言训练中反复试学越南语。所测范围内，较大模型的试学表现较晚开始下降。",
     "question": "fit",
     "reading_note": "Repeatedly probes a held-out language during multilingual training. Larger models delay the observed decline within the tested range."
   },
@@ -2100,6 +2190,8 @@
         "minor": "Continual Reinforcement Learning"
       }
     ],
+    "axis": "geometry",
+    "reading_note_zh": "在强化学习中混合固定分支与可训练分支，输出变化的上界依赖具体架构。",
     "question": "agent",
     "reading_note": "Interpolates fixed and learned branches under several RL shifts. Bounds on output change depend on the architecture."
   },
@@ -2156,6 +2248,8 @@
         "minor": "Language Models and Post-Training"
       }
     ],
+    "axis": "geometry",
+    "reading_note_zh": "恢复防遗忘约束下受抑制的梯度方向，对照新旧任务的得分。",
     "question": "retention",
     "reading_note": "Restores weak gradient directions under anti-forgetting constraints. Inspect both old and new scores."
   },
@@ -2205,6 +2299,8 @@
         "minor": "Continual Reinforcement Learning"
       }
     ],
+    "axis": "geometry",
+    "reading_note_zh": "对混合专家策略中的每位专家分别估计谱指标。目前的检验集中在连续控制。",
     "question": "diagnostic",
     "reading_note": "Derives an expert-level spectral proxy for mixture-of-experts policies. The reported tests are in continuous control."
   },
@@ -2248,6 +2344,8 @@
         "minor": "Spiking and Biological Systems"
       }
     ],
+    "axis": "metaplasticity",
+    "reading_note_zh": "利用局部噪声在脉冲网络中对齐反馈权重。长期适应仍需另测。",
     "question": "rule",
     "reading_note": "Local noise aligns feedback weights in spiking networks. Evaluate credit assignment separately from long-run adaptation."
   },
@@ -2289,6 +2387,8 @@
         "minor": "Spiking and Biological Systems"
       }
     ],
+    "axis": "metaplasticity",
+    "reading_note_zh": "接近稳态时，正则化能让不同更新过程呈现相似的 Hebbian 信号。",
     "question": "rule",
     "reading_note": "Near equilibrium, regularization can yield Hebbian-looking updates even when the underlying computation differs."
   },
@@ -2330,6 +2430,8 @@
       }
     ],
     "accessed": "2026-10-08",
+    "axis": "statistics",
+    "reading_note_zh": "2023 年补注澄清，热启动和从头训练的误差相近时，热启动模型在留出数据上仍可能落后。",
     "question": "transfer",
     "reading_note": "A warm start can worsen held-out performance even with comparable training error. Read the authors’ 2023 clarification."
   },
@@ -2372,6 +2474,8 @@
       }
     ],
     "accessed": "2026-10-08",
+    "axis": "dynamics",
+    "reading_note_zh": "连续切换预测目标会拖慢后续学习。InFeR 将特征拉回初始表征附近。",
     "question": "fit",
     "reading_note": "Sequential prediction targets can slow later updates. InFeR regularizes features toward their initial representations."
   },
@@ -2417,6 +2521,8 @@
       }
     ],
     "accessed": "2026-10-08",
+    "axis": "dynamics",
+    "reading_note_zh": "以预测改变的速度度量学习能力。即使没有饱和单元，学习仍可能变慢。",
     "question": "fit",
     "reading_note": "Studies how rapidly predictions can change. Reduced plasticity can occur even in the absence of saturated units."
   },
@@ -2460,6 +2566,8 @@
       }
     ],
     "accessed": "2026-10-08",
+    "axis": "statistics",
+    "reading_note_zh": "用两个指标区分遗忘和学习新知识受阻。两者都依赖增量学习流程和参照模型。",
     "question": "retention",
     "reading_note": "Separates forgetting from intransigence. Each depends on the incremental protocol and the choice of reference."
   },
@@ -2504,6 +2612,8 @@
       }
     ],
     "accessed": "2026-10-08",
+    "axis": "dynamics",
+    "reading_note_zh": "用更新间的相互作用联系遗忘与未来可学习性，预测还需在未见任务上检验。",
     "question": "diagnostic",
     "reading_note": "Links update interactions to forgetting and future learnability. Evaluate predictions on fresh future tasks."
   },
@@ -2548,6 +2658,8 @@
     "volume": "162",
     "pages": "16828-16847",
     "pdf_url": "https://proceedings.mlr.press/v162/nikishin22a/nikishin22a.pdf",
+    "axis": "dynamics",
+    "reading_note_zh": "过度训练早期数据会妨碍智能体利用后续经验。",
     "question": "agent",
     "reading_note": "Overweighting early experience can hurt later control. Compare the effects of partial resets across replay ratios."
   },
@@ -2591,6 +2703,8 @@
     "volume": "202",
     "pages": "32145-32168",
     "pdf_url": "https://proceedings.mlr.press/v202/sokar23a/sokar23a.pdf",
+    "axis": "dynamics",
+    "reading_note_zh": "ReDo 回收低活跃单元。分别追踪休眠比例和回报，才能看清干预改变了什么。",
     "question": "agent",
     "reading_note": "ReDo recycles low-activity units. Compare dormancy and return separately to see what the intervention changes."
   },
@@ -2635,6 +2749,8 @@
     "pages": "56719-56789",
     "arxiv": "2503.19206",
     "first_preprint_date": "2025-03-24",
+    "axis": "statistics",
+    "reading_note_zh": "延长预训练后，部分模型的指令微调成绩下降。需要分开看新技能获得和旧能力损伤。",
     "question": "transfer",
     "reading_note": "Longer pretraining can hurt performance after instruction tuning. Separate target acquisition from damage to other skills."
   },
@@ -2678,6 +2794,8 @@
     "verification_note": "OpenReview 公开索引的会议摘要与 venueid NeurIPS.cc/2026/Conference。另核对 arXiv 版本第 5–6 页定理陈述与第 8 页表 2，未独立验证证明。",
     "accessed": "2026-12-16",
     "arxiv": "2605.09044",
+    "axis": "dynamics",
+    "reading_note_zh": "秩可能给出错误排序。作者引入目标梯度，在特定假设下给出单步优化增益的下界。",
     "question": "diagnostic",
     "reading_note": "Rank alone can misorder checkpoints for a given target. Optimization readiness uses target gradients and bounds one-step gain under assumptions.",
     "pdf_url": "https://arxiv.org/pdf/2605.09044"
@@ -2709,6 +2827,8 @@
     "key_findings": "10B 模型从 Pile 转到 SlimPajama，重启并衰减学习率，回放 5% 旧数据，两份验证集的平均损失为 1.89，合并从头训练为 1.87。与不回放相比，旧语料损失从 1.98 降至 1.79，新语料均为 2.00。",
     "tasks": "论文表 4 的 10B 组，第一阶段 300B 词元，第二阶段预算 300B 词元，合并重训 600B 词元。另有 405M 组。",
     "limitations": "10B 比较限于两个英语语料库之间的较弱分布变化。一轮训练后保留旧能力的结果无法衡量再学第三个领域的成本。",
+    "axis": "statistics",
+    "reading_note_zh": "10B 模型回放 5% 旧语料，主要改善旧语料的验证损失。再学一个新领域才能检验后续适应能力。",
     "question": "retention",
     "reading_note": "At 10B, compare losses on the old and new English corpora separately. Five percent replay chiefly helps the old corpus. A third domain would test future adaptability.",
     "verification_note": "核对 arXiv v4 期刊版 PDF 首页的 TMLR 出版信息、§6.4 及表 4–5。",
@@ -2754,6 +2874,8 @@
     "key_findings": "预训练后微调到新物理过程可提高样本效率。表 1 比较达到从头训练的 FNO 在给定样本数下的误差水平所需的下游样本数。",
     "tasks": "在两类流体方程上预训练，在 15 个下游任务上微调，用终止时刻相对 L1 误差和样本效率等指标比较。包括未见的波动方程。",
     "limitations": "跨架构比较包含模型大小和训练历史差异。采样效率随任务而变，不能由此判断同一个模型在长期训练中是否丧失可塑性。",
+    "axis": "statistics",
+    "reading_note_zh": "在未见方程上微调，比较达到同一误差所需的样本数。判断学习能力是否随训练变化还需要多个检查点。",
     "question": "transfer",
     "reading_note": "Fine-tune on a new equation and compare samples to a common error target. This tests transfer across equations. Longitudinal plasticity would require multiple checkpoints.",
     "code_url": "https://github.com/camlab-ethz/poseidon",
@@ -2793,6 +2915,8 @@
     "key_findings": "学完 B 后，SLE-FNO 在旧任务 A 上的分数维持 0.985，B 上为 0.898。常规微调在 A、B 上分别为 0.663、0.910。分数由相对误差经非线性变换得到。",
     "tasks": "在四组流体仿真条件下依次学习场到场的回归映射，比较新旧任务分数。第二阶段使用 8 个训练样本，微调 1500 轮。",
     "limitations": "冻结原主干后，系统通过额外层学习。保留原任务性能不能证明主干仍可快速更新，也未证明在整个函数空间上精确。",
+    "axis": "geometry",
+    "reading_note_zh": "冻结傅里叶神经算子，增加一层学习新的流动状态。新任务成绩反映了扩展后系统的能力。",
     "question": "retention",
     "reading_note": "A frozen Fourier neural operator retains its original mapping while an extra layer adapts to a new flow regime. Track where new parameters enter before attributing plasticity to the backbone.",
     "verification_note": "核对期刊正文 §3.2、表 2 和 arXiv v2 的架构描述及评分公式，书目信息与 Crossref 交叉核对。",

@@ -27,6 +27,8 @@
   "key_findings": "预训练后微调到新物理过程可提高样本效率。表 1 比较达到从头训练的 FNO 在给定样本数下的误差水平所需的下游样本数。",
   "tasks": "在两类流体方程上预训练，在 15 个下游任务上微调，用终止时刻相对 L1 误差和样本效率等指标比较。包括未见的波动方程。",
   "limitations": "跨架构比较包含模型大小和训练历史差异。采样效率随任务而变，不能由此判断同一个模型在长期训练中是否丧失可塑性。",
+  "axis": "statistics",
+  "reading_note_zh": "在未见方程上微调，比较达到同一误差所需的样本数。判断学习能力是否随训练变化还需要多个检查点。",
   "question": "transfer",
   "reading_note": "Fine-tune on a new equation and compare samples to a common error target. This tests transfer across equations. Longitudinal plasticity would require multiple checkpoints.",
   "code_url": "https://github.com/camlab-ethz/poseidon",

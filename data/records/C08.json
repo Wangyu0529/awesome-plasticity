@@ -39,6 +39,8 @@
       "minor": "Language Models and Post-Training"
     }
   ],
+  "axis": "geometry",
+  "reading_note_zh": "沿近似保持旧功能的路径调整参数，满足新约束。需查清具体保护了哪些输出。",
   "question": "retention",
   "reading_note": "Moves along an approximately function-preserving path while meeting new constraints. Check which functions were protected."
 }

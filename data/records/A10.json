@@ -46,6 +46,8 @@
       "minor": "Continual Reinforcement Learning"
     }
   ],
+  "axis": "dynamics",
+  "reading_note_zh": "将梯度变小与神经切线核降秩分开。这里衰减的是回放样本的权重。",
   "question": "diagnostic",
   "reading_note": "Separates shrinking gradients from NTK rank loss. Sample weight decay acts on replay samples, unlike parameter decay."
 }

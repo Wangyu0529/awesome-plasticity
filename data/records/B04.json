@@ -40,6 +40,8 @@
       "minor": "Spiking and Biological Systems"
     }
   ],
+  "axis": "metaplasticity",
+  "reading_note_zh": "利用内源噪声学习反馈连接，研究局部信用分配。反馈对齐和记住旧任务需分别验证。",
   "question": "rule",
   "reading_note": "Internal noise trains feedback connections for local credit assignment. Evaluate alignment separately from retention."
 }

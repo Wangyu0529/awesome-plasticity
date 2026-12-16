@@ -51,6 +51,8 @@
       "minor": "Multi-Agent and Embodied Learning"
     }
   ],
+  "axis": "information",
+  "reading_note_zh": "用广义有向信息衡量观测对智能体行为的影响，无需指定神经网络权重。",
   "question": "agent",
   "reading_note": "Defines plasticity as information flowing from observations to agent behavior. This quantity can be defined without neural weights."
 }

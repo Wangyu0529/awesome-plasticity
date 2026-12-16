@@ -45,6 +45,8 @@
       "minor": "Continual Vision and Supervised Learning"
     }
   ],
+  "axis": "geometry",
+  "reading_note_zh": "分析冻结或重复单元在何种条件下使训练受困。",
   "question": "diagnostic",
   "reading_note": "Frozen and duplicated units can trap learning in the dynamical systems studied. The analysis depends on the stability of those sets."
 }

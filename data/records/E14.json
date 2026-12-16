@@ -33,6 +33,8 @@
       "minor": "Long-Context and Sequence Memory"
     }
   ],
+  "axis": "memory",
+  "reading_note_zh": "在测试时向神经记忆写入新内容，长上下文检索取决于哪些信息得到保留。",
   "question": "memory",
   "reading_note": "Writes to a neural memory at test time. Long-context retrieval depends on what information the memory retains."
 }

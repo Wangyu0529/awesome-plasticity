@@ -1,6 +1,6 @@
 # 开放问题
 
-[首页](../README.md) · [English](open-questions.md) · [三个核心问题](comparisons.zh.md) · [文献目录](by-question.md)
+[首页](../README.md) · [English](open-questions.md) · [三个核心问题](comparisons.zh.md) · [六条主轴](../README.md#axes) · [按证据查论文](by-question.md)
 
 **一个模型可以越来越擅长眼前的任务，同时越来越难学会新任务。** 我想知道这两种能力何时会分化，以及我们能否同时保住它们。
 

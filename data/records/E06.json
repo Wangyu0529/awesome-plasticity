@@ -48,6 +48,8 @@
       "minor": "Continual Vision and Supervised Learning"
     }
   ],
+  "axis": "dynamics",
+  "reading_note_zh": "分开检验多种失效机制，发现只针对一种机制的干预会漏掉其他情形。",
   "question": "diagnostic",
   "reading_note": "Separates several mechanisms in nonstationary settings and tests joint interventions. Single remedies leave failure modes uncovered."
 }

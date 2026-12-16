@@ -38,6 +38,8 @@
       "minor": "Spiking and Biological Systems"
     }
   ],
+  "axis": "metaplasticity",
+  "reading_note_zh": "利用局部噪声在脉冲网络中对齐反馈权重。长期适应仍需另测。",
   "question": "rule",
   "reading_note": "Local noise aligns feedback weights in spiking networks. Evaluate credit assignment separately from long-run adaptation."
 }

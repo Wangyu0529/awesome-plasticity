@@ -35,6 +35,8 @@
       "minor": "Long-Context and Sequence Memory"
     }
   ],
+  "axis": "memory",
+  "reading_note_zh": "按更新频率组织学习过程，区分各类记忆和主干参数各自保留多久。",
   "question": "memory",
   "reading_note": "Organizes learning across update frequencies. Distinguish the lifetime of each memory from that of the backbone."
 }

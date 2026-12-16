@@ -32,6 +32,8 @@
       "minor": "Long-Context and Sequence Memory"
     }
   ],
+  "axis": "memory",
+  "reading_note_zh": "扩大模型和训练规模后，分别测量预训练知识、新记忆和上下文学习。",
   "question": "memory",
   "reading_note": "Separately tests training knowledge, new memories and in-context learning at scale."
 }

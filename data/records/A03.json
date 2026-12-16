@@ -47,6 +47,8 @@
   ],
   "code_url": "https://github.com/dojeon-ai/PLASTIC",
   "code_checked": "2026-12-16",
+  "axis": "statistics",
+  "reading_note_zh": "在 CIFAR 对照中，改变输入与改变标签考验不同组件。强化学习中的组合干预同时改变了多项因素。",
   "question": "fit",
   "reading_note": "Changing inputs and changing labels stress different components in the CIFAR controls. The combined RL intervention changes several at once."
 }

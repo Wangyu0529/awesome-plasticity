@@ -39,6 +39,8 @@
       "minor": "Spiking and Biological Systems"
     }
   ],
+  "axis": "metaplasticity",
+  "reading_note_zh": "在脉冲网络中，让外层学习过程塑造负责记忆和适应的突触更新规则。",
   "question": "rule",
   "reading_note": "An outer learning process shapes synaptic rules for memory and adaptation in spiking networks."
 }

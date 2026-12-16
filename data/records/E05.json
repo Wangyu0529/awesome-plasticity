@@ -41,6 +41,8 @@
       "minor": "Continual Vision and Supervised Learning"
     }
   ],
+  "axis": "dynamics",
+  "reading_note_zh": "按激活值区间施加随机失活，用普通随机失活作对照，跟踪任务变化后的表现。",
   "question": "fit",
   "reading_note": "Applies dropout by activation interval and tracks learning across changing tasks. Ordinary dropout is a distinct control."
 }

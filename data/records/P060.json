@@ -38,6 +38,8 @@
     }
   ],
   "accessed": "2026-10-08",
+  "axis": "statistics",
+  "reading_note_zh": "用两个指标区分遗忘和学习新知识受阻。两者都依赖增量学习流程和参照模型。",
   "question": "retention",
   "reading_note": "Separates forgetting from intransigence. Each depends on the incremental protocol and the choice of reference."
 }

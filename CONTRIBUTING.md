@@ -10,9 +10,20 @@ Include work that measures subsequent learning, examines a cause or diagnostic o
 
 For each comparison, identify the source and version, the observation, the reference condition, the data and update budget when available, and a boundary on interpretation. Separate the paper’s result from our inference and a potential test. State whether the abstract or the relevant text and figures were checked. Label a proposed experiment as such.
 
-## Choose one focal claim
+## Choose a perspective and a piece of evidence
 
-The unit of classification is the claim selected for the reading note. Choose the quantity that would settle it and record one `question` key. The first five keys describe outcomes. The last two address explanations. This choice gives each paper a single row in [the reading guide](docs/by-question.md).
+Pick one claim you want a reader to examine. Choose the [perspective](README.md#axes) that makes that claim most useful. Record its `axis` key. These perspectives overlap. Each paper gets one primary entry so counts stay comparable. Link to other guides when a comparison crosses boundaries.
+
+| Key | Choose this perspective for… |
+|---|---|
+| [`dynamics`](docs/axes/dynamics.md) | Learning curves, training history and the effect of a sequence of updates |
+| [`geometry`](docs/axes/geometry.md) | How allowable parameter changes affect outputs, gradients or protected functions |
+| [`information`](docs/axes/information.md) | An explicit information measure, such as directed information or local redundancy |
+| [`statistics`](docs/axes/statistics.md) | Generalization, sample efficiency and transfer to unseen data |
+| [`memory`](docs/axes/memory.md) | Where state is stored and when it is written, retained or cleared |
+| [`metaplasticity`](docs/axes/metaplasticity.md) | Synaptic mechanisms, local learning rules and how experience regulates future updates |
+
+Then record one `question` key for the evidence that would settle the claim. The first five keys describe outcomes, the last two address explanations. Each paper has one row in the [evidence index](docs/by-question.md). For example, a gradient projection that protects previous skills can enter through `geometry` and report `retention`. A study of a synaptic rule can enter through `metaplasticity` without having established that the rule itself changes with experience.
 
 | Key | Use when the comparison turns on… |
 |---|---|
@@ -30,7 +41,7 @@ For example, a controlled prediction-loss probe on an RL network goes under `fit
 
 1. Copy [the template](data/records/_template.json) to an unused filename in `data/records/`. Match `review_id` to the filename stem. Keep that key stable for updates.
 2. Use one record per work. Prefer the formal version, retaining preprint identifiers and dates. Check DOI and arXiv IDs before adding a duplicate. Keep preprints, commentary and code distinct.
-3. Set `question` and a short English `reading_note` for papers. Fill the Chinese findings, setting and limitations. Distinguish unavailable details from results you have not yet checked.
+3. Set `axis` and `question` for each paper. Write short notes in English (`reading_note`) and Chinese (`reading_note_zh`) on the same comparison. Fill the Chinese findings, setting and limitations. Distinguish unavailable details from results you have not yet checked.
 4. Add as many method and setting tags as needed from `MINOR_ORDER` in [the builder](scripts/build_catalog.py). The first pair must match `major_category` and `minor_category`.
 5. Run the commands below from the repository root. Include generated files with source changes.
 
@@ -41,4 +52,4 @@ git diff --check
 git status --short
 ```
 
-The builder updates only the marked paper counts and index links in README, both paper indexes, CSV, aggregate JSON and BibTeX. The three bilingual review sections group related research claims. Edit them and the surrounding README by hand. Keep old section anchors usable for existing links and votes. Keep the original review’s search window intact.
+The builder refreshes the marked `AXES` block in README, the `PAPERS` block in each of the six guides, the evidence and methods indexes, CSV, aggregate JSON and BibTeX. Edit the guide introductions and comparisons outside those blocks. Use the same numbering and names in the [diagram](assets/axes.svg) and guides. Keep old section anchors usable for existing links and votes. Keep the original review’s search window intact.

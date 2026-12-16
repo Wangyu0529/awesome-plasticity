@@ -39,6 +39,8 @@
       "minor": "Spiking and Biological Systems"
     }
   ],
+  "axis": "metaplasticity",
+  "reading_note_zh": "组合 Hebbian 与预测型更新，学习不变表征。",
   "question": "rule",
   "reading_note": "Combines Hebbian and predictive updates to learn invariant sensory features. The readout is representation formation."
 }

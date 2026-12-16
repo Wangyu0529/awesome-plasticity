@@ -39,6 +39,8 @@
       "minor": "Spiking and Biological Systems"
     }
   ],
+  "axis": "metaplasticity",
+  "reading_note_zh": "从活动和行为轨迹拟合候选突触规则，识别结果依赖模型假设和可观测量。",
   "question": "rule",
   "reading_note": "Fits candidate local updates to observed trajectories. Identification depends on the model and observations."
 }

@@ -43,6 +43,8 @@
       "minor": "Long-Context and Sequence Memory"
     }
   ],
+  "axis": "memory",
+  "reading_note_zh": "在序列内通过自监督学习更新隐藏状态。读实验时要追踪哪些权重能跨序列保留。",
   "question": "memory",
   "reading_note": "A learned hidden state updates by self-supervision inside a sequence. Track which weights survive a sequence boundary."
 }

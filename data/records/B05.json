@@ -43,6 +43,8 @@
       "minor": "Spiking and Biological Systems"
     }
   ],
+  "axis": "geometry",
+  "reading_note_zh": "不同突触更新几何可预测不同的权重分布，分布吻合仍可能有多种解释。",
   "question": "rule",
   "reading_note": "Different geometries of synaptic updates predict different weight distributions. A matching distribution leaves alternative mechanisms open."
 }

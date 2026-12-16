@@ -48,6 +48,8 @@
       "minor": "Language Models and Post-Training"
     }
   ],
+  "axis": "geometry",
+  "reading_note_zh": "在 GRPO 后训练中用软投影缓解梯度冲突，同时评估推理增益与旧能力保留。",
   "question": "retention",
   "reading_note": "Measures the trade-off between reasoning gains and retained abilities during GRPO post-training."
 }

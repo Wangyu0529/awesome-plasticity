@@ -38,6 +38,8 @@
       "minor": "Spiking and Biological Systems"
     }
   ],
+  "axis": "metaplasticity",
+  "reading_note_zh": "通过进化搜索找到行为相近、形式不同的更新规则。任务分数难以唯一确定规则。",
   "question": "rule",
   "reading_note": "Evolution finds heterogeneous rules with similar behavior. Task scores alone can leave the learning rule ambiguous."
 }
