@@ -18,13 +18,20 @@ A four-legged robot struggled to run in a simulation. Researchers gave a fresh c
 | **02　Can one score capture plasticity?**<br>一个分数能概括模型的可塑性吗？ | On the same four cards, switching from color to shape can reverse the ranking.<br>同样四张卡片，从按颜色分改成按形状分，模型排名就可能反转。<br>[English](docs/comparisons.md#measurement) · [中文](docs/comparisons.zh.md#measurement) |
 | **03　Does better memory help a model keep learning?**<br>记得更牢，就能一直学下去吗？ | Remembering one language tells us little about the cost of learning the next.<br>记住了上一门语言，不能证明学下一门会更容易。<br>[English](docs/comparisons.md#persistence) · [中文](docs/comparisons.zh.md#persistence) |
 
+## Open questions · 开放问题
+
+| Question · 问题 | My working view · 我的初步判断 |
+|---|---|
+| **A　Can an LLM lose plasticity as pretraining loss falls?**<br>大模型的预训练损失在下降，学新任务却可能变慢吗？ | Eight languages can give a model a head start on a ninth. That advantage can shrink with more training.<br>学过八种语言，起初有助于学第九种。继续练下去，这份优势可能缩小。<br>[English](docs/open-questions.md#pretraining) · [中文](docs/open-questions.zh.md#pretraining) |
+| **B　Does an accurate neural operator need zero plasticity?**<br>神经算子要准确映射两个无限维函数空间，就必须毫无可塑性吗？ | A fixed rule calls for zero drift. An exact model can still learn a new rule.<br>保持旧映射要求输出零漂移。换了目标，精确作答的模型仍可能一步学会新规则。<br>[English](docs/open-questions.md#operators) · [中文](docs/open-questions.zh.md#operators) |
+
 ## Reading collection · 文献库
 
 <!-- BEGIN: GENERATED QUESTIONS -->
 
-**59 papers** (including 3 preprints) · **6 companion resources**
+**62 papers** (including 3 preprints) · **6 companion resources**
 
-- **Learning · 学习表现**　[Fitting a new target](docs/by-question.md#fitting-a-new-target) (8) · [Generalization after adaptation](docs/by-question.md#generalization-after-adaptation) (7) · [Retention during adaptation](docs/by-question.md#retention-during-adaptation) (6)
+- **Learning · 学习表现**　[Fitting a new target](docs/by-question.md#fitting-a-new-target) (8) · [Generalization after adaptation](docs/by-question.md#generalization-after-adaptation) (8) · [Retention during adaptation](docs/by-question.md#retention-during-adaptation) (8)
 - **Behavior · 行为与记忆**　[Agent behavior](docs/by-question.md#agent-behavior) (10) · [Sequence memory](docs/by-question.md#sequence-memory) (7)
 - **Explanation · 机制**　[Predictors and mechanisms](docs/by-question.md#predictors-and-mechanisms) (11) · [Synaptic update rules](docs/by-question.md#synaptic-update-rules) (10)
 

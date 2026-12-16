@@ -1,6 +1,6 @@
 # The cost of learning the next task
 
-[Home](../README.md)　·　[中文](comparisons.zh.md)　·　[Paper index](by-question.md)　·　[Methods and code](index.md)
+[Home](../README.md)　·　[中文](comparisons.zh.md)　·　[Open questions](open-questions.md)　·　[Paper index](by-question.md)　·　[Methods and code](index.md)
 
 When I read a paper about plasticity, I’m most interested in what happens after the last point on the learning curve. Imagine two models that tie on today’s test. Tomorrow one picks up a new skill from a few dozen examples. The other needs a fresh start. Today’s leaderboard hides that difference.
 

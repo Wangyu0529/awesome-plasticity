@@ -51,6 +51,7 @@ MINOR_ORDER = {
         "Continual Vision and Supervised Learning",
         "Spiking and Biological Systems",
         "Language Models and Post-Training",
+        "Neural Operators",
         "Long-Context and Sequence Memory",
         "Multi-Agent and Embodied Learning",
     ],

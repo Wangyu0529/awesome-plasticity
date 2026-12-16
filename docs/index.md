@@ -6,7 +6,7 @@ Use these overlapping tags to find a particular method or setting. Reviews here 
 
 - **Problem Definition** · [Definitions and Distinctions](#definitions-and-distinctions) · [Metrics and Evaluation](#metrics-and-evaluation) · [Mechanistic and Mathematical Accounts](#mechanistic-and-mathematical-accounts) · [Biological Concepts of Plasticity](#biological-concepts-of-plasticity) · [Stability, Forgetting, and Memory](#stability-forgetting-and-memory)
 - **Research Methods** · [Resets, Regeneration, and Active Forgetting](#resets-regeneration-and-active-forgetting) · [Regularization and Optimization](#regularization-and-optimization) · [Local Learning and Credit Assignment](#local-learning-and-credit-assignment) · [Synaptic Rule Discovery](#synaptic-rule-discovery) · [Memory Architectures and Test-Time Learning](#memory-architectures-and-test-time-learning) · [Functional Geometry and Stabilization](#functional-geometry-and-stabilization)
-- **Application Scenarios** · [Continual Reinforcement Learning](#continual-reinforcement-learning) · [Continual Vision and Supervised Learning](#continual-vision-and-supervised-learning) · [Spiking and Biological Systems](#spiking-and-biological-systems) · [Language Models and Post-Training](#language-models-and-post-training) · [Long-Context and Sequence Memory](#long-context-and-sequence-memory) · [Multi-Agent and Embodied Learning](#multi-agent-and-embodied-learning)
+- **Application Scenarios** · [Continual Reinforcement Learning](#continual-reinforcement-learning) · [Continual Vision and Supervised Learning](#continual-vision-and-supervised-learning) · [Spiking and Biological Systems](#spiking-and-biological-systems) · [Language Models and Post-Training](#language-models-and-post-training) · [Neural Operators](#neural-operators) · [Long-Context and Sequence Memory](#long-context-and-sequence-memory) · [Multi-Agent and Embodied Learning](#multi-agent-and-embodied-learning)
 - **Reviews** · [Research Commentary and Podcasts](#research-commentary-and-podcasts) · [Author Explanations and Blog Posts](#author-explanations-and-blog-posts)
 - **Community and Tools** · [Continual-Learning Implementations](#continual-learning-implementations) · [Test-Time Learning Implementations](#test-time-learning-implementations)
 
@@ -14,7 +14,7 @@ The lists below are generated from `data/records/*.json`. Cross-indexed papers m
 
 #### Problem Definition
 
-32 unique records
+34 unique records
 
 ##### Definitions and Distinctions
 
@@ -75,6 +75,8 @@ The lists below are generated from `data/records/*.json`. Cross-indexed papers m
 | [On the Plasticity and Stability for Post-Training Large Language Models](https://openreview.net/forum?id=lOR6zI5peb) | Conference paper | 2026 | ICML 2026 |
 | [Can Scale Save Us From Plasticity Loss in Large Language Models?](https://arxiv.org/abs/2606.24752) | Preprint | 2026 | arXiv:2606.24752 |
 | [Riemannian Walk for Incremental Learning: Understanding Forgetting and Intransigence](https://doi.org/10.1007/978-3-030-01252-6_33) | Conference paper | 2018 | ECCV 2018 |
+| [Simple and Scalable Strategies to Continually Pre-train Large Language Models](https://openreview.net/forum?id=DimPeeCxKO) | Journal paper | 2024 | Transactions on Machine Learning Research |
+| [SLE-FNO: Single-layer extensions for task-agnostic continual learning in Fourier neural operators](https://doi.org/10.1088/1402-4896/ae6bdd) | Journal paper | 2026 | Physica Scripta |
 
 #### Research Methods
 
@@ -154,7 +156,7 @@ The lists below are generated from `data/records/*.json`. Cross-indexed papers m
 
 #### Application Scenarios
 
-59 unique records
+62 unique records
 
 ##### Continual Reinforcement Learning
 
@@ -238,6 +240,14 @@ The lists below are generated from `data/records/*.json`. Cross-indexed papers m
 | [Plasticity Activation via Polar Operator: A Plug-in Method for Balancing Stability and Plasticity](https://openreview.net/forum?id=b7P2WegaBY) | Conference paper | 2026 | ICML 2026 |
 | [Learning Dynamics of Continual Learning: A Unified View of Data Attribution, Forgetting, and Plasticity Loss](https://arxiv.org/abs/2609.33620) | Preprint | 2026 | arXiv:2609.33620 |
 | [Overtrained Language Models Are Harder to Fine-Tune](https://proceedings.mlr.press/v267/springer25a.html) | Conference paper | 2025 | ICML 2025 |
+| [Simple and Scalable Strategies to Continually Pre-train Large Language Models](https://openreview.net/forum?id=DimPeeCxKO) | Journal paper | 2024 | Transactions on Machine Learning Research |
+
+##### Neural Operators
+
+| Paper or resource | Type | Year | Venue / source |
+|---|---|---:|---|
+| [Poseidon: Efficient Foundation Models for PDEs](https://proceedings.neurips.cc/paper_files/paper/2024/hash/84e1b1ec17bb11c57234e96433022a9a-Abstract-Conference.html) | Conference paper | 2024 | NeurIPS 2024 |
+| [SLE-FNO: Single-layer extensions for task-agnostic continual learning in Fourier neural operators](https://doi.org/10.1088/1402-4896/ae6bdd) | Journal paper | 2026 | Physica Scripta |
 
 ##### Long-Context and Sequence Memory
 

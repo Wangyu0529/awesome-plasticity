@@ -1,0 +1,41 @@
+{
+  "review_id": "P068",
+  "priority": "重点",
+  "entry_type": "期刊论文",
+  "title": "SLE-FNO: Single-layer extensions for task-agnostic continual learning in Fourier neural operators",
+  "authors": [
+    "Mahmoud Elhadidy",
+    "Roshan M. D’Souza",
+    "Amirhossein Arzani"
+  ],
+  "year": 2026,
+  "venue": "Physica Scripta",
+  "status": "正式发表",
+  "volume": "101",
+  "pages": "216002",
+  "url": "https://doi.org/10.1088/1402-4896/ae6bdd",
+  "doi": "10.1088/1402-4896/ae6bdd",
+  "pdf_url": "https://arxiv.org/pdf/2603.20410v2",
+  "arxiv": "2603.20410",
+  "first_preprint_date": "2026-03-20",
+  "minor_category": "Neural Operators",
+  "category": "冻结主干与新任务的增量适配",
+  "key_findings": "学完 B 后，SLE-FNO 在旧任务 A 上的分数维持 0.985，B 上为 0.898。常规微调在 A、B 上分别为 0.663、0.910。分数由相对误差经非线性变换得到。",
+  "tasks": "在四组流体仿真条件下依次学习场到场的回归映射，比较新旧任务分数。第二阶段使用 8 个训练样本，微调 1500 轮。",
+  "limitations": "冻结原主干后，系统通过额外层学习。保留原任务性能不能证明主干仍可快速更新，也未证明在整个函数空间上精确。",
+  "question": "retention",
+  "reading_note": "A frozen Fourier neural operator retains its original mapping while an extra layer adapts to a new flow regime. Track where new parameters enter before attributing plasticity to the backbone.",
+  "verification_note": "核对期刊正文 §3.2、表 2 和 arXiv v2 的架构描述及评分公式，书目信息与 Crossref 交叉核对。",
+  "major_category": "Application Scenarios",
+  "classifications": [
+    {
+      "major": "Application Scenarios",
+      "minor": "Neural Operators"
+    },
+    {
+      "major": "Problem Definition",
+      "minor": "Stability, Forgetting, and Memory"
+    }
+  ],
+  "accessed": "2026-12-16"
+}

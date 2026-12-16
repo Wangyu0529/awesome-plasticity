@@ -7,8 +7,8 @@ The [review](comparisons.md) develops three arguments. This index groups the pap
 综述围绕三个核心问题展开，下面的七类按证据内容整理。每篇论文按导读所选的主张归入一类，跨领域工作也可从[方法与应用场景](index.md)查找。
 
 - [Fitting a new target · 新任务拟合](#fitting-a-new-target) (8)
-- [Generalization after adaptation · 适应后的泛化](#generalization-after-adaptation) (7)
-- [Retention during adaptation · 旧能力保持](#retention-during-adaptation) (6)
+- [Generalization after adaptation · 适应后的泛化](#generalization-after-adaptation) (8)
+- [Retention during adaptation · 旧能力保持](#retention-during-adaptation) (8)
 - [Agent behavior · 智能体行为](#agent-behavior) (10)
 - [Sequence memory · 序列记忆](#sequence-memory) (7)
 - [Predictors and mechanisms · 预测与机制](#predictors-and-mechanisms) (11)
@@ -39,6 +39,7 @@ The [review](comparisons.md) develops three arguments. This index groups the pap
 | [Improving Language Plasticity via Pretraining with Active Forgetting](https://proceedings.neurips.cc/paper_files/paper/2023/hash/6450ea28ebbc8437bc38775157818172-Abstract-Conference.html)<br>NeurIPS 2023 · [Record](../data/records/C01.json) · [Code](https://github.com/facebookresearch/language-model-plasticity) | Periodic embedding resets speed adaptation to new languages in masked language models. The tokenizer and objective matter. |
 | [DASH: Warm-Starting Neural Network Training in Stationary Settings without Loss of Plasticity](https://proceedings.neurips.cc/paper_files/paper/2024/hash/4c5ce1fc8895076f49935951a630be5c-Abstract-Conference.html)<br>NeurIPS 2024 · [Record](../data/records/A05.json) | Even stationary data can expose a warm-start gap. DASH selectively shrinks weights to reduce memorization of sample noise. |
 | [Loss of plasticity in deep continual learning](https://www.nature.com/articles/s41586-024-07711-7)<br>Nature 2024 · [Record](../data/records/A01.json) · [Code](https://github.com/shibhansh/loss-of-plasticity) | As CIFAR-100 grows, the incremental baseline falls behind retraining on the same classes. Old examples remain available (Fig. 2b). |
+| [Poseidon: Efficient Foundation Models for PDEs](https://proceedings.neurips.cc/paper_files/paper/2024/hash/84e1b1ec17bb11c57234e96433022a9a-Abstract-Conference.html)<br>NeurIPS 2024 · [Record](../data/records/P067.json) · [Code](https://github.com/camlab-ethz/poseidon) | Fine-tune on a new equation and compare samples to a common error target. This tests transfer across equations. Longitudinal plasticity would require multiple checkpoints. |
 | [Slow and Steady Wins the Race: Maintaining Plasticity with Hare and Tortoise Networks](https://proceedings.mlr.press/v235/lee24d.html)<br>ICML 2024 · [Record](../data/records/A04.json) · [Code](https://github.com/dojeon-ai/Hare-Tortoise) | Restoring fit can leave a warm-start generalization gap. A slow moving average supplies weights for periodic restarts. |
 | [Overtrained Language Models Are Harder to Fine-Tune](https://proceedings.mlr.press/v267/springer25a.html)<br>ICML 2025 · [Record](../data/records/P064.json) | Longer pretraining can hurt performance after instruction tuning. Separate target acquisition from damage to other skills. |
 | [Weight Decay Improves Language Model Plasticity](https://openreview.net/forum?id=zMO9H4hLyR)<br>ICML 2026 · [Record](../data/records/C02.json) | Higher pretraining weight decay can improve fine-tuning despite worse base loss. The proposed mechanistic links are correlational. |
@@ -53,8 +54,10 @@ The [review](comparisons.md) develops three arguments. This index groups the pap
 | [Incorporating neuro-inspired adaptability for continual learning in artificial intelligence](https://www.nature.com/articles/s42256-023-00747-w)<br>Nature Machine Intelligence 2023 · [Record](../data/records/B02.json) · [Code](https://doi.org/10.5281/zenodo.8293564) | A fly-inspired system weakens selected memories to adapt. Check what prior performance was sacrificed for that gain. |
 | [Engineering flexible machine learning systems by traversing functionally invariant paths](https://www.nature.com/articles/s42256-024-00902-x)<br>Nature Machine Intelligence 2024 · [Record](../data/records/C08.json) | Moves along an approximately function-preserving path while meeting new constraints. Check which functions were protected. |
 | [Hebbian Learning based Orthogonal Projection for Continual Learning of Spiking Neural Networks](https://openreview.net/forum?id=MeB86edZ1P)<br>ICLR 2024 poster · [Record](../data/records/B03.json) · [Code](https://github.com/pkuxmq/HLOP-SNN) | A Hebbian estimate of an activity subspace guides projection to protect previous tasks in spiking networks. |
+| [Simple and Scalable Strategies to Continually Pre-train Large Language Models](https://openreview.net/forum?id=DimPeeCxKO)<br>Transactions on Machine Learning Research 2024 · [Record](../data/records/P066.json) | At 10B, compare losses on the old and new English corpora separately. Five percent replay chiefly helps the old corpus. A third domain would test future adaptability. |
 | [On the Plasticity and Stability for Post-Training Large Language Models](https://openreview.net/forum?id=lOR6zI5peb)<br>ICML 2026 · [Record](../data/records/C03.json) | Measures the trade-off between reasoning gains and retained abilities during GRPO post-training. |
 | [Plasticity Activation via Polar Operator: A Plug-in Method for Balancing Stability and Plasticity](https://openreview.net/forum?id=b7P2WegaBY)<br>ICML 2026 · [Record](../data/records/E18.json) | Restores weak gradient directions under anti-forgetting constraints. Inspect both old and new scores. |
+| [SLE-FNO: Single-layer extensions for task-agnostic continual learning in Fourier neural operators](https://doi.org/10.1088/1402-4896/ae6bdd)<br>Physica Scripta 2026 · [Record](../data/records/P068.json) | A frozen Fourier neural operator retains its original mapping while an extra layer adapts to a new flow regime. Track where new parameters enter before attributing plasticity to the backbone. |
 
 ## Agent behavior
 

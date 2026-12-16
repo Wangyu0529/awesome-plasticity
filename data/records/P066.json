@@ -1,0 +1,43 @@
+{
+  "review_id": "P066",
+  "priority": "扩展",
+  "entry_type": "期刊论文",
+  "title": "Simple and Scalable Strategies to Continually Pre-train Large Language Models",
+  "authors": [
+    "Adam Ibrahim",
+    "Benjamin Thérien",
+    "Kshitij Gupta",
+    "Mats L. Richter",
+    "Quentin Anthony",
+    "Timothée Lesort",
+    "Eugene Belilovsky",
+    "Irina Rish"
+  ],
+  "year": 2024,
+  "venue": "Transactions on Machine Learning Research",
+  "status": "正式发表",
+  "url": "https://openreview.net/forum?id=DimPeeCxKO",
+  "pdf_url": "https://arxiv.org/pdf/2403.08763v4",
+  "arxiv": "2403.08763",
+  "first_preprint_date": "2024-03-13",
+  "minor_category": "Language Models and Post-Training",
+  "category": "持续预训练过程中的适应与保持",
+  "key_findings": "10B 模型从 Pile 转到 SlimPajama，重启并衰减学习率，回放 5% 旧数据，两份验证集的平均损失为 1.89，合并从头训练为 1.87。与不回放相比，旧语料损失从 1.98 降至 1.79，新语料均为 2.00。",
+  "tasks": "论文表 4 的 10B 组，第一阶段 300B 词元，第二阶段预算 300B 词元，合并重训 600B 词元。另有 405M 组。",
+  "limitations": "10B 比较限于两个英语语料库之间的较弱分布变化。一轮训练后保留旧能力的结果无法衡量再学第三个领域的成本。",
+  "question": "retention",
+  "reading_note": "At 10B, compare losses on the old and new English corpora separately. Five percent replay chiefly helps the old corpus. A third domain would test future adaptability.",
+  "verification_note": "核对 arXiv v4 期刊版 PDF 首页的 TMLR 出版信息、§6.4 及表 4–5。",
+  "major_category": "Application Scenarios",
+  "classifications": [
+    {
+      "major": "Application Scenarios",
+      "minor": "Language Models and Post-Training"
+    },
+    {
+      "major": "Problem Definition",
+      "minor": "Stability, Forgetting, and Memory"
+    }
+  ],
+  "accessed": "2026-12-16"
+}

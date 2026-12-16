@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="300" viewBox="0 0 1080 300" role="img" aria-labelledby="title desc">
+  <title id="title">One image, three contrast settings</title>
+  <desc id="desc">Equal areas of light and dark gray make the mean 128. The three pairs of gray values are 16 and 240, 72 and 184, and 44 and 212.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="308" height="174" rx="14"/></clipPath>
+    <!-- A half turn interchanges light and dark, so each covers half the frame. -->
+    <g id="scene" clip-path="url(#frame)">
+      <rect width="308" height="174"/>
+      <path d="M0 87C55 41 103 133 154 87S253 133 308 87V174H0Z" fill="currentColor"/>
+      <defs><g id="marks">
+        <circle cx="216" cy="30" r="20"/>
+        <path d="M78 17q12 -6 18 6q9 -9 21 -1q-13 -4 -22 8q-4 -12 -17 -13M44 38q8 -5 16 4q5 -7 15 -4q-10 0 -15 11q-6 -10 -16 -11"/>
+        <path d="M162 25q0 10 8 11q-8 1 -8 11q0 -10 -8 -11q8 -1 8 -11M270 48q0 7 7 8q-7 1 -7 8q0 -7 -7 -8q7 -1 7 -8"/>
+      </g></defs>
+      <use xlink:href="#marks" fill="currentColor"/>
+      <use xlink:href="#marks" transform="rotate(180 154 87)"/>
+    </g>
+  </defs>
+  <rect width="1080" height="300" rx="24" fill="#fbe8d9"/>
+  <use xlink:href="#scene" x="30" y="24" fill="#f0f0f0" color="#101010"/>
+  <use xlink:href="#scene" x="386" y="24" fill="#b8b8b8" color="#484848"/>
+  <use xlink:href="#scene" x="742" y="24" fill="#d4d4d4" color="#2c2c2c"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" font-weight="650" fill="#153a39">
+    <g font-size="30">
+      <text x="184" y="238">Original</text>
+      <text x="540" y="238">50% contrast</text>
+      <text x="896" y="238">75% contrast</text>
+    </g>
+    <g font-size="25">
+      <text x="184" y="274">原图</text>
+      <text x="540" y="274">保留一半</text>
+      <text x="896" y="274">保留四分之三</text>
+    </g>
+  </g>
+</svg>

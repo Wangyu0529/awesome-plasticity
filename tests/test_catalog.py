@@ -81,9 +81,16 @@ class CatalogTests(unittest.TestCase):
 
     def test_three_questions_and_reviews(self):
         home = (ROOT / "README.md").read_text(encoding="utf-8")
-        rows = [row for row in home.splitlines() if row.startswith("| **0")]
-        self.assertEqual(len(rows), 3)
-        headings = {"comparisons.md": [], "comparisons.zh.md": []}
+        core, remainder = home.split("## Open questions · 开放问题")
+        discussion, _ = remainder.split("## Reading collection · 文献库")
+        self.check_bilingual_table(core, "comparisons", 3)
+        self.check_bilingual_table(discussion, "open-questions", 2)
+
+    def check_bilingual_table(self, block, stem, count):
+        rows = [row for row in block.splitlines() if row.startswith("| **")]
+        self.assertEqual(len(rows), count)
+        en, zh = f"{stem}.md", f"{stem}.zh.md"
+        headings = {en: [], zh: []}
         sections = []
         for row in rows:
             question, reading = row.strip("|").split("|")
@@ -91,13 +98,13 @@ class CatalogTests(unittest.TestCase):
             english = english.strip("*")
             self.assertTrue(english.endswith("?"))
             self.assertTrue(chinese.endswith("？"))
-            headings["comparisons.md"].append(english)
-            headings["comparisons.zh.md"].append(english.split()[0] + "　" + chinese)
-            links = re.findall(r"docs/(comparisons(?:\.zh)?\.md)#([a-z-]+)", reading)
+            headings[en].append(english)
+            headings[zh].append(english.split()[0] + "　" + chinese)
+            links = re.findall(r"docs/([a-z-]+(?:\.zh)?\.md)#([a-z-]+)", reading)
             self.assertCountEqual([name for name, _ in links], headings.keys())
             self.assertEqual(links[0][1], links[1][1])
             sections.append(links[0][1])
-        self.assertEqual(len(set(sections)), 3)
+        self.assertEqual(len(set(sections)), count)
         for name, questions in headings.items():
             doc = (ROOT / "docs" / name).read_text(encoding="utf-8")
             self.assertEqual(re.findall(r"^## (.+)$", doc, re.M), questions)
@@ -105,7 +112,8 @@ class CatalogTests(unittest.TestCase):
                 self.assertIn(f'<a name="{anchor}"></a>', doc)
 
     def test_illustrations(self):
-        for filename in ("README.md", "docs/comparisons.md", "docs/comparisons.zh.md"):
+        for filename in ("README.md", "docs/comparisons.md", "docs/comparisons.zh.md",
+                         "docs/open-questions.md", "docs/open-questions.zh.md"):
             doc = ROOT / filename
             images = re.findall(r"!\[([^\]]+)\]\(([^)]+\.svg)\)", doc.read_text(encoding="utf-8"))
             self.assertTrue(images, filename)

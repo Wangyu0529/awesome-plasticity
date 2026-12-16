@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="338" viewBox="0 0 1080 338" role="img" aria-labelledby="title desc">
+  <title id="title">A ninth language on a separate copy</title>
+  <desc id="desc">The main training run cycles through eight languages. After each cycle only a temporary copy learns Vietnamese.</desc>
+  <defs>
+    <g id="book" stroke="#153a39" stroke-width="4" stroke-linejoin="round">
+      <path d="M-31 -29H23Q31 -29 31 -21V26H-31Q-38 26 -38 18V-22Q-38 -29 -31 -29Z" fill="#fffdf0"/>
+      <path d="M-29 -29H31V10H-29Q-38 10 -38 18V-20Q-38 -29 -29 -29Z" fill="#f68c55"/>
+      <path d="M-20 -28V9M-26 18H29" fill="none"/>
+      <path d="M6 -24Q7 -12 18 -11Q7 -10 6 2Q5 -10 -6 -11Q5 -12 6 -24Z" fill="#ffefb3" stroke-width="2"/>
+    </g>
+    <g id="branch">
+      <rect x="-176" y="-50" width="352" height="100" rx="18" fill="#b8dfcf"/>
+      <use xlink:href="#book" x="-115" y="2"/>
+      <text x="44" y="-6" font-size="29">8 languages</text>
+      <text x="44" y="30" font-size="25">轮训八种语言</text>
+      <path d="M-80 63v78m-12 -12l12 12l12 -12" stroke="#3e7569" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="39" y="110" font-size="25">Copy · 副本</text>
+      <rect x="-176" y="154" width="352" height="94" rx="18" fill="#ffdbad"/>
+      <text y="195" font-size="29">Vietnamese</text>
+      <text y="229" font-size="25">试学越南语</text>
+    </g>
+  </defs>
+  <rect width="1080" height="338" rx="24" fill="#e3f2ec"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" font-weight="650" fill="#153a39">
+    <use xlink:href="#branch" x="245" y="70"/>
+    <use xlink:href="#branch" x="736" y="70"/>
+    <path d="M438 70h102m-14 -14l14 14l-14 14M930 70h60m-14 -14l14 14l-14 14" stroke="#3e7569" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1012" cy="70" r="5"/><circle cx="1029" cy="70" r="5"/><circle cx="1046" cy="70" r="5"/>
+  </g>
+</svg>

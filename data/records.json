@@ -2033,13 +2033,15 @@
     "status": "已公开预印本；未核验到顶会正式录用，应与主表分开",
     "url": "https://arxiv.org/abs/2606.24752",
     "key_findings": "GPT式Transformer在多语言持续学习中出现可塑性下降；5M–314M非embedding参数下，发生时点随规模次线性推迟；平稳多语言训练也能观察到该现象。",
-    "tasks": "5M–314M non-embedding参数；多语言训练；保留的越南语probe task",
-    "limitations": "规模远低于前沿数十/百B大模型；外推只能作假说，不能说已经证实所有大模型终将失去学习能力。",
+    "tasks": "八种语言循环训练，每轮后在副本上用 50 亿越南语词元试学，计算验证损失曲线下面积。轮训组非嵌入参数为 5M–314M，固定混合组为 5M、12M 和 27M。",
+    "limitations": "单一留出语言，曲线下面积也受试学起点影响。未单独改变任务数，规模远低于前沿大模型，不能据此外推所有模型。",
+    "verification_note": "核对 arXiv v1 正文 §IV–V 和图 1、2、4。83M 组越南语验证损失曲线下面积在第七轮之后开始呈上升趋势。",
+    "arxiv": "2606.24752",
     "category": "多语言训练中的长期适应",
     "review_id": "E16",
     "priority": "扩展",
     "review_group": "扩展",
-    "accessed": "2026-09-22",
+    "accessed": "2026-12-16",
     "entry_type": "预印本",
     "major_category": "Problem Definition",
     "minor_category": "Stability, Forgetting, and Memory",
@@ -2626,8 +2628,8 @@
     "category": "预训练时长与下游适应",
     "key_findings": "在所测条件下，更长的预训练可以导致微调后表现下降。作者将其与预训练参数对修改的广泛敏感性增加联系起来。",
     "tasks": "例如比较 OLMo-1B 预训练 2.3T 与 3T tokens 后进行指令微调的基准表现。",
-    "limitations": "微调后分数可能同时包含新技能获取和旧能力受损的影响，仍需分别考察训练、验证与旧任务曲线。",
-    "verification_note": "PMLR 书目和摘要，arXiv v2 摘要。",
+    "limitations": "作者在所测 7B 模型及预算内未见同样的持续退化。微调后分数可能同时包含新技能获取和旧能力受损的影响，仍需分别考察训练、验证与旧任务曲线。",
+    "verification_note": "核对 PMLR 书目及摘要、arXiv v2 正文图 2 和 §3.1。",
     "accessed": "2026-12-16",
     "volume": "267",
     "pages": "56719-56789",
@@ -2679,6 +2681,133 @@
     "question": "diagnostic",
     "reading_note": "Rank alone can misorder checkpoints for a given target. Optimization readiness uses target gradients and bounds one-step gain under assumptions.",
     "pdf_url": "https://arxiv.org/pdf/2605.09044"
+  },
+  {
+    "review_id": "P066",
+    "priority": "扩展",
+    "entry_type": "期刊论文",
+    "title": "Simple and Scalable Strategies to Continually Pre-train Large Language Models",
+    "authors": [
+      "Adam Ibrahim",
+      "Benjamin Thérien",
+      "Kshitij Gupta",
+      "Mats L. Richter",
+      "Quentin Anthony",
+      "Timothée Lesort",
+      "Eugene Belilovsky",
+      "Irina Rish"
+    ],
+    "year": 2024,
+    "venue": "Transactions on Machine Learning Research",
+    "status": "正式发表",
+    "url": "https://openreview.net/forum?id=DimPeeCxKO",
+    "pdf_url": "https://arxiv.org/pdf/2403.08763v4",
+    "arxiv": "2403.08763",
+    "first_preprint_date": "2024-03-13",
+    "minor_category": "Language Models and Post-Training",
+    "category": "持续预训练过程中的适应与保持",
+    "key_findings": "10B 模型从 Pile 转到 SlimPajama，重启并衰减学习率，回放 5% 旧数据，两份验证集的平均损失为 1.89，合并从头训练为 1.87。与不回放相比，旧语料损失从 1.98 降至 1.79，新语料均为 2.00。",
+    "tasks": "论文表 4 的 10B 组，第一阶段 300B 词元，第二阶段预算 300B 词元，合并重训 600B 词元。另有 405M 组。",
+    "limitations": "10B 比较限于两个英语语料库之间的较弱分布变化。一轮训练后保留旧能力的结果无法衡量再学第三个领域的成本。",
+    "question": "retention",
+    "reading_note": "At 10B, compare losses on the old and new English corpora separately. Five percent replay chiefly helps the old corpus. A third domain would test future adaptability.",
+    "verification_note": "核对 arXiv v4 期刊版 PDF 首页的 TMLR 出版信息、§6.4 及表 4–5。",
+    "major_category": "Application Scenarios",
+    "classifications": [
+      {
+        "major": "Application Scenarios",
+        "minor": "Language Models and Post-Training"
+      },
+      {
+        "major": "Problem Definition",
+        "minor": "Stability, Forgetting, and Memory"
+      }
+    ],
+    "accessed": "2026-12-16"
+  },
+  {
+    "review_id": "P067",
+    "priority": "扩展",
+    "entry_type": "主会论文",
+    "title": "Poseidon: Efficient Foundation Models for PDEs",
+    "authors": [
+      "Maximilian Herde",
+      "Bogdan Raonić",
+      "Tobias Rohner",
+      "Roger Käppeli",
+      "Roberto Molinaro",
+      "Emmanuel de Bézenac",
+      "Siddhartha Mishra"
+    ],
+    "year": 2024,
+    "venue": "NeurIPS 2024",
+    "status": "正式主会论文",
+    "volume": "37",
+    "pages": "72525-72624",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/84e1b1ec17bb11c57234e96433022a9a-Abstract-Conference.html",
+    "doi": "10.52202/079017-2311",
+    "pdf_url": "https://arxiv.org/pdf/2405.19101v2",
+    "arxiv": "2405.19101",
+    "first_preprint_date": "2024-05-29",
+    "minor_category": "Neural Operators",
+    "category": "神经算子的跨方程迁移与样本效率",
+    "key_findings": "预训练后微调到新物理过程可提高样本效率。表 1 比较达到从头训练的 FNO 在给定样本数下的误差水平所需的下游样本数。",
+    "tasks": "在两类流体方程上预训练，在 15 个下游任务上微调，用终止时刻相对 L1 误差和样本效率等指标比较。包括未见的波动方程。",
+    "limitations": "跨架构比较包含模型大小和训练历史差异。采样效率随任务而变，不能由此判断同一个模型在长期训练中是否丧失可塑性。",
+    "question": "transfer",
+    "reading_note": "Fine-tune on a new equation and compare samples to a common error target. This tests transfer across equations. Longitudinal plasticity would require multiple checkpoints.",
+    "code_url": "https://github.com/camlab-ethz/poseidon",
+    "code_checked": "2026-12-16",
+    "verification_note": "核对 NeurIPS 2024 论文集、Crossref 及 arXiv v2 正文第 6–8 页，含式 11、表 1。",
+    "major_category": "Application Scenarios",
+    "classifications": [
+      {
+        "major": "Application Scenarios",
+        "minor": "Neural Operators"
+      }
+    ],
+    "accessed": "2026-12-16"
+  },
+  {
+    "review_id": "P068",
+    "priority": "重点",
+    "entry_type": "期刊论文",
+    "title": "SLE-FNO: Single-layer extensions for task-agnostic continual learning in Fourier neural operators",
+    "authors": [
+      "Mahmoud Elhadidy",
+      "Roshan M. D’Souza",
+      "Amirhossein Arzani"
+    ],
+    "year": 2026,
+    "venue": "Physica Scripta",
+    "status": "正式发表",
+    "volume": "101",
+    "pages": "216002",
+    "url": "https://doi.org/10.1088/1402-4896/ae6bdd",
+    "doi": "10.1088/1402-4896/ae6bdd",
+    "pdf_url": "https://arxiv.org/pdf/2603.20410v2",
+    "arxiv": "2603.20410",
+    "first_preprint_date": "2026-03-20",
+    "minor_category": "Neural Operators",
+    "category": "冻结主干与新任务的增量适配",
+    "key_findings": "学完 B 后，SLE-FNO 在旧任务 A 上的分数维持 0.985，B 上为 0.898。常规微调在 A、B 上分别为 0.663、0.910。分数由相对误差经非线性变换得到。",
+    "tasks": "在四组流体仿真条件下依次学习场到场的回归映射，比较新旧任务分数。第二阶段使用 8 个训练样本，微调 1500 轮。",
+    "limitations": "冻结原主干后，系统通过额外层学习。保留原任务性能不能证明主干仍可快速更新，也未证明在整个函数空间上精确。",
+    "question": "retention",
+    "reading_note": "A frozen Fourier neural operator retains its original mapping while an extra layer adapts to a new flow regime. Track where new parameters enter before attributing plasticity to the backbone.",
+    "verification_note": "核对期刊正文 §3.2、表 2 和 arXiv v2 的架构描述及评分公式，书目信息与 Crossref 交叉核对。",
+    "major_category": "Application Scenarios",
+    "classifications": [
+      {
+        "major": "Application Scenarios",
+        "minor": "Neural Operators"
+      },
+      {
+        "major": "Problem Definition",
+        "minor": "Stability, Forgetting, and Memory"
+      }
+    ],
+    "accessed": "2026-12-16"
   },
   {
     "id": "B1",
