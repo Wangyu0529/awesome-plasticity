@@ -4,11 +4,11 @@
 
 ## Identical predictions can hide different next steps
 
-I can build two models that agree on **every input** and change by different amounts after one update. Take the operator $G_{a,b}(u)=ab u$ on square-integrable functions. Both $(1,1)$ and $(2,1/2)$ give the identity. For a unit-norm input and a new target $2u$, the half squared error is $L=(ab-2)^2/2$.
+Two models can agree on **every input** and change by different amounts after one update. This worked example uses the operator $G_{a,b}(u)=ab u$ on square-integrable functions. Both $(1,1)$ and $(2,1/2)$ give the identity. For a unit-norm input and a new target $2u$, the half squared error is $L=(ab-2)^2/2$.
 
-One simultaneous gradient step of size 0.1 adds $(0.1b,0.1a)$ at either starting point. The first pair becomes $(1.1,1.1)$ and gives **1.21u**. The second becomes $(2.05,0.7)$ and gives **1.435u**. This is my worked example. The two models have the same starting error, yet the same optimizer sees different gradients.
+One simultaneous gradient step of size 0.1 adds $(0.1b,0.1a)$ at either starting point. The first pair becomes $(1.1,1.1)$ and gives **1.21u**. The second becomes $(2.05,0.7)$ and gives **1.435u**. The two models have the same starting error, yet the same optimizer sees different gradients.
 
-[Functionally invariant paths](#paper-c08) move parameters while approximately preserving selected outputs. [SLE-FNO](#paper-p068) freezes an operator and lets a new layer adapt. When teaching the robot to turn, I would record **which parameters moved, how much its straight gait drifted and how far the turning error fell**. The distinction also matters for [one-step predictions from rank and gradients](dynamics.md#paper-p065).
+[Functionally invariant paths](#paper-c08) move parameters while approximately preserving selected outputs. [SLE-FNO](#paper-p068) freezes an operator and lets a new layer adapt. In a proposed robot experiment, researchers could track **which parameters change, how much the robot’s straight gait drifts and how far its turning error falls**. The distinction also matters for [one-step predictions from rank and gradients](dynamics.md#paper-p065).
 
 [Four cards](../comparisons.md#labels) · [Neural operators](../open-questions.md#operators)
 
@@ -16,11 +16,11 @@ One simultaneous gradient step of size 0.1 adds $(0.1b,0.1a)$ at either starting
 
 ## 今天处处答得一样，下一步却可以走得不同
 
-我用一个小算例说明。对平方可积函数取算子 $G_{a,b}(u)=ab u$。两组参数 $(1,1)$ 和 $(2,1/2)$ 都能对**任意输入**精确实现恒等映射。现在取单位范数的输入，把目标换成 $2u$，平方误差的一半为 $L=(ab-2)^2/2$。
+这个教学算例在平方可积函数空间上定义算子 $G_{a,b}(u)=ab u$。两组参数 $(1,1)$ 和 $(2,1/2)$ 都能对**任意输入**精确实现恒等映射。现在取单位范数的输入，把目标换成 $2u$，平方误差的一半为 $L=(ab-2)^2/2$。
 
 用 0.1 的学习率同步更新两个参数。在这两个起点，增量都是 $(0.1b,0.1a)$。第一组变成 $(1.1,1.1)$，输出 **1.21u**。第二组变成 $(2.05,0.7)$，输出 **1.435u**。两组参数落在同一条等值线上，起始误差相同，在这两点算出的梯度却不同。
 
-[函数不变路径](#paper-c08)允许参数移动，同时近似保护选定的旧输出。[SLE-FNO](#paper-p068)冻结原算子，把学习交给新增的一层。换成教机器人转弯，我会同时记录**哪些参数动了、直行动作偏了多少、转弯误差降了多少**。这也解释了我为什么关心[秩和目标梯度对单步进展的预测](dynamics.md#paper-p065)。
+[函数不变路径](#paper-c08)允许参数移动，同时近似保护选定的旧输出。[SLE-FNO](#paper-p068)冻结原算子，把学习交给新增的一层。在机器人学习转弯的实验设想中，研究者可以同时记录**哪些参数动了、直行动作偏了多少、转弯误差降了多少**。其中，转弯误差在第一次更新后下降了多少，可以用来检验[秩和目标梯度对单步进展的预测](dynamics.md#paper-p065)。
 
 [四张卡片](../comparisons.zh.md#labels) · [神经算子](../open-questions.zh.md#operators)
 

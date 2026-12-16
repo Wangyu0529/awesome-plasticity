@@ -4,11 +4,11 @@
 
 ## Past experience can change the response to a learning signal
 
-A synapse grows stronger after a training signal. That is synaptic plasticity. Now give two synapses with matched initial strength the same stimulation. If their prior activity changes the threshold or size of the response, we have a candidate for **metaplasticity**. The key observation is a change in the conditions for subsequent change.
+A synapse grows stronger after stimulation. That is synaptic plasticity. Now suppose two synapses of equal initial strength receive the same stimulus. If earlier activity changes the threshold or magnitude of strengthening, that is evidence of **metaplasticity**. Prior experience has altered how the synapse responds to a new learning signal.
 
 [Shen et al.](#paper-b06) use an outer learning process to shape local update rules. [Mehta et al.](#paper-e01) work backwards from trajectories to infer a rule. [Ye et al.](#paper-b07) find different rules that yield similar behavior. These studies motivate the distinction. Finding a useful rule alone leaves open whether earlier activity changes how a particular synapse will respond.
 
-**My test.** Vary prior stimulation, then match starting weight, pre- and postsynaptic activity and reward timing. Sweep the stimulation strength and plot the weight change for each history. A reproducible shift in the threshold would merit a follow-up that resets the suspected [slow state](memory.md#paper-c06).
+**A proposed experiment would compare two response curves.** Two groups of synapses would experience different stimulation histories. At test time, the groups would be matched for starting weight, pre- and postsynaptic activity and reward timing. Researchers could vary stimulus strength and plot the weight change for each history. A reproducible shift in the threshold would motivate a second test after resetting the suspected [slow state](memory.md#paper-c06).
 
 [Identifying a rule](../comparisons.md#reward)
 
@@ -16,11 +16,11 @@ A synapse grows stronger after a training signal. That is synaptic plasticity. N
 
 ## 经验还可能改变突触对下一次学习信号的反应
 
-给一次刺激，突触增强了，这是突触可塑性。现在让两个起始强度相同的突触接受同样的刺激。如果此前的活动改变了这次增强的门槛或幅度，就有了**元可塑性**的线索。关键是过去的经历改变了下一次发生变化的条件。
+一次刺激使突触增强，体现了突触可塑性。假设两个起始强度相同的突触接受同样的刺激，如果此前的活动改变了这次增强的门槛或幅度，就有了**元可塑性**的线索。过去的经历改变了突触对下一次学习信号的反应。
 
 [Shen 等](#paper-b06)用外层学习过程塑造局部更新规则。[Mehta 等](#paper-e01)沿相反方向，从观测轨迹反推规则。[Ye 等](#paper-b07)又找到了形式不同、行为相近的规则。学到一条有效的规则之后，仍需单独检验一个具体突触对刺激的反应会不会随经历改变。
 
-**我会比较两条反应曲线。** 先给两组突触不同的刺激历史，再匹配起始权重、突触前后活动和奖励时机。逐级改变测试刺激的强度，画出各组的权重变化。如果两组增强阈值稳定地错开，就试着重置可能保存历史的[慢变量](memory.md#paper-c06)，再看差异还在不在。
+**拟议的实验将比较两条反应曲线。** 两组突触先经历不同的刺激历史。测试时，两组的起始权重、突触前后活动和奖励时机保持一致。研究者可以逐级改变测试刺激的强度，画出各组的权重变化。如果两组增强阈值稳定地错开，后续实验可重置可能保存历史的[慢变量](memory.md#paper-c06)，再检验差异是否仍然存在。
 
 [识别更新规则](../comparisons.zh.md#reward)
 

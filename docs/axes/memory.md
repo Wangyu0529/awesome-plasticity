@@ -8,7 +8,7 @@ A robot learns one tricky bend. It handles the next lap perfectly, loses the tri
 
 [TTT](#paper-c04) trains a hidden state inside the sequence. [Titans](#paper-e14) writes to a neural memory at test time. [Nested Learning](#paper-c06) organizes updates by frequency. These designs make it important to name the state that changes and the boundary it survives. Frequent updates can still leave a durable memory.
 
-**My test.** Compare copies with the context intact, with the context cleared, and with both context and writable test-time memory reset. Keep the backbone fixed during each reset. Measure immediate recall, relearning of the same bend and learning a genuinely new one. The last comparison connects this literature to [repeated probes on a held-out language](dynamics.md#paper-e16).
+**A proposed test would compare three copies of the same model.** The first would retain the full context, the second would lose the context, and the third would also lose its writable test-time memory. Backbone weights would remain identical during the reset. Each copy would face three tests, covering immediate recall, relearning the same bend and learning a new one. The last comparison parallels [repeated probes on a held-out language](dynamics.md#paper-e16).
 
 [Retention and memory](../comparisons.md#persistence) · [Language probes](../open-questions.md#pretraining)
 
@@ -18,9 +18,9 @@ A robot learns one tricky bend. It handles the next lap perfectly, loses the tri
 
 设想机器人第一次练一个急弯用了 20 次，下一圈跑得很顺。重启后第一圈又失败了，这回却只练 2 次就学会。重启后的第一圈测的是保留了多少。**再画一条学习曲线，才看得见第一次练习省下了多少工夫。**
 
-[TTT](#paper-c04)在序列内部训练隐藏状态，[Titans](#paper-e14)在测试时向神经记忆写入信息，[嵌套学习](#paper-c06)按不同频率组织更新。读这些论文，我会先写清楚哪一份状态在变、它能跨过哪一道边界。更新得频繁的记忆，也可能保留很久。
+[TTT](#paper-c04)在序列内部训练隐藏状态，[Titans](#paper-e14)在测试时向神经记忆写入信息，[嵌套学习](#paper-c06)按不同频率组织更新。比较这些机制时，需要区分哪一份状态发生了更新，以及它在序列结束后能否保留。更新频繁的记忆也可能保留很久。
 
-**我会比较三份副本。** 一份保留现场，一份清空上下文，第三份再把测试时可写的记忆也复位。复位时保持主干参数相同。分别测立即回忆、重学同一个弯道、学习全新弯道。最后一项能和[反复试学留出语言的实验](dynamics.md#paper-e16)对上。
+**一项实验设想是比较同一模型的三份副本。** 第一份保留上下文，第二份清空上下文，第三份同时清空上下文和测试时可写的记忆。复位时，三份副本的主干参数保持一致。随后分别测量立即回忆、重学同一个弯道和学习新弯道的表现。最后一项与[反复试学留出语言的实验](dynamics.md#paper-e16)考察的是同一类能力。
 
 [记忆与保持](../comparisons.zh.md#persistence) · [语言试学](../open-questions.zh.md#pretraining)
 

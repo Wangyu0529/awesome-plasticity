@@ -4,11 +4,11 @@
 
 ## Transfer can stay positive as learning slows
 
-Imagine three copies learning the same turn. From scratch, it takes **100 trials** to reach a fixed score. A copy taken early in straight-line training needs **40**. A later copy needs **60**. These are illustrative numbers. The late copy saves 40 trials over a fresh start, yet needs 50% more practice than the early one. Both comparisons matter.
+In a worked example, three robots learn the same turn. A fresh model needs **100 trials** to reach a fixed score. A copy taken early in straight-line training needs **40**. A later copy needs **60**. The late copy saves 40 trials over a fresh start, yet needs 50% more practice than the early one. A comparison with the fresh model alone would miss that decline.
 
 [Lyle et al. (2022)](#paper-p058) studied how a succession of prediction targets makes later targets harder to fit. [Their 2023 study](#paper-p059) found that learning can slow even without saturated units. The [follow-up on multiple causes](#paper-e06) helps explain why a single remedy can fail. In language models, [Hernandez-Garcia et al. (preprint)](#paper-e16) repeatedly tested copies on a held-out language, making the timing of a decline visible.
 
-**My test.** Give each copy the same examples, optimizer initialization and update budget. Record the starting error, the entire curve and trials to criterion. A worse start alone can delay success. If training curves match but the late copy fails on unfamiliar bends, I would turn to [generalization](statistics.md#paper-a04).
+**A proposed test would track the whole learning curve.** Each copy would receive the same examples, optimizer initialization and update budget. Recording both the initial error and trials to criterion matters because a worse start alone can delay success. If the training curves match but the later copy struggles on unfamiliar bends, the gap concerns [generalization](statistics.md#paper-a04).
 
 [Training history](../comparisons.md#history) · [Continual pretraining](../open-questions.md#pretraining)
 
@@ -16,11 +16,11 @@ Imagine three copies learning the same turn. From scratch, it takes **100 trials
 
 ## 继续练仍然有用，学习优势却在缩小
 
-设想教机器人转弯。从零学要 **100 次**才能达标。练直行不久就转学，只要 **40 次**。继续练很久再转学，要 **60 次**。这是我设的例子。晚期模型比从头学省了 40 次，却比早期的自己多花了 50%。只放一个从零训练的对照，读者会错过后半段变化。
+在这个教学算例中，三台机器人学习同一个转弯动作。从零训练的模型要练 **100 次**才能达标。刚练过一段时间直行的模型只需 **40 次**，继续练了很久直行的模型则要 **60 次**。晚期模型比从头学省了 40 次，却比早期模型多花了 50%。只和从零训练的模型比较，就会漏掉后半段的下降。
 
 [Lyle 等在 2022 年](#paper-p058)研究了接连更换预测目标后，模型为什么越来越难拟合新目标。[2023 年的工作](#paper-p059)发现，即使没有饱和单元，学习也可能变慢。[后续研究](#paper-e06)进一步拆开多种失效机制，解释了单一干预为什么容易失灵。[多语言训练的预印本](#paper-e16)则在多个时间点复制模型，反复试学一门留出的语言，让下降何时出现变得可见。
 
-**我会这样测。** 给副本相同的样本、优化器初始状态和更新预算，同时记录起点、整条学习曲线和达标次数。光是起点更差就可能推迟达标。若训练曲线重合，差距只在陌生弯道上出现，我会转去查[泛化差距](statistics.md#paper-a04)。
+**拟议的对照实验会记录完整的学习曲线。** 各副本使用相同的样本、优化器初始状态和更新预算。起始误差越大，达标所需的练习次数就可能越多，因此两项都要记录。若训练曲线重合，晚期模型只在陌生弯道上落后，差异就体现在[泛化表现](statistics.md#paper-a04)上。
 
 [训练历史](../comparisons.zh.md#history) · [持续预训练](../open-questions.zh.md#pretraining)
 

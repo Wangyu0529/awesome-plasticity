@@ -4,11 +4,11 @@
 
 ## Matching training scores can expose a generalization gap
 
-Two robots learn every practice bend equally well. On a new track, one still runs wide. I would compare their errors on **unseen bends at matched training error**. That isolates the gap we want to describe. Its cause still needs a separate experiment.
+Two robots handle the practice bends equally well. On a new track, one consistently runs wide. Comparing their errors on **unseen bends at matched training error** reveals a generalization gap. Its cause still needs a separate experiment.
 
 [Berariu et al.’s 2023 clarification](#paper-p057) draws attention to this warm-start gap. [Hare and Tortoise](#paper-a04) uses a slowly moving average to restart the fast learner. [DASH](#paper-a05) studies selective weight shrinkage when data arrive in batches from a stationary distribution. A changing world can make adaptation hard, but even a fixed distribution leaves room for a training history to matter.
 
-**My test.** Hold the example pool and tuning budget fixed. Compare warm and fresh starts at equal update counts, then compare them again at matched training error. If the gap survives, report how many distinct examples each needs for a common test score, as in [cross-equation transfer](#paper-p067). This perspective includes empirical work on generalization and sample efficiency. It does not assume every paper proves a risk bound.
+**A proposed test would compare warm and fresh starts twice.** With the same example pool and tuning budget, the first comparison would match update counts and the second would match training error. If a test gap remained, a further comparison could measure examples to a common target, as in [cross-equation transfer](#paper-p067). This perspective includes empirical studies of generalization and sample efficiency alongside theoretical analyses.
 
 [Warm starts](../comparisons.md#restart) · [Continual pretraining](../open-questions.md#pretraining)
 
@@ -16,11 +16,11 @@ Two robots learn every practice bend equally well. On a new track, one still run
 
 ## 把训练成绩拉齐，才看得清泛化差距
 
-两台机器人把练习弯道跑得一样好，换到新赛道，有一台总往外冲。我会先比较**训练误差相近时，谁在陌生弯道上偏得更远**。这一步能定位差距，解释差距还要另做实验。
+两台机器人在练习弯道上的表现一样好，到了新赛道，有一台却总往外冲。**训练误差相近时，两台机器人在陌生弯道上的偏离程度之差，反映了泛化差距。** 差距的成因还需要另做实验来检验。
 
 [Berariu 等在 2023 年的补注](#paper-p057)点明了热启动后的泛化问题。[龟兔网络](#paper-a04)用缓慢移动的参数平均值重启快速学习的网络。[DASH](#paper-a05)则研究从同一分布分批加入数据时，选择性收缩权重有什么作用。即使外界分布一直稳定，训练历史也可能影响泛化。
 
-**我的对照做两遍。** 固定样本池和调参预算，先让热启动与从头训练用相同更新次数，再把训练误差拉齐。若测试差距依旧，就像[跨方程迁移](#paper-p067)那样，比较达到同一测试目标各需多少个不同样本。这条主轴也收录泛化与样本效率的实证研究，只有部分工作给出理论分析。
+**一项可行的实验设计是将热启动与从头训练比较两次。** 两组共用相同的样本池和调参预算。第一次比较时，两组的更新次数相同。第二次比较时，两组的训练误差相近。若测试差距依旧，还可以像[跨方程迁移研究](#paper-p067)那样，比较达到同一测试目标各需多少个不同样本。这条主轴也收录泛化与样本效率的实证研究，只有部分工作给出理论分析。
 
 [热启动](../comparisons.zh.md#restart) · [持续预训练](../open-questions.zh.md#pretraining)
 

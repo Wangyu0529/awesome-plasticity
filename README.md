@@ -6,17 +6,17 @@ A four-legged robot struggled to run in a simulation. Researchers gave a fresh c
 
 在仿真实验里，一只四足机器人练了很久，还是跑不好。研究者把它的训练记录交给另一只从零开始的同款机器人，[新手很快就超过了老手](https://proceedings.mlr.press/v162/nikishin22a/nikishin22a.pdf#page=3)。
 
-> **I judge plasticity by the cost of learning the next task.** When scores tie, I favor the model that learns from fewer examples while retaining its old skills.
+> **Two models can tie today yet face very different costs on the next task.** If both retain their earlier skills equally well, one way to compare them is to count the examples each needs to reach the same new target.
 >
-> **我评估可塑性，先看下一次学习的成本。** 今天得分相同，我更看好能用更少样本学会新任务、又能保住旧本领的模型。
+> **今天得分相同的两个模型，学下一项任务的代价可能相差很大。** 如果两者保留的旧技能相当，就可以比较它们达到同一新目标各需要多少样本。
 
 <a name="axes"></a>
 
 ## Six perspectives · 六条研究主轴
 
-**Imagine teaching that robot to turn.** I use *plasticity* to mean how well a learner can use new experience after prior training. The six perspectives below suggest different tests of that ability.
+Here, *plasticity* means the ability to keep learning from new experience after prior training. **Suppose the robot’s next task is to turn.** The six research perspectives below highlight different aspects of that learning process.
 
-**现在，想象我们要教这只机器人转弯。** 我说的可塑性，是模型经历训练后，利用新经验继续学习的能力。同一次转弯练习，换一个研究视角，值得记录的东西就不一样了。
+这里的**可塑性**指模型经历训练后，利用新经验继续学习的能力。**假设这只机器人接下来要学转弯。** 面对同一项练习，六个研究视角各有不同的观察重点。
 
 ![Six perspectives on plasticity · 学习动力学、函数几何、信息论、统计学习理论、记忆与时间尺度、神经科学与元可塑性](assets/axes.svg)
 
@@ -35,25 +35,25 @@ A four-legged robot struggled to run in a simulation. Researchers gave a fresh c
 
 <!-- END: GENERATED AXES -->
 
-Each paper appears under one primary perspective. [Read across perspectives](docs/axes/README.md) to see what a tie on the track can hide.
+Each paper appears under one primary perspective. [Reading across perspectives](docs/axes/README.md) pairs the six perspectives to propose three ways of testing what a tie on the track might hide.
 
-每篇论文按选读的主张计入一条主轴。在[跨主轴对读](docs/axes/README.md#zh)里，我把六个视角两两配对，设想了三个实验，看看两台同时冲线的机器人究竟差在哪儿。
+每篇论文按选读的主张计入一条主轴。[跨主轴对读](docs/axes/README.md#zh)把六个视角两两配对，提出三个实验设想，探讨两台同时冲线的机器人在学习能力上可能有哪些差异。
 
 <a name="core"></a>
 
 ## Three questions · 三个核心问题
 
-| Question · 问题 | My take & further reading · 判断与阅读 |
+| Question · 问题 | Findings & further reading · 主要结论与延伸阅读 |
 |---|---|
 | **01　When does prior training get in the way?**<br>什么时候接着练反而不如从头练？ | Both models can ace the training set while the fresh one wins on unseen images.<br>训练集上都接近满分，换成新图片，从头练的模型仍可能领先。<br>[English](docs/comparisons.md#history) · [中文](docs/comparisons.zh.md#history) |
 | **02　Can one score capture plasticity?**<br>一个分数能概括模型的可塑性吗？ | On the same four cards, switching from color to shape can reverse the ranking.<br>同样四张卡片，从按颜色分改成按形状分，模型排名就可能反转。<br>[English](docs/comparisons.md#measurement) · [中文](docs/comparisons.zh.md#measurement) |
-| **03　Does better memory help a model keep learning?**<br>记得更牢，就能一直学下去吗？ | Remembering one language tells us little about the cost of learning the next.<br>记住了上一门语言，不能证明学下一门会更容易。<br>[English](docs/comparisons.md#persistence) · [中文](docs/comparisons.zh.md#persistence) |
+| **03　Does better memory help a model keep learning?**<br>记得更牢，就能一直学下去吗？ | Retention of one language says little about the cost of learning the next.<br>记住了上一门语言，不能证明学下一门会更容易。<br>[English](docs/comparisons.md#persistence) · [中文](docs/comparisons.zh.md#persistence) |
 
 <a name="open"></a>
 
 ## Open questions · 开放问题
 
-| Question · 问题 | My working view · 我的初步判断 |
+| Question · 问题 | Working interpretation · 初步判断 |
 |---|---|
 | **A　Can an LLM lose plasticity as pretraining loss falls?**<br>大模型的预训练损失在下降，学新任务却可能变慢吗？ | Eight languages can give a model a head start on a ninth. That advantage can shrink with more training.<br>学过八种语言，起初有助于学第九种。继续练下去，这份优势可能缩小。<br>[English](docs/open-questions.md#pretraining) · [中文](docs/open-questions.zh.md#pretraining) |
 | **B　Does an accurate neural operator need zero plasticity?**<br>神经算子要准确映射两个无限维函数空间，就必须毫无可塑性吗？ | A fixed rule calls for zero drift. An exact model can still learn a new rule.<br>保持旧映射要求输出零漂移。换了目标，精确作答的模型仍可能一步学会新规则。<br>[English](docs/open-questions.md#operators) · [中文](docs/open-questions.zh.md#operators) |

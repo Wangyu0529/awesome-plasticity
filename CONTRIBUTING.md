@@ -8,7 +8,9 @@ To vote on the next experiment, give a 👍 to the relevant [proposal](https://g
 
 Include work that measures subsequent learning, examines a cause or diagnostic of change, or makes an explicit link to retention, sequence memory or synaptic updates. Explain what the comparison would add. Include null results and competing explanations. A paper on continual learning needs a stated connection to the question being indexed.
 
-For each comparison, identify the source and version, the observation, the reference condition, the data and update budget when available, and a boundary on interpretation. Separate the paper’s result from our inference and a potential test. State whether the abstract or the relevant text and figures were checked. Label a proposed experiment as such.
+For each comparison, identify the source and version, the observation, the reference condition, the data and update budget when available, and a boundary on interpretation. Use third-person narration for experiments. Attribute findings to the researchers, distinguish the review’s interpretation from their results, and describe untested proposals in conditional terms. State whether the abstract or the relevant text and figures were checked.
+
+实验叙述以研究者、模型或实验结果为主语，区分论文发现、综述判断与实验设想。确需说明编者的取舍时，中文使用“我们”。
 
 ## Choose a perspective and a piece of evidence
 
