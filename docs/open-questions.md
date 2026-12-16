@@ -62,10 +62,7 @@ This linear operator layer combines a pointwise operation with a global integral
 
 For a nonconstant image $u$ and target $y=G_{3/4}(u)$, use
 
-$$
-L(a)=\frac{\lVert G_a(u)-y\rVert_2^2}{2\lVert u-\bar u\rVert_2^2}
-=\frac12(a-3/4)^2.
-$$
+$L(a)=\frac{\lVert G_a(u)-y\rVert_2^2}{2\lVert u-\bar u\rVert_2^2}=\frac12(a-3/4)^2.$
 
 With learning rate 1, the update gives $a'=a-(a-3/4)=3/4$. One-step learning depends on this operator family and loss. A constant image makes the denominator zero and carries no information about the required contrast.
 
