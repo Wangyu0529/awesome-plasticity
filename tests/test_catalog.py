@@ -72,8 +72,27 @@ class CatalogTests(unittest.TestCase):
                 target = (doc.parent / path).resolve() if path else doc
                 self.assertTrue(target.exists(), f"{doc.name} links to {link}")
                 if fragment:
-                    headings = re.findall(r"^#+ (.+)$", target.read_text(encoding="utf-8"), re.M)
-                    self.assertIn(fragment, [catalog.anchor(x) for x in headings], link)
+                    page = target.read_text(encoding="utf-8")
+                    headings = re.findall(r"^#+ (.+)$", page, re.M)
+                    anchors = {catalog.anchor(x) for x in headings}
+                    anchors.update(re.findall(r'<a name="([^"]+)"></a>', page))
+                    self.assertIn(fragment, anchors, link)
+
+    def test_homepage_questions_lead_to_readings(self):
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        tables = re.findall(r"^\| Question .+\n\|---\|---\|\n((?:\| .+\n)+)", text, re.M)
+        self.assertEqual(len(tables), 2)
+        for table in tables:
+            for row in table.splitlines():
+                question, reading = row.strip("|").split("|")
+                self.assertIn("?", question)
+                self.assertIn("？", question)
+                self.assertIn("](docs/", reading)
+        for row in tables[0].splitlines():
+            sections = re.findall(r"docs/comparisons(?:\.zh)?\.md#([a-z-]+)", row)
+            self.assertEqual(len(sections), 2)
+            self.assertEqual(sections[0], sections[1])
+        self.assertEqual(len(tables[1].splitlines()), len({r["question"] for r in self.papers}))
 
     def test_vote_links_match_across_languages(self):
         files = ["README.md", "docs/comparisons.md", "docs/comparisons.zh.md"]

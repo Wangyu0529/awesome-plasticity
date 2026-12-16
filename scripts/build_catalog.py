@@ -104,13 +104,34 @@ def paper_list_sections(records):
 
 # Each paper contributes one focal claim. Methods and settings are separate facets.
 QUESTIONS = {
-    "fit": ("Fitting a new target", "How quickly can predictions change on the target data?", "Training loss over updates or a probe learning curve"),
-    "transfer": ("Generalization after adaptation", "Does the adapted model succeed on held-out examples?", "Test performance at a stated budget or matched fit"),
-    "retention": ("Retention during adaptation", "What survives while a new skill is acquired?", "Old-task performance alongside new-task gains"),
-    "agent": ("Agent behavior", "Does experience change the agent’s behavior?", "Return, action preferences or directed information"),
-    "memory": ("Sequence memory", "What can an evolving state write and retrieve?", "Recall, next-token prediction or memory after a boundary"),
-    "diagnostic": ("Predictors and mechanisms", "What forecasts or explains a change in learnability?", "A prospective prediction, intervention or conditional result"),
-    "rule": ("Synaptic update rules", "Which signals change a connection?", "Weight dynamics, alignment or recovery of a learning rule"),
+    "fit": (
+        "Fitting a new target", "How many updates does it take to learn a new target?",
+        "模型要训练多少步，才能学会新任务？", "Training loss over updates or a probe learning curve",
+    ),
+    "transfer": (
+        "Generalization after adaptation", "Does the model succeed on examples it has never seen?",
+        "练习题做对了，换成没见过的题还能做对吗？", "Test performance at a stated budget or matched fit",
+    ),
+    "retention": (
+        "Retention during adaptation", "How well do old skills survive learning a new one?",
+        "学会一项新技能，原来的本领还剩多少？", "Old-task performance alongside new-task gains",
+    ),
+    "agent": (
+        "Agent behavior", "How does experience change an agent’s next decision?",
+        "过去的经验如何改变智能体的下一次选择？", "Return, action preferences or directed information",
+    ),
+    "memory": (
+        "Sequence memory", "What can the model recall after the context changes?",
+        "换了上下文，刚学到的信息还记得多少？", "Recall, next-token prediction or memory after a boundary",
+    ),
+    "diagnostic": (
+        "Predictors and mechanisms", "Can we predict which model will learn the next task faster?",
+        "新任务还没开始，能预测哪个模型学得更快吗？", "A prospective prediction, intervention or conditional result",
+    ),
+    "rule": (
+        "Synaptic update rules", "Which signals make a synapse strengthen or weaken?",
+        "什么信号会让突触连接增强或减弱？", "Weight dynamics, alignment or recovery of a learning rule",
+    ),
 }
 RESOURCES = {"解读/播客", "代码"}
 
@@ -122,8 +143,8 @@ def by_question(records):
         f"**{len(papers)} papers** · {sum(r['entry_type'] == '预印本' for r in papers)} preprints included · "
         f"{len(records) - len(papers)} companion resources",
         "",
-        "| Focal claim | Question | Evidence to look for |",
-        "|---|---|---|",
+        "| Question · 问题 | Reading list · 论文 |",
+        "|---|---|",
     ]
     sections = [
         "# Papers by research question",
@@ -140,16 +161,17 @@ def by_question(records):
         "Their Ant experiment is also indexed under reinforcement learning in the [cross-index](index.md).",
         "",
     ]
-    for q, (name, question, measure) in QUESTIONS.items():
+    for q, (name, question, zh, _) in QUESTIONS.items():
         rows = groups[q]
         if not rows:
             continue
-        overview.append(f"| [{name}](docs/by-question.md#{anchor(name)}) ({len(rows)}) | {question} | {measure} |")
+        overview.append(f"| **{question}**<br>{zh} | [{name}](docs/by-question.md#{anchor(name)}) ({len(rows)}) |")
         sections.append(f"- [{name}](#{anchor(name)}) ({len(rows)})")
-    for q, (name, question, _) in QUESTIONS.items():
+    for q, (name, question, zh, measure) in QUESTIONS.items():
         if not groups[q]:
             continue
-        sections += ["", f"## {name}", "", question, "",
+        sections += ["", f"## {name}", "", f"**{question}**<br>{zh}", "",
+                     f"**Evidence to look for** · {measure}", "",
                      "| Study | What to look for |", "|---|---|"]
         for r in sorted(groups[q], key=lambda x: (x["year"], x["title"])):
             venue = venue_en(r["venue"])

@@ -16,7 +16,9 @@ The first five sections group observations by the outcome being evaluated. The l
 
 ## Fitting a new target
 
-How quickly can predictions change on the target data?
+**How many updates does it take to learn a new target?**<br>模型要训练多少步，才能学会新任务？
+
+**Evidence to look for** · Training loss over updates or a probe learning curve
 
 | Study | What to look for |
 |---|---|
@@ -31,7 +33,9 @@ How quickly can predictions change on the target data?
 
 ## Generalization after adaptation
 
-Does the adapted model succeed on held-out examples?
+**Does the model succeed on examples it has never seen?**<br>练习题做对了，换成没见过的题还能做对吗？
+
+**Evidence to look for** · Test performance at a stated budget or matched fit
 
 | Study | What to look for |
 |---|---|
@@ -45,7 +49,9 @@ Does the adapted model succeed on held-out examples?
 
 ## Retention during adaptation
 
-What survives while a new skill is acquired?
+**How well do old skills survive learning a new one?**<br>学会一项新技能，原来的本领还剩多少？
+
+**Evidence to look for** · Old-task performance alongside new-task gains
 
 | Study | What to look for |
 |---|---|
@@ -58,7 +64,9 @@ What survives while a new skill is acquired?
 
 ## Agent behavior
 
-Does experience change the agent’s behavior?
+**How does experience change an agent’s next decision?**<br>过去的经验如何改变智能体的下一次选择？
+
+**Evidence to look for** · Return, action preferences or directed information
 
 | Study | What to look for |
 |---|---|
@@ -75,7 +83,9 @@ Does experience change the agent’s behavior?
 
 ## Sequence memory
 
-What can an evolving state write and retrieve?
+**What can the model recall after the context changes?**<br>换了上下文，刚学到的信息还记得多少？
+
+**Evidence to look for** · Recall, next-token prediction or memory after a boundary
 
 | Study | What to look for |
 |---|---|
@@ -89,7 +99,9 @@ What can an evolving state write and retrieve?
 
 ## Predictors and mechanisms
 
-What forecasts or explains a change in learnability?
+**Can we predict which model will learn the next task faster?**<br>新任务还没开始，能预测哪个模型学得更快吗？
+
+**Evidence to look for** · A prospective prediction, intervention or conditional result
 
 | Study | What to look for |
 |---|---|
@@ -107,7 +119,9 @@ What forecasts or explains a change in learnability?
 
 ## Synaptic update rules
 
-Which signals change a connection?
+**Which signals make a synapse strengthen or weaken?**<br>什么信号会让突触连接增强或减弱？
+
+**Evidence to look for** · Weight dynamics, alignment or recovery of a learning rule
 
 | Study | What to look for |
 |---|---|
