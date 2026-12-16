@@ -37,5 +37,7 @@
       "major": "Application Scenarios",
       "minor": "Spiking and Biological Systems"
     }
-  ]
+  ],
+  "question": "retention",
+  "reading_note": "A Hebbian estimate of an activity subspace guides projection to protect previous tasks in spiking networks."
 }

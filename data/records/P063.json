@@ -1,0 +1,43 @@
+{
+  "review_id": "P063",
+  "priority": "重点",
+  "entry_type": "主会论文",
+  "title": "The Dormant Neuron Phenomenon in Deep Reinforcement Learning",
+  "authors": [
+    "Ghada Sokar",
+    "Rishabh Agarwal",
+    "Pablo Samuel Castro",
+    "Utku Evci"
+  ],
+  "year": 2023,
+  "venue": "ICML 2023",
+  "status": "正式主会论文",
+  "url": "https://proceedings.mlr.press/v202/sokar23a.html",
+  "major_category": "Research Methods",
+  "minor_category": "Resets, Regeneration, and Active Forgetting",
+  "classifications": [
+    {
+      "major": "Research Methods",
+      "minor": "Resets, Regeneration, and Active Forgetting"
+    },
+    {
+      "major": "Application Scenarios",
+      "minor": "Continual Reinforcement Learning"
+    },
+    {
+      "major": "Problem Definition",
+      "minor": "Metrics and Evaluation"
+    }
+  ],
+  "category": "神经元休眠与回收",
+  "key_findings": "所测深度强化学习网络中休眠神经元比例随训练上升。ReDo 回收休眠单元，在所测设置中减少休眠并改善表现。",
+  "tasks": "包含 DQN 训练和固定或变化目标下的 CIFAR-10 对照。",
+  "limitations": "回收改善表现不能单独证明休眠是所有网络学习困难的必要原因。检查激活判据及训练数据分布。",
+  "verification_note": "PMLR 书目、摘要及 PDF 图 2、3、9 图注。",
+  "accessed": "2026-12-16",
+  "volume": "202",
+  "pages": "32145-32168",
+  "pdf_url": "https://proceedings.mlr.press/v202/sokar23a/sokar23a.pdf",
+  "question": "agent",
+  "reading_note": "ReDo recycles low-activity units. Compare dormancy and return separately to see what the intervention changes."
+}

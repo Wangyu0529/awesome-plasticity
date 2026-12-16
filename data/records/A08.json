@@ -42,5 +42,7 @@
       "major": "Application Scenarios",
       "minor": "Continual Reinforcement Learning"
     }
-  ]
+  ],
+  "question": "diagnostic",
+  "reading_note": "Relates changes in network outputs per update to the neural tangent kernel (NTK) spectrum. C-CHAIN also changes the step size."
 }

@@ -38,5 +38,7 @@
       "major": "Application Scenarios",
       "minor": "Spiking and Biological Systems"
     }
-  ]
+  ],
+  "question": "rule",
+  "reading_note": "An outer learning process shapes synaptic rules for memory and adaptation in spiking networks."
 }

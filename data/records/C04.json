@@ -22,7 +22,7 @@
   "key_findings": "把RNN隐藏状态设为一个可训练模型，将状态更新实现为自监督梯度步骤；TTT-Linear/TTT-MLP在测试序列上继续更新。",
   "tasks": "125M–1.3B语言模型；长上下文perplexity；与Transformer、Mamba比较",
   "limitations": "是测试时快速权重/内循环学习，不等价于长期主权重持续微调；TTT-MLP仍有memory I/O瓶颈，未直接测试千任务可塑性流失。",
-  "category": "llm_bridge",
+  "category": "测试时学习与序列记忆",
   "arxiv": "https://arxiv.org/abs/2407.04620",
   "code": "https://github.com/test-time-training/ttt-lm-jax",
   "review_id": "C04",
@@ -42,5 +42,7 @@
       "major": "Application Scenarios",
       "minor": "Long-Context and Sequence Memory"
     }
-  ]
+  ],
+  "question": "memory",
+  "reading_note": "A learned hidden state updates by self-supervision inside a sequence. Track which weights survive a sequence boundary."
 }

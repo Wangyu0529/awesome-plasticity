@@ -35,5 +35,7 @@
       "major": "Application Scenarios",
       "minor": "Spiking and Biological Systems"
     }
-  ]
+  ],
+  "question": "rule",
+  "reading_note": "Near equilibrium, regularization can yield Hebbian-looking updates even when the underlying computation differs."
 }

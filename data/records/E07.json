@@ -35,5 +35,7 @@
       "major": "Application Scenarios",
       "minor": "Spiking and Biological Systems"
     }
-  ]
+  ],
+  "question": "memory",
+  "reading_note": "Local Hebbian updates learn successor features in partially observable sequences. Inspect how long the learned transitions persist."
 }

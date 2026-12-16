@@ -39,5 +39,7 @@
       "major": "Application Scenarios",
       "minor": "Continual Reinforcement Learning"
     }
-  ]
+  ],
+  "question": "agent",
+  "reading_note": "Injection preserves the prediction at the switch. Some Atari plateaus improve afterwards, at extra memory and compute cost."
 }

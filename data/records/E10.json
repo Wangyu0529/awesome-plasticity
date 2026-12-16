@@ -50,5 +50,7 @@
       "major": "Application Scenarios",
       "minor": "Multi-Agent and Embodied Learning"
     }
-  ]
+  ],
+  "question": "agent",
+  "reading_note": "Defines plasticity as information flowing from observations to agent behavior. This quantity can be defined without neural weights."
 }

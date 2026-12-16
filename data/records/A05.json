@@ -36,5 +36,7 @@
       "major": "Application Scenarios",
       "minor": "Continual Vision and Supervised Learning"
     }
-  ]
+  ],
+  "question": "transfer",
+  "reading_note": "Even stationary data can expose a warm-start gap. DASH selectively shrinks weights to reduce memorization of sample noise."
 }

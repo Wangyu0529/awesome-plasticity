@@ -38,5 +38,7 @@
       "major": "Application Scenarios",
       "minor": "Continual Vision and Supervised Learning"
     }
-  ]
+  ],
+  "question": "fit",
+  "reading_note": "A statistical test triggers resets of inactive units. In the small Transformer experiments, attention also receives regularization."
 }

@@ -39,5 +39,7 @@
       "major": "Application Scenarios",
       "minor": "Continual Reinforcement Learning"
     }
-  ]
+  ],
+  "question": "agent",
+  "reading_note": "Interpolates fixed and learned branches under several RL shifts. Bounds on output change depend on the architecture."
 }

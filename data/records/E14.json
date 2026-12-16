@@ -13,7 +13,7 @@
   "key_findings": "通过可在线更新的神经长期记忆配合注意力，提供测试时记忆的系列架构。",
   "tasks": "语言建模、常识推理、时间序列、长上下文检索",
   "limitations": "对应2025官方博客；论文终稿摘要对效果的措辞比初始arXiv/博客更保守，综述应按终稿谨慎概括。",
-  "category": "extension_llm_bridge",
+  "category": "测试时学习与序列记忆",
   "arxiv": "https://arxiv.org/abs/2501.00663",
   "review_id": "E14",
   "priority": "扩展",
@@ -32,5 +32,7 @@
       "major": "Application Scenarios",
       "minor": "Long-Context and Sequence Memory"
     }
-  ]
+  ],
+  "question": "memory",
+  "reading_note": "Writes to a neural memory at test time. Long-context retrieval depends on what information the memory retains."
 }

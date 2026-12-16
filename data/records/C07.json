@@ -14,7 +14,7 @@
   "key_findings": "MIRAS将序列模型写为带内部目标的关联记忆，重新解释遗忘门为保持正则；探索L2之外的目标及Moneta、Yaad、Memora。",
   "tasks": "语言建模、常识推理、强回忆需求与时间序列",
   "limitations": "主要讨论记忆写入/保留与序列架构设计；不是经典dead neurons/conditioning造成学习能力衰退的直接机制论文。",
-  "category": "llm_bridge",
+  "category": "测试时学习与序列记忆",
   "arxiv": "https://arxiv.org/abs/2504.13173",
   "author_page": "https://abehrouz.github.io/",
   "review_id": "C07",
@@ -34,5 +34,7 @@
       "major": "Application Scenarios",
       "minor": "Long-Context and Sequence Memory"
     }
-  ]
+  ],
+  "question": "memory",
+  "reading_note": "Varies the internal objective and retention rule of associative memories, then tests recall and sequence modeling."
 }

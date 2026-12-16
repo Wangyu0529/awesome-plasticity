@@ -41,6 +41,12 @@
     {
       "major": "Application Scenarios",
       "minor": "Continual Vision and Supervised Learning"
+    },
+    {
+      "major": "Application Scenarios",
+      "minor": "Continual Reinforcement Learning"
     }
-  ]
+  ],
+  "question": "diagnostic",
+  "reading_note": "Uses layer Jacobian singular values to regulate signal propagation. Actual adaptation still needs a task-level test."
 }

@@ -44,7 +44,13 @@
     },
     {
       "major": "Application Scenarios",
-      "minor": "Continual Reinforcement Learning"
+      "minor": "Continual Vision and Supervised Learning"
+    },
+    {
+      "major": "Application Scenarios",
+      "minor": "Language Models and Post-Training"
     }
-  ]
+  ],
+  "question": "retention",
+  "reading_note": "Restores weak gradient directions under anti-forgetting constraints. Inspect both old and new scores."
 }

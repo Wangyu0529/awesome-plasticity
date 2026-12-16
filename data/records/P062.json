@@ -1,0 +1,44 @@
+{
+  "review_id": "P062",
+  "priority": "重点",
+  "entry_type": "主会论文",
+  "title": "The Primacy Bias in Deep Reinforcement Learning",
+  "authors": [
+    "Evgenii Nikishin",
+    "Max Schwarzer",
+    "Pierluca D'Oro",
+    "Pierre-Luc Bacon",
+    "Aaron Courville"
+  ],
+  "year": 2022,
+  "venue": "ICML 2022",
+  "status": "正式主会论文",
+  "url": "https://proceedings.mlr.press/v162/nikishin22a.html",
+  "major_category": "Research Methods",
+  "minor_category": "Resets, Regeneration, and Active Forgetting",
+  "classifications": [
+    {
+      "major": "Research Methods",
+      "minor": "Resets, Regeneration, and Active Forgetting"
+    },
+    {
+      "major": "Application Scenarios",
+      "minor": "Continual Reinforcement Learning"
+    },
+    {
+      "major": "Problem Definition",
+      "minor": "Definitions and Distinctions"
+    }
+  ],
+  "category": "早期经验偏置与重置",
+  "key_findings": "过度依赖早期交互会限制智能体利用后续经验。周期性重置部分网络在所测离散与连续控制环境中改善了学习表现。",
+  "tasks": "Atari 100k、DeepMind Control Suite。考察初期经验被重复训练、回放比率和目标长度等因素。",
+  "limitations": "重置既可能改变训练状态也可能改变后续采样。仅凭回报改善不能区分这两条路径。",
+  "verification_note": "PMLR 书目、摘要及 PDF 图 1、4–6 图注。",
+  "accessed": "2026-12-16",
+  "volume": "162",
+  "pages": "16828-16847",
+  "pdf_url": "https://proceedings.mlr.press/v162/nikishin22a/nikishin22a.pdf",
+  "question": "agent",
+  "reading_note": "Overweighting early experience can hurt later control. Compare the effects of partial resets across replay ratios."
+}

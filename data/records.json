@@ -38,8 +38,18 @@
       {
         "major": "Application Scenarios",
         "minor": "Continual Vision and Supervised Learning"
+      },
+      {
+        "major": "Application Scenarios",
+        "minor": "Continual Reinforcement Learning"
+      },
+      {
+        "major": "Research Methods",
+        "minor": "Resets, Regeneration, and Active Forgetting"
       }
-    ]
+    ],
+    "question": "transfer",
+    "reading_note": "As CIFAR-100 grows, the incremental baseline falls behind retraining on the same classes. Old examples remain available (Fig. 2b)."
   },
   {
     "id": "nikishin2023injection",
@@ -82,7 +92,9 @@
         "major": "Application Scenarios",
         "minor": "Continual Reinforcement Learning"
       }
-    ]
+    ],
+    "question": "agent",
+    "reading_note": "Injection preserves the prediction at the switch. Some Atari plateaus improve afterwards, at extra memory and compute cost."
   },
   {
     "id": "lee2023plastic",
@@ -125,8 +137,16 @@
       {
         "major": "Application Scenarios",
         "minor": "Continual Reinforcement Learning"
+      },
+      {
+        "major": "Application Scenarios",
+        "minor": "Continual Vision and Supervised Learning"
       }
-    ]
+    ],
+    "code_url": "https://github.com/dojeon-ai/PLASTIC",
+    "code_checked": "2026-12-16",
+    "question": "fit",
+    "reading_note": "Changing inputs and changing labels stress different components in the CIFAR controls. The combined RL intervention changes several at once."
   },
   {
     "id": "lee2024hare",
@@ -168,8 +188,16 @@
       {
         "major": "Application Scenarios",
         "minor": "Continual Reinforcement Learning"
+      },
+      {
+        "major": "Application Scenarios",
+        "minor": "Continual Vision and Supervised Learning"
       }
-    ]
+    ],
+    "code_url": "https://github.com/dojeon-ai/Hare-Tortoise",
+    "code_checked": "2026-12-16",
+    "question": "transfer",
+    "reading_note": "Restoring fit can leave a warm-start generalization gap. A slow moving average supplies weights for periodic restarts."
   },
   {
     "id": "shin2024dash",
@@ -209,7 +237,9 @@
         "major": "Application Scenarios",
         "minor": "Continual Vision and Supervised Learning"
       }
-    ]
+    ],
+    "question": "transfer",
+    "reading_note": "Even stationary data can expose a warm-start gap. DASH selectively shrinks weights to reduce memorization of sample noise."
   },
   {
     "id": "juliani2024onpolicy",
@@ -247,7 +277,9 @@
         "major": "Application Scenarios",
         "minor": "Continual Reinforcement Learning"
       }
-    ]
+    ],
+    "question": "agent",
+    "reading_note": "In the tested PPO settings, injection and CReLU give less consistent gains than in prior off-policy studies."
   },
   {
     "id": "Farias2025SNR",
@@ -289,7 +321,9 @@
         "major": "Application Scenarios",
         "minor": "Continual Vision and Supervised Learning"
       }
-    ]
+    ],
+    "question": "fit",
+    "reading_note": "A statistical test triggers resets of inactive units. In the small Transformer experiments, attention also receives regularization."
   },
   {
     "id": "Tang2025CCHAIN",
@@ -335,7 +369,9 @@
         "major": "Application Scenarios",
         "minor": "Continual Reinforcement Learning"
       }
-    ]
+    ],
+    "question": "diagnostic",
+    "reading_note": "Relates changes in network outputs per update to the neural tangent kernel (NTK) spectrum. C-CHAIN also changes the step size."
   },
   {
     "id": "Joudaki2026Barriers",
@@ -383,7 +419,9 @@
         "major": "Application Scenarios",
         "minor": "Continual Vision and Supervised Learning"
       }
-    ]
+    ],
+    "question": "diagnostic",
+    "reading_note": "Frozen and duplicated units can trap learning in the dynamical systems studied. The analysis depends on the stability of those sets."
   },
   {
     "id": "Wu2026SWD",
@@ -432,7 +470,9 @@
         "major": "Application Scenarios",
         "minor": "Continual Reinforcement Learning"
       }
-    ]
+    ],
+    "question": "diagnostic",
+    "reading_note": "Separates shrinking gradients from NTK rank loss. Sample weight decay acts on replay samples, unlike parameter decay."
   },
   {
     "id": "Rosseau2026AdamO",
@@ -477,8 +517,14 @@
       {
         "major": "Application Scenarios",
         "minor": "Continual Vision and Supervised Learning"
+      },
+      {
+        "major": "Application Scenarios",
+        "minor": "Continual Reinforcement Learning"
       }
-    ]
+    ],
+    "question": "diagnostic",
+    "reading_note": "Uses layer Jacobian singular values to regulate signal propagation. Actual adaptation still needs a task-level test."
   },
   {
     "id": "Prakash2026SpectralCollapse",
@@ -523,8 +569,14 @@
       {
         "major": "Application Scenarios",
         "minor": "Continual Vision and Supervised Learning"
+      },
+      {
+        "major": "Application Scenarios",
+        "minor": "Continual Reinforcement Learning"
       }
-    ]
+    ],
+    "question": "diagnostic",
+    "reading_note": "Examines Hessian spectral collapse at task switches. The theoretical conditions concern a linearized ReLU model."
   },
   {
     "id": "Cheng2026LocalRedundancy",
@@ -564,7 +616,9 @@
         "major": "Application Scenarios",
         "minor": "Continual Vision and Supervised Learning"
       }
-    ]
+    ],
+    "question": "diagnostic",
+    "reading_note": "Estimates a lower bound on local redundancy via synthetic targets to rank checkpoints for downstream use."
   },
   {
     "id": "s41593-023-01460-y",
@@ -606,7 +660,9 @@
         "major": "Application Scenarios",
         "minor": "Spiking and Biological Systems"
       }
-    ]
+    ],
+    "question": "rule",
+    "reading_note": "Combines Hebbian and predictive updates to learn invariant sensory features. The readout is representation formation."
   },
   {
     "id": "s42256-023-00747-w",
@@ -652,8 +708,14 @@
       {
         "major": "Application Scenarios",
         "minor": "Spiking and Biological Systems"
+      },
+      {
+        "major": "Application Scenarios",
+        "minor": "Continual Reinforcement Learning"
       }
-    ]
+    ],
+    "question": "retention",
+    "reading_note": "A fly-inspired system weakens selected memories to adapt. Check what prior performance was sacrificed for that gain."
   },
   {
     "id": "MeB86edZ1P",
@@ -694,7 +756,9 @@
         "major": "Application Scenarios",
         "minor": "Spiking and Biological Systems"
       }
-    ]
+    ],
+    "question": "retention",
+    "reading_note": "A Hebbian estimate of an activity subspace guides projection to protect previous tasks in spiking networks."
   },
   {
     "id": "s42256-024-00845-3",
@@ -737,7 +801,9 @@
         "major": "Application Scenarios",
         "minor": "Spiking and Biological Systems"
       }
-    ]
+    ],
+    "question": "rule",
+    "reading_note": "Internal noise trains feedback connections for local credit assignment. Evaluate alignment separately from retention."
   },
   {
     "id": "x5txICnnjC",
@@ -783,7 +849,9 @@
         "major": "Application Scenarios",
         "minor": "Spiking and Biological Systems"
       }
-    ]
+    ],
+    "question": "rule",
+    "reading_note": "Different geometries of synaptic updates predict different weight distributions. A matching distribution leaves alternative mechanisms open."
   },
   {
     "id": "fllsm01JWS",
@@ -825,7 +893,9 @@
         "major": "Application Scenarios",
         "minor": "Spiking and Biological Systems"
       }
-    ]
+    ],
+    "question": "rule",
+    "reading_note": "An outer learning process shapes synaptic rules for memory and adaptation in spiking networks."
   },
   {
     "id": "hJBPMSUNUG",
@@ -866,7 +936,9 @@
         "major": "Application Scenarios",
         "minor": "Spiking and Biological Systems"
       }
-    ]
+    ],
+    "question": "rule",
+    "reading_note": "Evolution finds heterogeneous rules with similar behavior. Task scores alone can leave the learning rule ambiguous."
   },
   {
     "id": "s41467-026-70920-3",
@@ -905,7 +977,9 @@
         "major": "Application Scenarios",
         "minor": "Spiking and Biological Systems"
       }
-    ]
+    ],
+    "question": "rule",
+    "reading_note": "A slowly varying output signal stabilizes synaptic updates. Robustness to noise and adaptation across task switches require different tests."
   },
   {
     "id": "chen2023language",
@@ -948,7 +1022,11 @@
         "major": "Application Scenarios",
         "minor": "Language Models and Post-Training"
       }
-    ]
+    ],
+    "code_url": "https://github.com/facebookresearch/language-model-plasticity",
+    "code_checked": "2026-12-16",
+    "question": "transfer",
+    "reading_note": "Periodic embedding resets speed adaptation to new languages in masked language models. The tokenizer and objective matter."
   },
   {
     "id": "Han2026WeightDecay",
@@ -994,7 +1072,9 @@
         "major": "Application Scenarios",
         "minor": "Language Models and Post-Training"
       }
-    ]
+    ],
+    "question": "transfer",
+    "reading_note": "Higher pretraining weight decay can improve fine-tuning despite worse base loss. The proposed mechanistic links are correlational."
   },
   {
     "id": "Qiang2026PCR",
@@ -1045,7 +1125,9 @@
         "major": "Application Scenarios",
         "minor": "Language Models and Post-Training"
       }
-    ]
+    ],
+    "question": "retention",
+    "reading_note": "Measures the trade-off between reasoning gains and retained abilities during GRPO post-training."
   },
   {
     "id": "L1",
@@ -1071,7 +1153,7 @@
     "key_findings": "把RNN隐藏状态设为一个可训练模型，将状态更新实现为自监督梯度步骤；TTT-Linear/TTT-MLP在测试序列上继续更新。",
     "tasks": "125M–1.3B语言模型；长上下文perplexity；与Transformer、Mamba比较",
     "limitations": "是测试时快速权重/内循环学习，不等价于长期主权重持续微调；TTT-MLP仍有memory I/O瓶颈，未直接测试千任务可塑性流失。",
-    "category": "llm_bridge",
+    "category": "测试时学习与序列记忆",
     "arxiv": "https://arxiv.org/abs/2407.04620",
     "code": "https://github.com/test-time-training/ttt-lm-jax",
     "review_id": "C04",
@@ -1091,7 +1173,9 @@
         "major": "Application Scenarios",
         "minor": "Long-Context and Sequence Memory"
       }
-    ]
+    ],
+    "question": "memory",
+    "reading_note": "A learned hidden state updates by self-supervision inside a sequence. Track which weights survive a sequence boundary."
   },
   {
     "id": "L2",
@@ -1108,7 +1192,7 @@
     "key_findings": "将关联记忆网络扩展到10B参数、1T训练token；区分训练知识存储、新知识存储、上下文学习三类能力，在测试时新任务方面优于对照Transformer。",
     "tasks": "10B语言模型；真实语料；训练知识/新知识/ICL三维评估",
     "limitations": "关联记忆与上下文适应是广义可塑性；并未直接证明主权重终身训练不退化。文中1T对8T训练的结论只适用于其报告的新任务测试。",
-    "category": "llm_bridge",
+    "category": "测试时学习与序列记忆",
     "evidence": "https://bottou.org/papers",
     "review_id": "C05",
     "priority": "重点",
@@ -1126,7 +1210,9 @@
         "major": "Application Scenarios",
         "minor": "Long-Context and Sequence Memory"
       }
-    ]
+    ],
+    "question": "memory",
+    "reading_note": "Separately tests training knowledge, new memories and in-context learning at scale."
   },
   {
     "id": "L3",
@@ -1145,7 +1231,7 @@
     "key_findings": "统一模型与优化器为多层/多频优化系统；提出deep optimizers、self-modifying Titans、continuum memory及Hope。",
     "tasks": "语言建模、持续学习、长上下文推理",
     "limitations": "多时间尺度记忆/元学习与神经可塑性相关；不能由这一框架推出已解决所有遗忘或深网络loss of plasticity。",
-    "category": "llm_bridge",
+    "category": "测试时学习与序列记忆",
     "official": "https://neurips.cc/virtual/2025/poster/116123",
     "arxiv": "https://arxiv.org/abs/2512.24695",
     "review_id": "C06",
@@ -1164,7 +1250,9 @@
         "major": "Application Scenarios",
         "minor": "Long-Context and Sequence Memory"
       }
-    ]
+    ],
+    "question": "memory",
+    "reading_note": "Organizes learning across update frequencies. Distinguish the lifetime of each memory from that of the backbone."
   },
   {
     "id": "L4",
@@ -1182,7 +1270,7 @@
     "key_findings": "MIRAS将序列模型写为带内部目标的关联记忆，重新解释遗忘门为保持正则；探索L2之外的目标及Moneta、Yaad、Memora。",
     "tasks": "语言建模、常识推理、强回忆需求与时间序列",
     "limitations": "主要讨论记忆写入/保留与序列架构设计；不是经典dead neurons/conditioning造成学习能力衰退的直接机制论文。",
-    "category": "llm_bridge",
+    "category": "测试时学习与序列记忆",
     "arxiv": "https://arxiv.org/abs/2504.13173",
     "author_page": "https://abehrouz.github.io/",
     "review_id": "C07",
@@ -1202,7 +1290,9 @@
         "major": "Application Scenarios",
         "minor": "Long-Context and Sequence Memory"
       }
-    ]
+    ],
+    "question": "memory",
+    "reading_note": "Varies the internal objective and retention rule of associative memories, then tests recall and sequence modeling."
   },
   {
     "id": "s42256-024-00902-x",
@@ -1244,7 +1334,9 @@
         "major": "Application Scenarios",
         "minor": "Language Models and Post-Training"
       }
-    ]
+    ],
+    "question": "retention",
+    "reading_note": "Moves along an approximately function-preserving path while meeting new constraints. Check which functions were protected."
   },
   {
     "id": "rI80PHlnFm",
@@ -1286,7 +1378,9 @@
         "major": "Application Scenarios",
         "minor": "Spiking and Biological Systems"
       }
-    ]
+    ],
+    "question": "rule",
+    "reading_note": "Fits candidate local updates to observed trajectories. Identification depends on the model and observations."
   },
   {
     "id": "nauman2024bitter",
@@ -1328,7 +1422,9 @@
         "major": "Application Scenarios",
         "minor": "Continual Reinforcement Learning"
       }
-    ]
+    ],
+    "question": "agent",
+    "reading_note": "In SAC, interventions change overestimation, overfitting and plasticity together. Return alone cannot separate them."
   },
   {
     "id": "ma2024revisiting",
@@ -1373,7 +1469,9 @@
         "major": "Application Scenarios",
         "minor": "Continual Reinforcement Learning"
       }
-    ]
+    ],
+    "question": "agent",
+    "reading_note": "In visual DrQ-v2 tasks, the critic and the timing of replay matter. The module comparison is specific to this training setup."
   },
   {
     "id": "qin2024reborn",
@@ -1421,7 +1519,11 @@
         "major": "Application Scenarios",
         "minor": "Multi-Agent and Embodied Learning"
       }
-    ]
+    ],
+    "code_url": "https://github.com/xmu-rl-3dv/ReBorn",
+    "code_checked": "2026-12-16",
+    "question": "agent",
+    "reading_note": "ReBorn redistributes activity in value-factorization networks while protecting action preferences under stated assumptions."
   },
   {
     "id": "Park2025AID",
@@ -1460,8 +1562,14 @@
       {
         "major": "Application Scenarios",
         "minor": "Continual Reinforcement Learning"
+      },
+      {
+        "major": "Application Scenarios",
+        "minor": "Continual Vision and Supervised Learning"
       }
-    ]
+    ],
+    "question": "fit",
+    "reading_note": "Applies dropout by activation interval and tracks learning across changing tasks. Ordinary dropout is a distinct control."
   },
   {
     "id": "lyle2025disentangling",
@@ -1512,7 +1620,9 @@
         "major": "Application Scenarios",
         "minor": "Continual Vision and Supervised Learning"
       }
-    ]
+    ],
+    "question": "diagnostic",
+    "reading_note": "Separates several mechanisms in nonstationary settings and tests joint interventions. Single remedies leave failure modes uncovered."
   },
   {
     "id": "wYJII5BRYU",
@@ -1551,7 +1661,9 @@
         "major": "Application Scenarios",
         "minor": "Spiking and Biological Systems"
       }
-    ]
+    ],
+    "question": "memory",
+    "reading_note": "Local Hebbian updates learn successor features in partially observable sequences. Inspect how long the learned transitions persist."
   },
   {
     "id": "kumar2025l2init",
@@ -1590,7 +1702,9 @@
         "major": "Application Scenarios",
         "minor": "Continual Vision and Supervised Learning"
       }
-    ]
+    ],
+    "question": "fit",
+    "reading_note": "Pulls parameters toward their initial values to preserve later learning. The reference point differs from ordinary L2 regularization."
   },
   {
     "id": "X2",
@@ -1609,7 +1723,7 @@
     "key_findings": "关联记忆组成预测网络，以predictive disentanglement解释组合性和上下文学习。",
     "tasks": "toy example、中等规模语言模型",
     "limitations": "规模化讨论优先阅读NeurIPS2025后续；非直接可塑性流失研究。",
-    "category": "extension_llm_bridge",
+    "category": "测试时学习与序列记忆",
     "arxiv": "https://arxiv.org/abs/2405.06394",
     "review_id": "E09",
     "priority": "扩展",
@@ -1628,7 +1742,9 @@
         "major": "Application Scenarios",
         "minor": "Long-Context and Sequence Memory"
       }
-    ]
+    ],
+    "question": "memory",
+    "reading_note": "Tests how associative memories support composition and in-context prediction. Compare with the later scaling study."
   },
   {
     "id": "Abel2025Mirror",
@@ -1682,7 +1798,9 @@
         "major": "Application Scenarios",
         "minor": "Multi-Agent and Embodied Learning"
       }
-    ]
+    ],
+    "question": "agent",
+    "reading_note": "Defines plasticity as information flowing from observations to agent behavior. This quantity can be defined without neural weights."
   },
   {
     "id": "YTbLri0siT",
@@ -1725,7 +1843,9 @@
         "major": "Application Scenarios",
         "minor": "Spiking and Biological Systems"
       }
-    ]
+    ],
+    "question": "rule",
+    "reading_note": "Relates a particular spike-timing rule to noisy gradient descent under specific dynamical assumptions."
   },
   {
     "id": "Zhou2025SBP",
@@ -1763,7 +1883,9 @@
         "major": "Application Scenarios",
         "minor": "Continual Reinforcement Learning"
       }
-    ]
+    ],
+    "question": "agent",
+    "reading_note": "Combines reset and distillation in a PPO actor. Distillation can preserve knowledge while adding a training cost."
   },
   {
     "id": "Wang2025DualNature",
@@ -1808,7 +1930,9 @@
         "major": "Application Scenarios",
         "minor": "Continual Vision and Supervised Learning"
       }
-    ]
+    ],
+    "question": "diagnostic",
+    "reading_note": "Distinguishes failure to fit from unstable dynamics with degraded test performance using finite-time Lyapunov exponents."
   },
   {
     "id": "X1",
@@ -1825,7 +1949,7 @@
     "key_findings": "通过可在线更新的神经长期记忆配合注意力，提供测试时记忆的系列架构。",
     "tasks": "语言建模、常识推理、时间序列、长上下文检索",
     "limitations": "对应2025官方博客；论文终稿摘要对效果的措辞比初始arXiv/博客更保守，综述应按终稿谨慎概括。",
-    "category": "extension_llm_bridge",
+    "category": "测试时学习与序列记忆",
     "arxiv": "https://arxiv.org/abs/2501.00663",
     "review_id": "E14",
     "priority": "扩展",
@@ -1844,7 +1968,9 @@
         "major": "Application Scenarios",
         "minor": "Long-Context and Sequence Memory"
       }
-    ]
+    ],
+    "question": "memory",
+    "reading_note": "Writes to a neural memory at test time. Long-context retrieval depends on what information the memory retains."
   },
   {
     "id": "Lillo2026Activation",
@@ -1884,8 +2010,14 @@
       {
         "major": "Application Scenarios",
         "minor": "Continual Vision and Supervised Learning"
+      },
+      {
+        "major": "Application Scenarios",
+        "minor": "Continual Reinforcement Learning"
       }
-    ]
+    ],
+    "question": "fit",
+    "reading_note": "Varies the negative branch of activations and measures continued adaptation across supervised and control tasks."
   },
   {
     "id": "X3",
@@ -1903,7 +2035,7 @@
     "key_findings": "GPT式Transformer在多语言持续学习中出现可塑性下降；5M–314M非embedding参数下，发生时点随规模次线性推迟；平稳多语言训练也能观察到该现象。",
     "tasks": "5M–314M non-embedding参数；多语言训练；保留的越南语probe task",
     "limitations": "规模远低于前沿数十/百B大模型；外推只能作假说，不能说已经证实所有大模型终将失去学习能力。",
-    "category": "preprint_direct_lop",
+    "category": "多语言训练中的长期适应",
     "review_id": "E16",
     "priority": "扩展",
     "review_group": "扩展",
@@ -1920,7 +2052,9 @@
         "major": "Application Scenarios",
         "minor": "Language Models and Post-Training"
       }
-    ]
+    ],
+    "question": "fit",
+    "reading_note": "Repeatedly probes a held-out language during multilingual training. Larger models delay the observed decline within the tested range."
   },
   {
     "id": "Koeppe2026InterpLayers",
@@ -1963,7 +2097,9 @@
         "major": "Application Scenarios",
         "minor": "Continual Reinforcement Learning"
       }
-    ]
+    ],
+    "question": "agent",
+    "reading_note": "Interpolates fixed and learned branches under several RL shifts. Bounds on output change depend on the architecture."
   },
   {
     "id": "Zheng2026PAPO",
@@ -2011,9 +2147,15 @@
       },
       {
         "major": "Application Scenarios",
-        "minor": "Continual Reinforcement Learning"
+        "minor": "Continual Vision and Supervised Learning"
+      },
+      {
+        "major": "Application Scenarios",
+        "minor": "Language Models and Post-Training"
       }
-    ]
+    ],
+    "question": "retention",
+    "reading_note": "Restores weak gradient directions under anti-forgetting constraints. Inspect both old and new scores."
   },
   {
     "id": "Luo2026SPHERE",
@@ -2060,7 +2202,9 @@
         "major": "Application Scenarios",
         "minor": "Continual Reinforcement Learning"
       }
-    ]
+    ],
+    "question": "diagnostic",
+    "reading_note": "Derives an expert-level spectral proxy for mixture-of-experts policies. The reported tests are in continuous control."
   },
   {
     "id": "s41467-026-74460-8",
@@ -2101,7 +2245,9 @@
         "major": "Application Scenarios",
         "minor": "Spiking and Biological Systems"
       }
-    ]
+    ],
+    "question": "rule",
+    "reading_note": "Local noise aligns feedback weights in spiking networks. Evaluate credit assignment separately from long-run adaptation."
   },
   {
     "id": "fSRmJOzMA1",
@@ -2140,7 +2286,9 @@
         "major": "Application Scenarios",
         "minor": "Spiking and Biological Systems"
       }
-    ]
+    ],
+    "question": "rule",
+    "reading_note": "Near equilibrium, regularization can yield Hebbian-looking updates even when the underlying computation differs."
   },
   {
     "id": "arxiv-2106.00042",
@@ -2179,7 +2327,9 @@
         "minor": "Continual Vision and Supervised Learning"
       }
     ],
-    "accessed": "2026-10-08"
+    "accessed": "2026-10-08",
+    "question": "transfer",
+    "reading_note": "A warm start can worsen held-out performance even with comparable training error. Read the authors’ 2023 clarification."
   },
   {
     "id": "arxiv-2204.09560",
@@ -2219,7 +2369,9 @@
         "minor": "Continual Reinforcement Learning"
       }
     ],
-    "accessed": "2026-10-08"
+    "accessed": "2026-10-08",
+    "question": "fit",
+    "reading_note": "Sequential prediction targets can slow later updates. InFeR regularizes features toward their initial representations."
   },
   {
     "id": "pmlr-v202-lyle23b",
@@ -2262,7 +2414,9 @@
         "minor": "Continual Reinforcement Learning"
       }
     ],
-    "accessed": "2026-10-08"
+    "accessed": "2026-10-08",
+    "question": "fit",
+    "reading_note": "Studies how rapidly predictions can change. Reduced plasticity can occur even in the absence of saturated units."
   },
   {
     "id": "doi-10.1007-978-3-030-01252-6-33",
@@ -2303,7 +2457,9 @@
         "minor": "Continual Vision and Supervised Learning"
       }
     ],
-    "accessed": "2026-10-08"
+    "accessed": "2026-10-08",
+    "question": "retention",
+    "reading_note": "Separates forgetting from intransigence. Each depends on the incremental protocol and the choice of reference."
   },
   {
     "id": "arxiv-2609.33620",
@@ -2345,7 +2501,184 @@
         "minor": "Language Models and Post-Training"
       }
     ],
-    "accessed": "2026-10-08"
+    "accessed": "2026-10-08",
+    "question": "diagnostic",
+    "reading_note": "Links update interactions to forgetting and future learnability. Evaluate predictions on fresh future tasks."
+  },
+  {
+    "review_id": "P062",
+    "priority": "重点",
+    "entry_type": "主会论文",
+    "title": "The Primacy Bias in Deep Reinforcement Learning",
+    "authors": [
+      "Evgenii Nikishin",
+      "Max Schwarzer",
+      "Pierluca D'Oro",
+      "Pierre-Luc Bacon",
+      "Aaron Courville"
+    ],
+    "year": 2022,
+    "venue": "ICML 2022",
+    "status": "正式主会论文",
+    "url": "https://proceedings.mlr.press/v162/nikishin22a.html",
+    "major_category": "Research Methods",
+    "minor_category": "Resets, Regeneration, and Active Forgetting",
+    "classifications": [
+      {
+        "major": "Research Methods",
+        "minor": "Resets, Regeneration, and Active Forgetting"
+      },
+      {
+        "major": "Application Scenarios",
+        "minor": "Continual Reinforcement Learning"
+      },
+      {
+        "major": "Problem Definition",
+        "minor": "Definitions and Distinctions"
+      }
+    ],
+    "category": "早期经验偏置与重置",
+    "key_findings": "过度依赖早期交互会限制智能体利用后续经验。周期性重置部分网络在所测离散与连续控制环境中改善了学习表现。",
+    "tasks": "Atari 100k、DeepMind Control Suite。考察初期经验被重复训练、回放比率和目标长度等因素。",
+    "limitations": "重置既可能改变训练状态也可能改变后续采样。仅凭回报改善不能区分这两条路径。",
+    "verification_note": "PMLR 书目、摘要及 PDF 图 1、4–6 图注。",
+    "accessed": "2026-12-16",
+    "volume": "162",
+    "pages": "16828-16847",
+    "pdf_url": "https://proceedings.mlr.press/v162/nikishin22a/nikishin22a.pdf",
+    "question": "agent",
+    "reading_note": "Overweighting early experience can hurt later control. Compare the effects of partial resets across replay ratios."
+  },
+  {
+    "review_id": "P063",
+    "priority": "重点",
+    "entry_type": "主会论文",
+    "title": "The Dormant Neuron Phenomenon in Deep Reinforcement Learning",
+    "authors": [
+      "Ghada Sokar",
+      "Rishabh Agarwal",
+      "Pablo Samuel Castro",
+      "Utku Evci"
+    ],
+    "year": 2023,
+    "venue": "ICML 2023",
+    "status": "正式主会论文",
+    "url": "https://proceedings.mlr.press/v202/sokar23a.html",
+    "major_category": "Research Methods",
+    "minor_category": "Resets, Regeneration, and Active Forgetting",
+    "classifications": [
+      {
+        "major": "Research Methods",
+        "minor": "Resets, Regeneration, and Active Forgetting"
+      },
+      {
+        "major": "Application Scenarios",
+        "minor": "Continual Reinforcement Learning"
+      },
+      {
+        "major": "Problem Definition",
+        "minor": "Metrics and Evaluation"
+      }
+    ],
+    "category": "神经元休眠与回收",
+    "key_findings": "所测深度强化学习网络中休眠神经元比例随训练上升。ReDo 回收休眠单元，在所测设置中减少休眠并改善表现。",
+    "tasks": "包含 DQN 训练和固定或变化目标下的 CIFAR-10 对照。",
+    "limitations": "回收改善表现不能单独证明休眠是所有网络学习困难的必要原因。检查激活判据及训练数据分布。",
+    "verification_note": "PMLR 书目、摘要及 PDF 图 2、3、9 图注。",
+    "accessed": "2026-12-16",
+    "volume": "202",
+    "pages": "32145-32168",
+    "pdf_url": "https://proceedings.mlr.press/v202/sokar23a/sokar23a.pdf",
+    "question": "agent",
+    "reading_note": "ReDo recycles low-activity units. Compare dormancy and return separately to see what the intervention changes."
+  },
+  {
+    "review_id": "P064",
+    "priority": "重点",
+    "entry_type": "主会论文",
+    "title": "Overtrained Language Models Are Harder to Fine-Tune",
+    "authors": [
+      "Jacob Mitchell Springer",
+      "Sachin Goyal",
+      "Kaiyue Wen",
+      "Tanishq Kumar",
+      "Xiang Yue",
+      "Sadhika Malladi",
+      "Graham Neubig",
+      "Aditi Raghunathan"
+    ],
+    "year": 2025,
+    "venue": "ICML 2025",
+    "status": "正式主会论文",
+    "url": "https://proceedings.mlr.press/v267/springer25a.html",
+    "major_category": "Application Scenarios",
+    "minor_category": "Language Models and Post-Training",
+    "classifications": [
+      {
+        "major": "Application Scenarios",
+        "minor": "Language Models and Post-Training"
+      },
+      {
+        "major": "Problem Definition",
+        "minor": "Definitions and Distinctions"
+      }
+    ],
+    "category": "预训练时长与下游适应",
+    "key_findings": "在所测条件下，更长的预训练可以导致微调后表现下降。作者将其与预训练参数对修改的广泛敏感性增加联系起来。",
+    "tasks": "例如比较 OLMo-1B 预训练 2.3T 与 3T tokens 后进行指令微调的基准表现。",
+    "limitations": "微调后分数可能同时包含新技能获取和旧能力受损的影响，仍需分别考察训练、验证与旧任务曲线。",
+    "verification_note": "PMLR 书目和摘要，arXiv v2 摘要。",
+    "accessed": "2026-12-16",
+    "volume": "267",
+    "pages": "56719-56789",
+    "arxiv": "2503.19206",
+    "first_preprint_date": "2025-03-24",
+    "question": "transfer",
+    "reading_note": "Longer pretraining can hurt performance after instruction tuning. Separate target acquisition from damage to other skills."
+  },
+  {
+    "review_id": "P065",
+    "priority": "重点",
+    "entry_type": "主会论文",
+    "title": "Predicting Plasticity in Deep Continual Learning: A Theoretical Perspective",
+    "authors": [
+      "Jiuqi Wang",
+      "Jayanth Srinivasa",
+      "Claire Chen",
+      "Shuze Daniel Liu",
+      "Ali Payani",
+      "Shangtong Zhang"
+    ],
+    "year": 2026,
+    "venue": "NeurIPS 2026 Poster",
+    "status": "正式主会论文",
+    "url": "https://openreview.net/forum?id=Z8JDztVnTJ",
+    "major_category": "Problem Definition",
+    "minor_category": "Metrics and Evaluation",
+    "classifications": [
+      {
+        "major": "Problem Definition",
+        "minor": "Metrics and Evaluation"
+      },
+      {
+        "major": "Problem Definition",
+        "minor": "Mechanistic and Mathematical Accounts"
+      },
+      {
+        "major": "Application Scenarios",
+        "minor": "Continual Vision and Supervised Learning"
+      }
+    ],
+    "category": "任务条件下的优化增益预测",
+    "key_findings": "构造表征秩和神经切线核秩无法可靠预测目标任务可训练性的反例。作者结合梯度强度与可靠性构造 optimization readiness，在光滑性假设下给出单步优化增益下界。",
+    "tasks": "回归和分类反例，以及 Slowly-Changing Regression、Permuted MNIST 等任务下的检查点排序。",
+    "limitations": "单步下界不保证长期排序或泛化。预测时使用目标标签的诊断与不看标签的方法有不同的信息预算。",
+    "verification_note": "OpenReview 公开索引的会议摘要与 venueid NeurIPS.cc/2026/Conference。另核对 arXiv 版本第 5–6 页定理陈述与第 8 页表 2，未独立验证证明。",
+    "accessed": "2026-12-16",
+    "arxiv": "2605.09044",
+    "question": "diagnostic",
+    "reading_note": "Rank alone can misorder checkpoints for a given target. Optimization readiness uses target gradients and bounds one-step gain under assumptions.",
+    "pdf_url": "https://arxiv.org/pdf/2605.09044"
   },
   {
     "id": "B1",

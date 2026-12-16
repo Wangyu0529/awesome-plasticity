@@ -41,6 +41,12 @@
     {
       "major": "Application Scenarios",
       "minor": "Continual Vision and Supervised Learning"
+    },
+    {
+      "major": "Application Scenarios",
+      "minor": "Continual Reinforcement Learning"
     }
-  ]
+  ],
+  "question": "diagnostic",
+  "reading_note": "Examines Hessian spectral collapse at task switches. The theoretical conditions concern a linearized ReLU model."
 }

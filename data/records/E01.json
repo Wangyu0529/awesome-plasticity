@@ -38,5 +38,7 @@
       "major": "Application Scenarios",
       "minor": "Spiking and Biological Systems"
     }
-  ]
+  ],
+  "question": "rule",
+  "reading_note": "Fits candidate local updates to observed trajectories. Identification depends on the model and observations."
 }

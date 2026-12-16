@@ -47,5 +47,7 @@
       "major": "Application Scenarios",
       "minor": "Continual Vision and Supervised Learning"
     }
-  ]
+  ],
+  "question": "diagnostic",
+  "reading_note": "Separates several mechanisms in nonstationary settings and tests joint interventions. Single remedies leave failure modes uncovered."
 }

@@ -36,5 +36,7 @@
       "major": "Application Scenarios",
       "minor": "Continual Vision and Supervised Learning"
     }
-  ]
+  ],
+  "question": "diagnostic",
+  "reading_note": "Estimates a lower bound on local redundancy via synthetic targets to rank checkpoints for downstream use."
 }

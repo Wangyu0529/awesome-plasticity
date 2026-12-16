@@ -1,0 +1,44 @@
+{
+  "review_id": "P064",
+  "priority": "重点",
+  "entry_type": "主会论文",
+  "title": "Overtrained Language Models Are Harder to Fine-Tune",
+  "authors": [
+    "Jacob Mitchell Springer",
+    "Sachin Goyal",
+    "Kaiyue Wen",
+    "Tanishq Kumar",
+    "Xiang Yue",
+    "Sadhika Malladi",
+    "Graham Neubig",
+    "Aditi Raghunathan"
+  ],
+  "year": 2025,
+  "venue": "ICML 2025",
+  "status": "正式主会论文",
+  "url": "https://proceedings.mlr.press/v267/springer25a.html",
+  "major_category": "Application Scenarios",
+  "minor_category": "Language Models and Post-Training",
+  "classifications": [
+    {
+      "major": "Application Scenarios",
+      "minor": "Language Models and Post-Training"
+    },
+    {
+      "major": "Problem Definition",
+      "minor": "Definitions and Distinctions"
+    }
+  ],
+  "category": "预训练时长与下游适应",
+  "key_findings": "在所测条件下，更长的预训练可以导致微调后表现下降。作者将其与预训练参数对修改的广泛敏感性增加联系起来。",
+  "tasks": "例如比较 OLMo-1B 预训练 2.3T 与 3T tokens 后进行指令微调的基准表现。",
+  "limitations": "微调后分数可能同时包含新技能获取和旧能力受损的影响，仍需分别考察训练、验证与旧任务曲线。",
+  "verification_note": "PMLR 书目和摘要，arXiv v2 摘要。",
+  "accessed": "2026-12-16",
+  "volume": "267",
+  "pages": "56719-56789",
+  "arxiv": "2503.19206",
+  "first_preprint_date": "2025-03-24",
+  "question": "transfer",
+  "reading_note": "Longer pretraining can hurt performance after instruction tuning. Separate target acquisition from damage to other skills."
+}

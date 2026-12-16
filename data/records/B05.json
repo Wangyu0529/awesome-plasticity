@@ -42,5 +42,7 @@
       "major": "Application Scenarios",
       "minor": "Spiking and Biological Systems"
     }
-  ]
+  ],
+  "question": "rule",
+  "reading_note": "Different geometries of synaptic updates predict different weight distributions. A matching distribution leaves alternative mechanisms open."
 }

@@ -38,5 +38,7 @@
       "major": "Application Scenarios",
       "minor": "Continual Reinforcement Learning"
     }
-  ]
+  ],
+  "question": "agent",
+  "reading_note": "In SAC, interventions change overestimation, overfitting and plasticity together. Return alone cannot separate them."
 }

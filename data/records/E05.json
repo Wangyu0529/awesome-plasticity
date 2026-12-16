@@ -35,6 +35,12 @@
     {
       "major": "Application Scenarios",
       "minor": "Continual Reinforcement Learning"
+    },
+    {
+      "major": "Application Scenarios",
+      "minor": "Continual Vision and Supervised Learning"
     }
-  ]
+  ],
+  "question": "fit",
+  "reading_note": "Applies dropout by activation interval and tracks learning across changing tasks. Ordinary dropout is a distinct control."
 }

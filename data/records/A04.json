@@ -38,6 +38,14 @@
     {
       "major": "Application Scenarios",
       "minor": "Continual Reinforcement Learning"
+    },
+    {
+      "major": "Application Scenarios",
+      "minor": "Continual Vision and Supervised Learning"
     }
-  ]
+  ],
+  "code_url": "https://github.com/dojeon-ai/Hare-Tortoise",
+  "code_checked": "2026-12-16",
+  "question": "transfer",
+  "reading_note": "Restoring fit can leave a warm-start generalization gap. A slow moving average supplies weights for periodic restarts."
 }

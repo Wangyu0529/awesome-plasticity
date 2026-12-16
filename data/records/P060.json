@@ -37,5 +37,7 @@
       "minor": "Continual Vision and Supervised Learning"
     }
   ],
-  "accessed": "2026-10-08"
+  "accessed": "2026-10-08",
+  "question": "retention",
+  "reading_note": "Separates forgetting from intransigence. Each depends on the incremental protocol and the choice of reference."
 }

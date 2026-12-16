@@ -1,5 +1,5 @@
 {
-  "review_id": "P057",
+  "review_id": "REPLACE_WITH_UNUSED_ID",
   "priority": "扩展",
   "entry_type": "主会论文",
   "title": "Paper title",
@@ -24,5 +24,8 @@
   "tasks": "数据集、模型或实验设置。",
   "limitations": "记录适用范围和阅读边界。",
   "code_url": "",
-  "accessed": "2026-10-01"
+  "accessed": "",
+  "question": "",
+  "reading_note": "",
+  "verification_note": ""
 }

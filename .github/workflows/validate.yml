@@ -14,5 +14,7 @@ jobs:
           python-version: '3.x'
       - name: Rebuild generated catalog
         run: python scripts/build_catalog.py
+      - name: Check paper assignments, citations and document links
+        run: python -m unittest discover -s tests
       - name: Check generated files
         run: git diff --exit-code

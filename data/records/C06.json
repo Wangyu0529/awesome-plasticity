@@ -15,7 +15,7 @@
   "key_findings": "统一模型与优化器为多层/多频优化系统；提出deep optimizers、self-modifying Titans、continuum memory及Hope。",
   "tasks": "语言建模、持续学习、长上下文推理",
   "limitations": "多时间尺度记忆/元学习与神经可塑性相关；不能由这一框架推出已解决所有遗忘或深网络loss of plasticity。",
-  "category": "llm_bridge",
+  "category": "测试时学习与序列记忆",
   "official": "https://neurips.cc/virtual/2025/poster/116123",
   "arxiv": "https://arxiv.org/abs/2512.24695",
   "review_id": "C06",
@@ -34,5 +34,7 @@
       "major": "Application Scenarios",
       "minor": "Long-Context and Sequence Memory"
     }
-  ]
+  ],
+  "question": "memory",
+  "reading_note": "Organizes learning across update frequencies. Distinguish the lifetime of each memory from that of the backbone."
 }

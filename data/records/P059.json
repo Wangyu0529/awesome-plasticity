@@ -39,5 +39,7 @@
       "minor": "Continual Reinforcement Learning"
     }
   ],
-  "accessed": "2026-10-08"
+  "accessed": "2026-10-08",
+  "question": "fit",
+  "reading_note": "Studies how rapidly predictions can change. Reduced plasticity can occur even in the absence of saturated units."
 }

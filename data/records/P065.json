@@ -1,0 +1,44 @@
+{
+  "review_id": "P065",
+  "priority": "重点",
+  "entry_type": "主会论文",
+  "title": "Predicting Plasticity in Deep Continual Learning: A Theoretical Perspective",
+  "authors": [
+    "Jiuqi Wang",
+    "Jayanth Srinivasa",
+    "Claire Chen",
+    "Shuze Daniel Liu",
+    "Ali Payani",
+    "Shangtong Zhang"
+  ],
+  "year": 2026,
+  "venue": "NeurIPS 2026 Poster",
+  "status": "正式主会论文",
+  "url": "https://openreview.net/forum?id=Z8JDztVnTJ",
+  "major_category": "Problem Definition",
+  "minor_category": "Metrics and Evaluation",
+  "classifications": [
+    {
+      "major": "Problem Definition",
+      "minor": "Metrics and Evaluation"
+    },
+    {
+      "major": "Problem Definition",
+      "minor": "Mechanistic and Mathematical Accounts"
+    },
+    {
+      "major": "Application Scenarios",
+      "minor": "Continual Vision and Supervised Learning"
+    }
+  ],
+  "category": "任务条件下的优化增益预测",
+  "key_findings": "构造表征秩和神经切线核秩无法可靠预测目标任务可训练性的反例。作者结合梯度强度与可靠性构造 optimization readiness，在光滑性假设下给出单步优化增益下界。",
+  "tasks": "回归和分类反例，以及 Slowly-Changing Regression、Permuted MNIST 等任务下的检查点排序。",
+  "limitations": "单步下界不保证长期排序或泛化。预测时使用目标标签的诊断与不看标签的方法有不同的信息预算。",
+  "verification_note": "OpenReview 公开索引的会议摘要与 venueid NeurIPS.cc/2026/Conference。另核对 arXiv 版本第 5–6 页定理陈述与第 8 页表 2，未独立验证证明。",
+  "accessed": "2026-12-16",
+  "arxiv": "2605.09044",
+  "question": "diagnostic",
+  "reading_note": "Rank alone can misorder checkpoints for a given target. Optimization readiness uses target gradients and bounds one-step gain under assumptions.",
+  "pdf_url": "https://arxiv.org/pdf/2605.09044"
+}

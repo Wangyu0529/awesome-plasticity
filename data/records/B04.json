@@ -39,5 +39,7 @@
       "major": "Application Scenarios",
       "minor": "Spiking and Biological Systems"
     }
-  ]
+  ],
+  "question": "rule",
+  "reading_note": "Internal noise trains feedback connections for local credit assignment. Evaluate alignment separately from retention."
 }

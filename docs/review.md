@@ -1,11 +1,12 @@
 # 深度学习与神经网络可塑性：近三年文献调研
 
+> 这份综述保留原始检索时间窗。新增论文见[动态目录](by-question.md)，跨论文结论与待检验问题见[五组对读](comparisons.zh.md)。
+
 检索截至 **2026-09-22**；主要时间窗为 **2023-09-22—2026-09-22**。
 
 本调研同时覆盖：（1）深度学习中的可塑性丧失与恢复；（2）生物启发的突触可塑性、Hebbian 学习和脉冲神经网络（SNN）；（3）与大模型持续学习、后训练和测试时记忆的联系。以 Nature、Nature Neuroscience、Nature Machine Intelligence 和 NeurIPS、ICML、ICLR 主会为重点，补充 Nature Communications、CoLLAs 及高质量作者解读。
 
 共收录 **50 篇时间窗内论文**：47 篇所选期刊/主会论文、2 篇 CoLLAs 论文、1 篇预印本；正文重点比较其中 **29 篇**，并附 4 项官方解读与 2 个单列代码资源。另列 2 篇时间窗外的奠基文献。这是有针对性的精选调研，不是穷尽式系统综述。
-> The repository homepage now uses a two-level, multi-angle taxonomy: a major perspective followed by a specific subtopic. A paper can be indexed under more than one perspective. The internal record keys used in the source data are omitted from this public reading guide.
 
 会议论文按正式会议归属统计，不能把首次上传 arXiv 的年份当成会议年份；博客、预印本和时间窗外背景文献另列。核验主要使用期刊官网、会议官网、PMLR、NeurIPS 论文集及 OpenReview 的正式 venue 字段，搜索摘要仅用于发现线索。2026 年条目均以截至检索日可核验的状态为准。
 
@@ -90,14 +91,14 @@
 | **causes of plasticity loss** [Disentangling the Causes of Plasticity Loss in Neural Networks](https://proceedings.mlr.press/v274/lyle25a.html) | CoLLAs 2024（论文集发表于2025）；领域会议论文 | 领域会议补充 / 多机制可塑性损失 |
 | **distributed Hebbian temporal memory** [Learning Successor Features with Distributed Hebbian Temporal Memory](https://openreview.net/forum?id=wYJII5BRYU) | ICLR 2025 Poster；主会论文 | 生物启发可塑性 |
 | **regenerative regularization** [Maintaining Plasticity in Continual Learning via Regenerative Regularization](https://proceedings.mlr.press/v274/kumar25a.html) | CoLLAs 2024（论文集发表于2025）；领域会议论文 | 领域会议补充 / 再生正则化 |
-| **Memory Mosaics** [Memory Mosaics](https://openreview.net/forum?id=IiagjrJNwF) | ICLR 2025 Poster；主会论文 | extension_llm_bridge |
+| **Memory Mosaics** [Memory Mosaics](https://openreview.net/forum?id=IiagjrJNwF) | ICLR 2025 Poster；主会论文 | 测试时学习与序列记忆 |
 | **Plasticity as the Mirror of Empowerment** [Plasticity as the Mirror of Empowerment](https://openreview.net/forum?id=eOZFqyE9Ok) | NeurIPS 2025 Spotlight；主会论文 | 可塑性测度/智能体理论 |
 | **STDP as noisy gradient descent** [Spike-timing-dependent Hebbian learning as noisy gradient descent](https://openreview.net/forum?id=YTbLri0siT) | NeurIPS 2025 poster；主会论文 | 生物启发可塑性 |
 | **Sustainable Plasticity** [Stay Hungry, Keep Learning: Sustainable Plasticity for Deep Reinforcement Learning](https://proceedings.mlr.press/v267/zhou25am.html) | ICML 2025；主会论文 | 重置与神经元再生 |
 | **Dual Nature of Plasticity Loss** [The Dual Nature of Plasticity Loss in Deep Continual Learning: Dissection and Mitigation](https://openreview.net/forum?id=vvD0Bre3Dk) | NeurIPS 2025；主会论文 | 动力学与定义辨析 |
-| **Titans** [Titans: Learning to Memorize at Test Time](https://openreview.net/forum?id=8GjSf9Rh7Z) | NeurIPS 2025 Poster；主会论文 | extension_llm_bridge |
+| **Titans** [Titans: Learning to Memorize at Test Time](https://openreview.net/forum?id=8GjSf9Rh7Z) | NeurIPS 2025 Poster；主会论文 | 测试时学习与序列记忆 |
 | **activation-function design** [Activation Function Design Sustains Plasticity in Continual Learning](https://openreview.net/forum?id=XZf6wObHX4) | ICLR 2026 Poster；主会论文 | 激活函数与结构 |
-| **scale and LLM plasticity** [Can Scale Save Us From Plasticity Loss in Large Language Models?](https://arxiv.org/abs/2606.24752) | arXiv:2606.24752；预印本 | preprint_direct_lop |
+| **scale and LLM plasticity** [Can Scale Save Us From Plasticity Loss in Large Language Models?](https://arxiv.org/abs/2606.24752) | arXiv:2606.24752；预印本 | 多语言训练中的长期适应（预印本） |
 | **architectural plasticity mitigation** [Mitigating Plasticity Loss through Architectural Design in Continual Learning](https://openreview.net/forum?id=pAhGjPOlwy) | ICML 2026；主会论文 | 激活函数与结构 |
 | **Polar Operator** [Plasticity Activation via Polar Operator: A Plug-in Method for Balancing Stability and Plasticity](https://openreview.net/forum?id=b7P2WegaBY) | ICML 2026；主会论文 | 稳定性—可塑性/梯度谱 |
 | **SPHERE** [SPHERE: Mitigating the Loss of Spectral Plasticity in Mixture-of-Experts for Deep Reinforcement Learning](https://openreview.net/forum?id=hXyv6xeHkO) | ICML 2026；主会论文 | MoE与谱可塑性 |

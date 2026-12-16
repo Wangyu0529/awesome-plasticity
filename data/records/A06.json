@@ -34,5 +34,7 @@
       "major": "Application Scenarios",
       "minor": "Continual Reinforcement Learning"
     }
-  ]
+  ],
+  "question": "agent",
+  "reading_note": "In the tested PPO settings, injection and CReLU give less consistent gains than in prior off-policy studies."
 }

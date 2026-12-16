@@ -35,5 +35,7 @@
       "major": "Application Scenarios",
       "minor": "Spiking and Biological Systems"
     }
-  ]
+  ],
+  "question": "rule",
+  "reading_note": "A slowly varying output signal stabilizes synaptic updates. Robustness to noise and adaptation across task switches require different tests."
 }

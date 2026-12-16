@@ -37,5 +37,7 @@
       "major": "Application Scenarios",
       "minor": "Spiking and Biological Systems"
     }
-  ]
+  ],
+  "question": "rule",
+  "reading_note": "Evolution finds heterogeneous rules with similar behavior. Task scores alone can leave the learning rule ambiguous."
 }

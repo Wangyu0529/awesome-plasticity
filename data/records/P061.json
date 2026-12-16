@@ -38,5 +38,7 @@
       "minor": "Language Models and Post-Training"
     }
   ],
-  "accessed": "2026-10-08"
+  "accessed": "2026-10-08",
+  "question": "diagnostic",
+  "reading_note": "Links update interactions to forgetting and future learnability. Evaluate predictions on fresh future tasks."
 }

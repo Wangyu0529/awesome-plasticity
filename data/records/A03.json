@@ -39,6 +39,14 @@
     {
       "major": "Application Scenarios",
       "minor": "Continual Reinforcement Learning"
+    },
+    {
+      "major": "Application Scenarios",
+      "minor": "Continual Vision and Supervised Learning"
     }
-  ]
+  ],
+  "code_url": "https://github.com/dojeon-ai/PLASTIC",
+  "code_checked": "2026-12-16",
+  "question": "fit",
+  "reading_note": "Changing inputs and changing labels stress different components in the CIFAR controls. The combined RL intervention changes several at once."
 }

@@ -35,5 +35,7 @@
       "major": "Application Scenarios",
       "minor": "Continual Vision and Supervised Learning"
     }
-  ]
+  ],
+  "question": "fit",
+  "reading_note": "Pulls parameters toward their initial values to preserve later learning. The reference point differs from ordinary L2 regularization."
 }

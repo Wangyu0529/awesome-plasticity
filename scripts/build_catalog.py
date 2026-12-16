@@ -2,6 +2,7 @@
 """Build aggregate catalog files from one JSON record per paper/resource."""
 from pathlib import Path
 import csv, json, re
+from datetime import date
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORDS = ROOT / "data" / "records"
@@ -101,27 +102,81 @@ def paper_list_sections(records):
             lines.append("")
     return "\n".join(lines).rstrip()
 
-def contents_block(records):
-    lines = [
-        f"- [Paper Lists](#paper-lists): {sum(r.get('entry_type') not in ('解读/播客', '代码') for r in records)} papers and {sum(r.get('entry_type') in ('解读/播客', '代码') for r in records)} related resources.",
+# Each paper contributes one focal claim. Methods and settings are separate facets.
+QUESTIONS = {
+    "fit": ("Fitting a new target", "How quickly can predictions change on the target data?", "Training loss over updates or a probe learning curve"),
+    "transfer": ("Generalization after adaptation", "Does the adapted model succeed on held-out examples?", "Test performance at a stated budget or matched fit"),
+    "retention": ("Retention during adaptation", "What survives while a new skill is acquired?", "Old-task performance alongside new-task gains"),
+    "agent": ("Agent behavior", "Does experience change the agent’s behavior?", "Return, action preferences or directed information"),
+    "memory": ("Sequence memory", "What can an evolving state write and retrieve?", "Recall, next-token prediction or memory after a boundary"),
+    "diagnostic": ("Predictors and mechanisms", "What forecasts or explains a change in learnability?", "A prospective prediction, intervention or conditional result"),
+    "rule": ("Synaptic update rules", "Which signals change a connection?", "Weight dynamics, alignment or recovery of a learning rule"),
+}
+RESOURCES = {"解读/播客", "代码"}
+
+
+def by_question(records):
+    papers = [r for r in records if r["entry_type"] not in RESOURCES]
+    groups = {q: [r for r in papers if r["question"] == q] for q in QUESTIONS}
+    overview = [
+        f"**{len(papers)} papers** · {sum(r['entry_type'] == '预印本' for r in papers)} preprints included · "
+        f"{len(records) - len(papers)} companion resources",
+        "",
+        "| Focal claim | Question | Evidence to look for |",
+        "|---|---|---|",
     ]
-    for major in MAJOR_ORDER:
-        major_rows = {r["review_id"] for r in records if any(c["major"] == major for c in r["classifications"])}
-        if not major_rows:
+    sections = [
+        "# Papers by research question",
+        "",
+        "[Home](../README.md) · [Comparisons](comparisons.md) · [Methods, settings and resources](index.md) · [中文导读](comparisons.zh.md)",
+        "",
+        "Each row selects one claim for comparison. A study can support several claims. "
+        "Counts describe these reading choices. Effect prevalence requires a separate analysis.",
+        "",
+        "The first five sections group observations by the outcome being evaluated. "
+        "The last two concern explanations of learning and the rules that produce updates. "
+        "For a paper spanning several sections, use the test in the reading note to identify its home. "
+        "For example, Dohare et al. appear under generalization for their CIFAR comparison. "
+        "Their Ant experiment is also indexed under reinforcement learning in the [cross-index](index.md).",
+        "",
+    ]
+    for q, (name, question, measure) in QUESTIONS.items():
+        rows = groups[q]
+        if not rows:
             continue
-        lines.append(f"  - [{major}](#{anchor(major)}) ({len(major_rows)})")
-        for minor in MINOR_ORDER[major]:
-            count = sum(1 for r in records if any(c["major"] == major and c["minor"] == minor for c in r["classifications"]))
-            if count:
-                lines.append(f"    - [{minor}](#{anchor(minor)}) ({count})")
-    lines += [
-        "- [Research notes](docs/review.md): concepts, comparisons, limitations, and a suggested reading order.",
-        "- [Structured catalog](data/catalog.csv): filterable metadata for all records.",
-        "- [BibTeX](references/plasticity.bib): generated citation entries.",
-        "- [One-record-per-paper data](data/records/): editable source records.",
-        "- [Maintenance guide](CONTRIBUTING.md): add, update, and remove entries.",
-    ]
-    return "\n".join(lines)
+        overview.append(f"| [{name}](docs/by-question.md#{anchor(name)}) ({len(rows)}) | {question} | {measure} |")
+        sections.append(f"- [{name}](#{anchor(name)}) ({len(rows)})")
+    for q, (name, question, _) in QUESTIONS.items():
+        if not groups[q]:
+            continue
+        sections += ["", f"## {name}", "", question, "",
+                     "| Study | What to look for |", "|---|---|"]
+        for r in sorted(groups[q], key=lambda x: (x["year"], x["title"])):
+            venue = venue_en(r["venue"])
+            if str(r["year"]) not in venue:
+                venue += " " + str(r["year"])
+            if r["entry_type"] == "预印本":
+                venue = f"Preprint · {venue}"
+            code = r.get("code_url") or r.get("code")
+            links = f"[Record](../data/records/{r['review_id']}.json)"
+            if code:
+                links += f" · [Code]({code})"
+            sections.append(f"| [{clean(r['title'])}]({r['url']})<br>{clean(venue)} · {links} | {clean(r['reading_note'])} |")
+    return "\n".join(overview), "\n".join(sections) + "\n"
+
+
+def cross_index(records):
+    lines = ["# Methods, settings and resources", "",
+             "[Home](../README.md) · [One entry per paper](by-question.md) · [中文综述](review.md)", "",
+             "Use these overlapping tags to find a particular method or setting. "
+             "Reviews here are commentary, podcasts and author posts.", ""]
+    used = {(c["major"], c["minor"]) for r in records for c in r["classifications"]}
+    for major in MAJOR_ORDER:
+        links = [f"[{minor}](#{anchor(minor)})" for minor in MINOR_ORDER[major] if (major, minor) in used]
+        if links:
+            lines.append(f"- **{major}** · " + " · ".join(links))
+    return "\n".join(lines) + "\n\n" + paper_list_sections(records) + "\n"
+
 
 def replace_generated_block(text, name, content):
     begin = f"<!-- BEGIN: GENERATED {name} -->"
@@ -174,8 +229,8 @@ def build_bib(records):
             fields += [("eprint", arxiv.rsplit("/", 1)[-1]), ("archivePrefix", "arXiv")]
         if "CoLLAs" in r.get("venue", ""):
             fields.append(("note", "CoLLAs 2024; proceedings published in 2025"))
-        if entry_type == "misc":
-            fields.append(("note", "Accessed 2026-09-22"))
+        if entry_type == "misc" and r.get("accessed"):
+            fields.append(("note", "Accessed " + r["accessed"]))
         lines.append("@" + entry_type + "{plasticity" + r["review_id"] + ",\n" +
                      ",\n".join("  " + k + " = {" + str(v) + "}" for k, v in fields) +
                      "\n}\n")
@@ -187,7 +242,10 @@ def load():
         if path.name.startswith("_"):
             continue
         with path.open(encoding="utf-8") as f:
-            records.append(json.load(f))
+            record = json.load(f)
+            if record.get("review_id") != path.stem:
+                raise SystemExit(f"{path.name}: ID must match filename")
+            records.append(record)
     records.sort(key=sort_key)
     ids = [r["review_id"] for r in records]
     titles = [r["title"].strip().lower() for r in records]
@@ -211,6 +269,30 @@ def load():
             minor = classification.get("minor")
             if major not in MAJOR_ORDER or minor not in MINOR_ORDER.get(major, []):
                 raise SystemExit(f"{r['review_id']}: unknown classification {major} / {minor}")
+        if r["classifications"][0] != {"major": r["major_category"], "minor": r["minor_category"]}:
+            raise SystemExit(f"{r['review_id']}: first classification must match primary tags")
+        if not r.get("entry_type"):
+            raise SystemExit(f"{r['review_id']}: missing entry type")
+        if r["entry_type"] not in RESOURCES:
+            if r.get("question") not in QUESTIONS:
+                raise SystemExit(f"{r['review_id']}: unknown research question")
+            for key in ("reading_note", "tasks", "key_findings", "limitations"):
+                if not str(r.get(key) or "").strip():
+                    raise SystemExit(f"{r['review_id']}: missing {key}")
+        posted = r.get("first_preprint_date")
+        if r["entry_type"] == "预印本":
+            posted = posted or r.get("date")
+        if posted and r.get("accessed") and date.fromisoformat(posted) > date.fromisoformat(r["accessed"]):
+            raise SystemExit(f"{r['review_id']}: accessed before first posting")
+    for field in ("doi", "arxiv"):
+        keys = set()
+        for r in records:
+            value = str(r.get(field) or "").strip().lower()
+            if field == "arxiv":
+                value = re.sub(r"v[0-9]+$", "", value.rsplit("/", 1)[-1])
+            if value and value in keys:
+                raise SystemExit(f"{r['review_id']}: duplicate {field} {value}")
+            keys.add(value)
     return records
 
 def build(records):
@@ -223,7 +305,7 @@ def build(records):
         ("venue", "发表场所/来源"), ("status", "状态"), ("url", "原文链接"),
         ("doi", "DOI"), ("category", "主题"), ("key_findings", "核心发现"),
         ("tasks", "实验设置"), ("limitations", "阅读边界"), ("code_url", "代码"),
-        ("accessed", "核验日期")]
+        ("accessed", "核验日期"), ("question", "主问题"), ("reading_note", "英文导读")]
     with (OUT / "catalog.csv").open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow([label for _, label in columns])
@@ -239,18 +321,12 @@ def build(records):
                     value = r.get("code", "")
                 row.append(value or "")
             writer.writerow(row)
-    paper_lists = paper_list_sections(records)
-    contents = contents_block(records)
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    readme = replace_generated_block(readme, "CONTENTS", contents)
-    readme = replace_generated_block(readme, "PAPER LISTS", paper_lists)
-    (ROOT / "README.md").write_text(readme, encoding="utf-8")
-    docs_lines = [
-        "# Paper Lists", "",
-        "> This page is generated by `python scripts/build_catalog.py`. The same lists are embedded in the repository README.", "",
-        paper_lists,
-    ]
-    (ROOT / "docs" / "index.md").write_text("\n".join(docs_lines) + "\n", encoding="utf-8")
+    overview, paper_table = by_question(records)
+    readme = ROOT / "README.md"
+    text = replace_generated_block(readme.read_text(encoding="utf-8"), "QUESTIONS", overview)
+    readme.write_text(text, encoding="utf-8")
+    (ROOT / "docs" / "by-question.md").write_text(paper_table, encoding="utf-8")
+    (ROOT / "docs" / "index.md").write_text(cross_index(records), encoding="utf-8")
     build_bib(records)
 
 if __name__ == "__main__":

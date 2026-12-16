@@ -41,5 +41,7 @@
       "major": "Application Scenarios",
       "minor": "Continual Reinforcement Learning"
     }
-  ]
+  ],
+  "question": "agent",
+  "reading_note": "In visual DrQ-v2 tasks, the critic and the timing of replay matter. The module comparison is specific to this training setup."
 }

@@ -35,5 +35,7 @@
       "minor": "Continual Vision and Supervised Learning"
     }
   ],
-  "accessed": "2026-10-08"
+  "accessed": "2026-10-08",
+  "question": "transfer",
+  "reading_note": "A warm start can worsen held-out performance even with comparable training error. Read the authors’ 2023 clarification."
 }

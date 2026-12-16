@@ -44,5 +44,7 @@
       "major": "Application Scenarios",
       "minor": "Continual Vision and Supervised Learning"
     }
-  ]
+  ],
+  "question": "diagnostic",
+  "reading_note": "Frozen and duplicated units can trap learning in the dynamical systems studied. The analysis depends on the stability of those sets."
 }

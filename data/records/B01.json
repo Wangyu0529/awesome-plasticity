@@ -38,5 +38,7 @@
       "major": "Application Scenarios",
       "minor": "Spiking and Biological Systems"
     }
-  ]
+  ],
+  "question": "rule",
+  "reading_note": "Combines Hebbian and predictive updates to learn invariant sensory features. The readout is representation formation."
 }

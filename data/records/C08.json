@@ -38,5 +38,7 @@
       "major": "Application Scenarios",
       "minor": "Language Models and Post-Training"
     }
-  ]
+  ],
+  "question": "retention",
+  "reading_note": "Moves along an approximately function-preserving path while meeting new constraints. Check which functions were protected."
 }

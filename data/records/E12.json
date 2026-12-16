@@ -34,5 +34,7 @@
       "major": "Application Scenarios",
       "minor": "Continual Reinforcement Learning"
     }
-  ]
+  ],
+  "question": "agent",
+  "reading_note": "Combines reset and distillation in a PPO actor. Distillation can preserve knowledge while adding a training cost."
 }

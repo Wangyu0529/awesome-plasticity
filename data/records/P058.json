@@ -36,5 +36,7 @@
       "minor": "Continual Reinforcement Learning"
     }
   ],
-  "accessed": "2026-10-08"
+  "accessed": "2026-10-08",
+  "question": "fit",
+  "reading_note": "Sequential prediction targets can slow later updates. InFeR regularizes features toward their initial representations."
 }

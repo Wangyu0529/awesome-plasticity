@@ -43,5 +43,7 @@
       "major": "Application Scenarios",
       "minor": "Continual Reinforcement Learning"
     }
-  ]
+  ],
+  "question": "diagnostic",
+  "reading_note": "Derives an expert-level spectral proxy for mixture-of-experts policies. The reported tests are in continuous control."
 }

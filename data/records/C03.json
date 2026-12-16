@@ -47,5 +47,7 @@
       "major": "Application Scenarios",
       "minor": "Language Models and Post-Training"
     }
-  ]
+  ],
+  "question": "retention",
+  "reading_note": "Measures the trade-off between reasoning gains and retained abilities during GRPO post-training."
 }

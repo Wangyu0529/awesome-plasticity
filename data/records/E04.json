@@ -44,5 +44,9 @@
       "major": "Application Scenarios",
       "minor": "Multi-Agent and Embodied Learning"
     }
-  ]
+  ],
+  "code_url": "https://github.com/xmu-rl-3dv/ReBorn",
+  "code_checked": "2026-12-16",
+  "question": "agent",
+  "reading_note": "ReBorn redistributes activity in value-factorization networks while protecting action preferences under stated assumptions."
 }

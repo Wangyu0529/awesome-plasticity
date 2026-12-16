@@ -36,6 +36,12 @@
     {
       "major": "Application Scenarios",
       "minor": "Continual Vision and Supervised Learning"
+    },
+    {
+      "major": "Application Scenarios",
+      "minor": "Continual Reinforcement Learning"
     }
-  ]
+  ],
+  "question": "fit",
+  "reading_note": "Varies the negative branch of activations and measures continued adaptation across supervised and control tasks."
 }

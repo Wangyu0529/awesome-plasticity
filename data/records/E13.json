@@ -41,5 +41,7 @@
       "major": "Application Scenarios",
       "minor": "Continual Vision and Supervised Learning"
     }
-  ]
+  ],
+  "question": "diagnostic",
+  "reading_note": "Distinguishes failure to fit from unstable dynamics with degraded test performance using finite-time Lyapunov exponents."
 }

@@ -15,7 +15,7 @@
   "key_findings": "关联记忆组成预测网络，以predictive disentanglement解释组合性和上下文学习。",
   "tasks": "toy example、中等规模语言模型",
   "limitations": "规模化讨论优先阅读NeurIPS2025后续；非直接可塑性流失研究。",
-  "category": "extension_llm_bridge",
+  "category": "测试时学习与序列记忆",
   "arxiv": "https://arxiv.org/abs/2405.06394",
   "review_id": "E09",
   "priority": "扩展",
@@ -34,5 +34,7 @@
       "major": "Application Scenarios",
       "minor": "Long-Context and Sequence Memory"
     }
-  ]
+  ],
+  "question": "memory",
+  "reading_note": "Tests how associative memories support composition and in-context prediction. Compare with the later scaling study."
 }

@@ -14,7 +14,7 @@
   "key_findings": "GPT式Transformer在多语言持续学习中出现可塑性下降；5M–314M非embedding参数下，发生时点随规模次线性推迟；平稳多语言训练也能观察到该现象。",
   "tasks": "5M–314M non-embedding参数；多语言训练；保留的越南语probe task",
   "limitations": "规模远低于前沿数十/百B大模型；外推只能作假说，不能说已经证实所有大模型终将失去学习能力。",
-  "category": "preprint_direct_lop",
+  "category": "多语言训练中的长期适应",
   "review_id": "E16",
   "priority": "扩展",
   "review_group": "扩展",
@@ -31,5 +31,7 @@
       "major": "Application Scenarios",
       "minor": "Language Models and Post-Training"
     }
-  ]
+  ],
+  "question": "fit",
+  "reading_note": "Repeatedly probes a held-out language during multilingual training. Larger models delay the observed decline within the tested range."
 }

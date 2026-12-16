@@ -42,6 +42,12 @@
     {
       "major": "Application Scenarios",
       "minor": "Spiking and Biological Systems"
+    },
+    {
+      "major": "Application Scenarios",
+      "minor": "Continual Reinforcement Learning"
     }
-  ]
+  ],
+  "question": "retention",
+  "reading_note": "A fly-inspired system weakens selected memories to adapt. Check what prior performance was sacrificed for that gain."
 }

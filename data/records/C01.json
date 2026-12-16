@@ -39,5 +39,9 @@
       "major": "Application Scenarios",
       "minor": "Language Models and Post-Training"
     }
-  ]
+  ],
+  "code_url": "https://github.com/facebookresearch/language-model-plasticity",
+  "code_checked": "2026-12-16",
+  "question": "transfer",
+  "reading_note": "Periodic embedding resets speed adaptation to new languages in masked language models. The tokenizer and objective matter."
 }

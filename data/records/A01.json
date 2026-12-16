@@ -37,6 +37,16 @@
     {
       "major": "Application Scenarios",
       "minor": "Continual Vision and Supervised Learning"
+    },
+    {
+      "major": "Application Scenarios",
+      "minor": "Continual Reinforcement Learning"
+    },
+    {
+      "major": "Research Methods",
+      "minor": "Resets, Regeneration, and Active Forgetting"
     }
-  ]
+  ],
+  "question": "transfer",
+  "reading_note": "As CIFAR-100 grows, the incremental baseline falls behind retraining on the same classes. Old examples remain available (Fig. 2b)."
 }

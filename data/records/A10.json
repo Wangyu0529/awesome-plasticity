@@ -45,5 +45,7 @@
       "major": "Application Scenarios",
       "minor": "Continual Reinforcement Learning"
     }
-  ]
+  ],
+  "question": "diagnostic",
+  "reading_note": "Separates shrinking gradients from NTK rank loss. Sample weight decay acts on replay samples, unlike parameter decay."
 }

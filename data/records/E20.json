@@ -37,5 +37,7 @@
       "major": "Application Scenarios",
       "minor": "Spiking and Biological Systems"
     }
-  ]
+  ],
+  "question": "rule",
+  "reading_note": "Local noise aligns feedback weights in spiking networks. Evaluate credit assignment separately from long-run adaptation."
 }

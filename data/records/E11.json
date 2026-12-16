@@ -39,5 +39,7 @@
       "major": "Application Scenarios",
       "minor": "Spiking and Biological Systems"
     }
-  ]
+  ],
+  "question": "rule",
+  "reading_note": "Relates a particular spike-timing rule to noisy gradient descent under specific dynamical assumptions."
 }
